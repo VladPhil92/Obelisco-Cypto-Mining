@@ -26,3 +26,6 @@ Pruebas unitarias/HTTP sin minería en CI. Pruebas de compatibilidad Windows/Lin
 
 ## Estado v0.9.0
 Conciliación offline inicial y diagnóstico de activos publicados mediante CLI. No es aún ledger integrado al dashboard ni consulta de pool. La auditoría integral y los hitos de instalación permanecen abiertos.
+
+## Estado v0.9.3
+Centro de recompensas compartido, conciliación de exportaciones manuales y valoración declarada. Consulta automática de pool, saldo wallet, pagos reales y validación gráfica pendientes. No confundir valor marcado a precio con ganancia.

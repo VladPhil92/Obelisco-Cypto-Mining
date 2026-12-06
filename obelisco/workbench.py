@@ -9,6 +9,7 @@ from .twin import load_study
 from .bayes import load_optimization
 from .predictive import load_evaluation
 from .portfolio import load_portfolio
+from .rewards import load_rewards
 from . import __version__
 
 TASKS = {
@@ -20,6 +21,7 @@ TASKS = {
     "bayes": ("Optimización bayesiana", "bayes_synthetic.json"),
     "predictive": ("Inteligencia predictiva", "predictive_synthetic.json"),
     "economics": ("Comparación económica", "multi_algorithm_synthetic.json"),
+    "rewards": ("Centro de recompensas", "reward_batches_synthetic.json"),
 }
 MAX_INPUT = 2_000_000
 
@@ -46,7 +48,7 @@ def execute(task, path=None):
             snapshot.write_bytes(payload)
             loaders = {"research": analyze, "twin": load_study,
                        "bayes": load_optimization, "predictive": load_evaluation,
-                       "economics": load_portfolio}
+                       "economics": load_portfolio, "rewards": load_rewards}
             result = loaders[task](snapshot)
         source = result.get("source", "unknown")
     elif task == "hardware":
@@ -84,6 +86,19 @@ def summary(report):
     elif task == "economics":
         lines += [f"{p['coin']} | margen base: {p['base']['net_after_declared_costs_cop']:.2f} COP"
                   for p in r["reports"]]
+    elif task == "rewards":
+        lines += ["Saldo wallet: desconocido; sin verificación on-chain.",
+                  "Pagos históricos (no son saldo ni beneficio neto):"]
+        totals = r["payment_totals_xmr_by_status"]
+        lines += [f"Reportados por pool: {totals['pool_reported']} XMR",
+                  f"Observados por operador: {totals['wallet_observed_by_operator']} XMR",
+                  "Pendientes por pool (última fecha de cada uno):"]
+        lines += [f"{p['pool_label']} | {p['pending_xmr']} XMR | {p['as_of_utc']}" for p in r["latest_pending_by_pool"]]
+        if r.get("valuation"):
+            v = r["valuation"]
+            lines += [f"Valoración declarada: {v['cop_per_xmr']} COP/XMR | {v['as_of_utc']} | {v['source_label']}",
+                      "No es cotización verificada ni ganancia realizada."]
+        lines += ["No sumar pendientes y pagos ni informes históricos."]
     return "\n".join(lines)
 
 def report_json(report):

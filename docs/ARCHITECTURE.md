@@ -51,6 +51,10 @@ Shared strict JSON/CSV readers with explicit byte, depth and row limits; validat
 
 Foreground CLI -> persistent exclusive marker -> final preflight -> state transitions -> existing supervisor -> confirmed exit. Uncertainty retains marker. See SESSION_CONTROLLER.md and TECHNOLOGY_ROADMAP.md.
 
+## v0.9.3: Financial & Rewards Engine
+
+Importaciones manuales -> reconciliación por lote y TXID -> valoración declarada -> informes compartidos en frontend/Tk/SQLite. No custodia ni consultas en vivo. Ver REWARDS_CENTER.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

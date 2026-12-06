@@ -16,8 +16,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.8/0.8.1 | Tk/browser, SQLite, package | UI interactions, accessibility, measured overhead |
 | 0.9.0 | Noncustodial reconciliation | GUI ledger, real payment evidence, audit/signing |
 | 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Parent-crash containment, permissions, full audit |
-| 0.9.2 | State machine, persistent per-user marker, status and mock tests | Latest CI, orphan containment, physical verification, audit |
-| 0.9.3 | Planned | Rewards dashboard and provider-specific read-only data |
+| 0.9.2 | State machine, persistent per-user marker, status and mock tests | Orphan containment, physical verification, audit |
+| 0.9.3 | Shared dashboard, offline batch reconciliation, dated COP valuation | Latest CI, actual UI, provider-specific adapter, real payment evidence |
 | 0.9.4 | Planned | Unified advisory decisions and independent verification |
 | 0.9.5 | Planned | Package build, install/uninstall, signature, license decision |
 | 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
@@ -33,3 +33,5 @@ Additional v0.9.1 hardening: all five JSON research/reward loaders use common st
 CI regression: run 47595534402 on intermediate commit bed362d exposed that Python 3.12 Linux accepts nesting rejected by other interpreters. Added explicit 64-container depth limit before parsing and boundary/quoted-string tests. Recheck latest commit; do not classify the intermediate run as passing.
 
 Verified v0.9.1 commit 96adaaf7095ea1726e67e09897a82921d62457d3, run 47595645108: four jobs successful; Ubuntu Python 3.10 log 138 tests, 74% coverage. Latest v0.9.2 evidence pending.
+
+Verified v0.9.2 commit 613ac410f4c8556b153cf9d6702d808aaa4641d8, run 47596138516: all four jobs successful. Windows Python 3.12: 151 tests, 79% aggregate coverage. v0.9.3 CI pending.
