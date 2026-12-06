@@ -25,3 +25,5 @@ La revisión inicial obtuvo 22/24 trabajos aprobados; se corrigió el direcciona
 Hito A aprobado para el commit de compilación e5f60b5f547a500857b1fe03c5db3b444576dd53 (24/24 jobs). Referencias exactas, huellas y requisitos de entrega en ACCEPTED_CANDIDATE.md. Hitos B–F pendientes. Los cambios documentales posteriores no cambian el commit de compilación aceptado.
 
 Hito B: trabajo de procedencia OIDC/Sigstore incorporado en workflow nativo, separado del build y limitado a main. Ver PROVENANCE_ACCEPTANCE.md. Nueva evidencia pendiente; no altera el historial de candidata congelada ni cierra revisión independiente.
+
+Hito B: verificador integral de entrega (DELIVERY_VERIFICATION.md), con dos trabajos de verificación de solo lectura después de atestación. Mantener congelada la funcionalidad y no confundir procedencia con aprobación independiente.

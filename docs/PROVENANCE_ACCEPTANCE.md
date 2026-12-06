@@ -20,3 +20,5 @@ References:
 - https://github.com/actions/attest
 
 Four new Dependabot PRs (6 upload-artifact, 7 mypy, 8 pip-audit, 9 hypothesis) are kept separate from frozen code pending review and regression; not merged here. If later accepted, record fresh exact-commit evidence. B remains pending until independent review and internal-use decision; C–F remain pending.
+
+Follow-up: DELIVERY_VERIFICATION.md adds a reviewer-side verifier and two separate read-only integration jobs. These are additional checks, not independent approval. New CI pending.

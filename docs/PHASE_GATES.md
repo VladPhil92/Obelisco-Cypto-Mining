@@ -93,3 +93,7 @@ RC14 inicial 609a428d8846fd0831128d204942a5fa9027a5f4: 22/24 jobs, dos fallos de
 RC14 corregida e5f60b5f547a500857b1fe03c5db3b444576dd53: 24/24 jobs aprobados en siete workflows (47612054877, 47612054846, 47612054851, 47612054901, 47612054862, 47612054874, 47612054866). Hito A aprobado para este commit exacto. ACCEPTED_CANDIDATE.md registra artefactos y evidencia; no revisión independiente ni autorización operativa. Cambios posteriores exclusivamente documentales.
 
 RC14 documento dfbaac018b8ee58052b79a5c77197b1571b96a36: siete workflows aprobados. Hito B incorpora trabajos aislados de attestation/verification de procedencia en main. CI de esta modificación pendiente. Sin cambio de código de aplicación, nueva compilación con commit propio; conservar evidencia histórica. PR Dependabot 6–9 separados.
+
+Hito B follow-up: f9a4e9fbaaf73bdc35c575333692ef92ae068957 native builds 2/2 successful, attestation in progress at inspection (47640866422). Add reviewer verifier and read-only CI (28 jobs configured on main); latest evidence pending. Dependabot 6–9 passed on previous base; not merged. External gates remain open.
+
+During publication, main advanced through externally merged Dependabot PRs. The new change preserves the current workflow and development dependencies; the open PRs at reconciliation were #9. Both platform attestation jobs of run 47640866422 completed successfully. Fresh combined-commit CI is required; no independent review inferred.

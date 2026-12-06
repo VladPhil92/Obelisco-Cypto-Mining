@@ -271,3 +271,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Procedencia de compilación RC14
 [Verificación criptográfica de artefactos](docs/PROVENANCE_ACCEPTANCE.md): atestaciones GitHub/Sigstore configuradas para main, sin firma nativa ni autorización comercial. Validación de esta configuración pendiente.
+
+### Verificación integral de entrega
+[DELIVERY_VERIFICATION.md](docs/DELIVERY_VERIFICATION.md): verificador local de integridad y atestaciones de los cinco archivos, con commit exacto y workflow fijo. No ejecuta el paquete. CI pendiente.

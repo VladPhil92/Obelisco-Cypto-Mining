@@ -105,3 +105,36 @@ jobs:
           for file in "$ARCHIVE" native-manifest.json native-inventory.json release-governance.json SHA256SUMS; do
             gh attestation verify "evidence/$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native-distribution.yml" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
           done
+
+  verify-delivery:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'VladPhil92/Obelisco-Cypto-Mining'
+    needs: attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact: [obelisco-native-internal-windows-latest, obelisco-native-internal-ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: evidence
+      - name: Verify with read-only permissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(sha256sum evidence/native-manifest.json | cut -d ' ' -f 1)"
+          python -m tools.verify_provenance evidence --version 1.0.0rc14 --source-commit "$GITHUB_SHA" --manifest-sha256 "$digest"
