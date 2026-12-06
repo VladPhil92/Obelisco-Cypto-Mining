@@ -99,6 +99,10 @@ def main(argv=None):
     profit_group=profit.add_mutually_exclusive_group(required=True)
     profit_group.add_argument("--input",type=Path)
     profit_group.add_argument("--example",action="store_true")
+    exchange=commands.add_parser("exchange-review",help="Revisar ruta declarada XMR a BTC/USDT")
+    exchange_group=exchange.add_mutually_exclusive_group(required=True)
+    exchange_group.add_argument("--input",type=Path)
+    exchange_group.add_argument("--example",action="store_true")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -150,6 +154,9 @@ def main(argv=None):
             result=load(args.input)
         elif args.command=="profitability":
             from .profitability import load
+            result=load(args.input)
+        elif args.command=="exchange-review":
+            from .exchange_gateway import load
             result=load(args.input)
         elif args.command=="dashboard":
             from .dashboard import launch

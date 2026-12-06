@@ -14,7 +14,7 @@ from obelisco import __version__
 from obelisco.workbench import TASKS
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULES=("__init__","analysis_cli","algorithms","bayes","cost_study","dashboard","desktop","economics","evidence","hardware",
+MODULES=("__init__","analysis_cli","algorithms","bayes","cost_study","dashboard","desktop","economics","evidence","exchange_gateway","hardware",
          "history","instrumentation","launcher","local_acceptance","market","measurement_study","optimizer","payment_verification","pool_import","portfolio","preferences","predictive","profitability","readiness","research",
          "reward_batches","rewards","treasury","twin","unified","validation","web","workbench","workspace_backup","workspace_center")
 ASSETS=("app.js","index.html","style.css","brand-gold.webp")

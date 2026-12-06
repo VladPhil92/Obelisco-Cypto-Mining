@@ -120,3 +120,6 @@ Sanitized declared pool capture + independent operator wallet observation -> TXI
 
 ## RC22 Profitability review
 RC21 declared evidence -> payout cohort by pool timestamp -> RC18 period energy and declared expenses -> conditional mark-to-price and full-cohort declared conversion surplus -> optional simple period capital ratio. No verified production attribution or realized profit.
+
+## RC23 Exchange review
+Minimal RC19 treasury plan -> declared external XMR conversion route -> exact atomic fee and minimum checks, declared quote and network compatibility -> conditional credit range or blockers. No exchange connection or execution; RC22 conversion receipts remain separate.
