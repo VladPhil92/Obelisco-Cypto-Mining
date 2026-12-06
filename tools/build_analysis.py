@@ -27,7 +27,7 @@ def stage(destination):
     package.mkdir()
     for module in MODULES:
         shutil.copyfile(ROOT/"obelisco"/(module+".py"),package/(module+".py"))
-    (package/"__main__.py").write_text("from .analysis_cli import main\nraise SystemExit(main())\n",encoding="utf-8")
+    (package/"__main__.py").write_bytes(b"from .analysis_cli import main\nraise SystemExit(main())\n")
     for name in ASSETS:
         target=package/"web_assets"/name
         target.parent.mkdir(exist_ok=True)
@@ -44,7 +44,7 @@ def stage(destination):
         'dependencies = []\n\n[project.scripts]\nobelisco-console = "obelisco.analysis_cli:main"\n'
         '\n[tool.setuptools.packages.find]\ninclude = ["obelisco*"]\n'
         '\n[tool.setuptools.package-data]\nobelisco = ["web_assets/*", "fixtures/*"]\n',encoding="utf-8")
-    (destination/"__main__.py").write_text("from obelisco.analysis_cli import main\nraise SystemExit(main())\n",encoding="utf-8")
+    (destination/"__main__.py").write_bytes(b"from obelisco.analysis_cli import main\nraise SystemExit(main())\n")
 
 def verify_archive(path):
     path=Path(path)
