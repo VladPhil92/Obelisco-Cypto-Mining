@@ -27,7 +27,14 @@ def smoke(prefix,root):
     result=json.loads(run([*args,"readiness"],root))
     assert result["static_asset_budget_pass"]
     assert not workspace.exists()
-    first=json.loads(run([*args,"init"],root))
+    diagnostic=json.loads(run([*args,"doctor"],root))
+    assert not workspace.exists()
+    assert not diagnostic["example_set_verified"]
+    assert not diagnostic["physical_hardware_validated"]
+    first_run=json.loads(run([*args,"first-run"],root))
+    assert first_run["diagnostic"]["example_set_verified"]
+    assert first_run["operational_authorization"] is False
+    first=first_run["initialization"]
     assert len(first["created"])==7
     second=json.loads(run([*args,"init"],root))
     assert not second["created"] and len(second["preserved"])==7
@@ -38,6 +45,18 @@ def smoke(prefix,root):
     for task in ("algorithms","plan","research","twin","bayes","predictive","economics","unified"):
         report=json.loads(run([*args,"analyze",task],root))
         assert report["operational_authorization"] is False
+    target=workspace/"experiments"/"reward_batches_synthetic.json"
+    original=target.read_bytes()
+    target.write_bytes(b"preserved user example")
+    try:
+        again=json.loads(run([*args,"first-run"],root))
+        assert not again["initialization"]["created"]
+        assert not again["diagnostic"]["example_set_verified"]
+        assert any(c["file"]==target.name and c["status"]=="user_modified"
+                   for c in again["diagnostic"]["examples"])
+        assert target.read_bytes()==b"preserved user example"
+    finally:
+        target.write_bytes(original)
     run([*args,"mine"],root,2)
     run([*args,"benchmark"],root,2)
     return workspace

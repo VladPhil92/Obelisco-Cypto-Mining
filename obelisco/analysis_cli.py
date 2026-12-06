@@ -1,5 +1,6 @@
 """Explicit local analysis-only entry point for experimental distribution."""
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -8,6 +9,8 @@ from importlib.resources import files
 from pathlib import Path
 from .workbench import TASKS, execute
 from .readiness import assess
+from .validation import read_bounded
+from .hardware import scan
 
 def default_workspace():
     variable = "LOCALAPPDATA" if platform.system() == "Windows" else "XDG_DATA_HOME"
@@ -33,11 +36,41 @@ def initialize(workspace):
     return {"workspace":str(workspace),"created":created,"preserved":preserved,
             "operational_authorization":False,"mode":"local_analysis_only"}
 
+def doctor(workspace):
+    """Read-only local diagnostics; no mining authorization."""
+    workspace = Path(workspace).expanduser().resolve()
+    root = files("obelisco").joinpath("fixtures")
+    checks = []
+    for name in sorted({v[1] for v in TASKS.values() if v[1]}):
+        target = workspace / "experiments" / name
+        bundled = root.joinpath(name)
+        status = "missing"
+        if not bundled.is_file():
+            status = "bundle_resource_missing"
+        elif target.is_symlink():
+            status = "unverified_link"
+        elif target.exists():
+            try:
+                data = read_bounded(target, 2_000_000)
+                status = ("matches_bundled_example" if
+                          hashlib.sha256(data).digest() == hashlib.sha256(bundled.read_bytes()).digest()
+                          else "user_modified")
+            except (OSError, ValueError):
+                status = "unreadable_or_oversized"
+        checks.append({"file":name,"status":status})
+    return {"schema":1,"workspace":str(workspace),"mode":"local_analysis_only",
+            "package":assess(),"hardware":scan(),"examples":checks,
+            "example_set_verified":all(c["status"]=="matches_bundled_example" for c in checks),
+            "operational_authorization":False,"physical_hardware_validated":False,
+            "notes":"Diagnóstico local; sensores y consumo físico no verificados. No inicia minería."}
+
 def main(argv=None):
     parser=argparse.ArgumentParser(prog="obelisco-console",description="Obelisco Research Console: análisis local, sin minería.")
     parser.add_argument("--workspace",type=Path,default=default_workspace())
     commands=parser.add_subparsers(dest="command",required=True)
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
+    commands.add_parser("doctor",help="Diagnóstico de solo lectura")
+    commands.add_parser("first-run",help="Inicializar ejemplos y obtener diagnóstico local")
     commands.add_parser("readiness",help="Diagnóstico del paquete sin cambios en disco")
     analysis=commands.add_parser("analyze",help="Ejecutar un módulo analítico")
     analysis.add_argument("task",choices=list(TASKS))
@@ -49,6 +82,11 @@ def main(argv=None):
     try:
         if args.command=="init":
             result=initialize(args.workspace)
+        elif args.command=="doctor":
+            result=doctor(args.workspace)
+        elif args.command=="first-run":
+            result={"initialization":initialize(args.workspace),"diagnostic":doctor(args.workspace),
+                    "operational_authorization":False,"mode":"local_analysis_only"}
         elif args.command=="readiness":
             result=assess()
         elif args.command=="analyze":

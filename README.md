@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.9 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc1 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -182,9 +182,13 @@ Paquetes experimentales de análisis: Wheel y archivo portátil PYZ, ambos requi
 
 Revisión interna acotada: CodeQL Python/JavaScript, auditoría de dependencias en Python 3.10/3.12, validación de historial, cabeceras y artefactos con allowlist exacta. Ver [Security Audit](docs/SECURITY_AUDIT.md). No certificación independiente ni autorización operativa.
 
+## Release Candidate 1.0.0rc1
+
+Candidata exclusivamente analítica Wheel/PYZ: diagnóstico doctor de solo lectura y primera ejecución first-run con ejemplos preservados. Ver [Release Candidate](docs/RELEASE_CANDIDATE.md). No es versión estable ni autorización de minería.
+
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, catorce agentes especializados y veinte skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, quince agentes especializados y veintiuna skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 

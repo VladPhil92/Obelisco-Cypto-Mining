@@ -29,3 +29,5 @@ Performance v0.9.7: use performance-profiling and memory-optimization skills. Pr
 Distribution v0.9.8: use cross-platform-build and sbom-integrity. Maintain analysis-only artifact allowlist; never bundle miner or operational modules. Verify isolated installation, uninstall and data preservation. No public release or signing claim without license/owner decision and evidence.
 
 Security v0.9.9: use codeql-review and adversarial-regression. Consult docs/SECURITY_AUDIT.md. Verify scans and actual alerts separately, preserve dependency checks and explicit distribution allowlist. Do not infer full security certification or operational readiness.
+
+RC1: use release-evidence and RELEASE_CANDIDATE.md. Audit resolved target and scanner separately. Doctor read-only; first-run preserves existing files. No operational modules in distributed artifacts and no stable release until gates satisfied.

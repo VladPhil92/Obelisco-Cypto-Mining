@@ -105,3 +105,6 @@ CodeQL, auditoría en dos versiones Python, controles HTTP adicionales, esquema/
 ## Limitaciones
 
 El límite de hilos no es límite térmico ni energético. La inicialización de RandomX puede generar picos. Las estimaciones no incorporan depreciación, impuestos, refrigeración ni fluctuación de dificultad. No se promete superar XMRig: es la referencia de comparación.
+
+## 1.0.0rc1
+Analysis-only package -> doctor read-only -> first-run explicit initialization -> optional local web. Independent scanner and target audit environments. No operational authorization.

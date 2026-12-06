@@ -1,0 +1,23 @@
+# Obelisco 1.0.0rc1 — analysis-only candidate
+
+Candidate for local analytical evaluation, not a validated mining release. No public stable release, signature or license choice. Python 3.10+ portable PYZ/wheel; no miner or operational modules. Keep separate from development distribution. Review exact CI results and artifact checksum before installation. No mining in CI.
+
+Commands from verified packaged artifact:
+    python obelisco-analysis-1.0.0rc1.pyz doctor
+    python obelisco-analysis-1.0.0rc1.pyz first-run
+    python obelisco-analysis-1.0.0rc1.pyz web
+
+doctor is read-only: package assets, local hardware metadata and presence/equality of seven known example files; no physical sensor measurement. first-run initializes absent examples without replacing modified files and runs doctor; it does not start web or mining. Explicit web command opens loopback only. Modified example is not evidence of maliciousness. Report contains hardware metadata and local workspace path; review before sharing.
+
+## Acceptance gates
+| Gate | Evidence required | Status |
+|---|---|---|
+| Software | Exact commit, all workflows passed, CodeQL alerts reviewed | Pending current CI |
+| Distribution | Wheel/PYZ install, doctor/first-run, data preservation and uninstall | Pending current CI |
+| UI | Chromium and actual packaged interface review, Tk if supported | Prior Chromium passed; packaged UI pending |
+| Physical hardware | Owner-authorized machine, independent sensor calibration, wall-energy meter, safety review | Not performed |
+| Scientific claims | Preregistered controlled study, raw measurements, uncertainty, independent comparison | Not performed |
+| Financial claims | Actual attributable payments, costs and dates; no custody | Not performed |
+| Legal/security | License, signature, full inventory, independent audit and native containment | Pending |
+
+Synthetic reports and CI time do not establish physical efficiency. No operational authorization from doctor or first-run. Experimental source-code engine not included in candidate. Previous audit remediation documented in SECURITY_AUDIT.md and PHASE_GATES.md. No suppressed findings.
