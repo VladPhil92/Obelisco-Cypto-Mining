@@ -67,7 +67,7 @@ def reconcile(data):
         stamp = timestamp(p["observed_utc"])
         n = amount(p["amount_atomic"])
         status = p["status"]
-        if status not in totals or n == 0:
+        if not isinstance(status, str) or status not in totals or n == 0:
             raise ValueError("Estado o importe de pago inválido.")
         totals[status] += n
         records.append({"txid":txid,"observed_utc":stamp,"amount_atomic":str(n),"amount_xmr":xmr(n),"status":status})
@@ -81,4 +81,8 @@ def reconcile(data):
             "limitations":"Importación declarada por el operador, no consulta de pool o wallet. Pendientes no se suman con pagos; pagos históricos no son saldo actual. No custodia ni mueve fondos."}
 
 def load_rewards(path):
-    return reconcile(read_json(path, 500000))
+    data = read_json(path, 500000)
+    if isinstance(data, dict) and type(data.get("schema")) is int and data["schema"] == 2:
+        from .reward_batches import reconcile_batches
+        return reconcile_batches(data)
+    return reconcile(data)

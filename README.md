@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.2 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.9.4 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -148,9 +148,23 @@ Validación estricta de configuración, sensores, HTTP e historial; segunda comp
 
 Máquina de estados, bloqueo persistente por usuario y registro de transiciones. Consulta sin carga: `python -m obelisco session-status`. Ver [Session Controller](docs/SESSION_CONTROLLER.md) y [Technology Roadmap](docs/TECHNOLOGY_ROADMAP.md). No se habilita minería desde la web.
 
+## Centro de recompensas (v0.9.3)
+
+Disponible en consola web y escritorio: conciliación de lotes manuales, deduplicación de pagos, separación de pendientes y pagos históricos, valoración opcional en COP con precio y fecha declarados.
+
+```sh
+python -m obelisco rewards experiments/reward_batches_synthetic.json
+```
+
+Ejemplo sintético. Sin consulta de wallet ni pool en vivo, sin custodia, sin saldo confirmado ni ganancia realizada. Ver [Rewards Center](docs/REWARDS_CENTER.md).
+
+## Inteligencia unificada (v0.9.4)
+
+Estudio sintético compartido entre predicción RC, gemelo digital, optimización bayesiana y economía. Filtros obligatorios antes de puntuar. Puede concluir que no existe candidato. Disponible en web, escritorio y CLI: `python -m obelisco unified experiments/unified_synthetic.json`. Ver [documentación](docs/UNIFIED_INTELLIGENCE.md).
+
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, cuatro agentes especializados y seis skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, ocho agentes especializados y diez skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 

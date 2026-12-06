@@ -51,6 +51,14 @@ Shared strict JSON/CSV readers with explicit byte, depth and row limits; validat
 
 Foreground CLI -> persistent exclusive marker -> final preflight -> state transitions -> existing supervisor -> confirmed exit. Uncertainty retains marker. See SESSION_CONTROLLER.md and TECHNOLOGY_ROADMAP.md.
 
+## v0.9.3: Financial & Rewards Engine
+
+Importaciones manuales -> reconciliación por lote y TXID -> valoración declarada -> informes compartidos en frontend/Tk/SQLite. No custodia ni consultas en vivo. Ver REWARDS_CENTER.md.
+
+## v0.9.4: Unified Intelligence
+
+Single synthetic scope -> compatibility -> predictive validation -> calibrated digital twin and Bayesian efficiency comparison -> conservative economics -> hard constraints -> advisory score. No execution. See UNIFIED_INTELLIGENCE.md and PHASE_GATES.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

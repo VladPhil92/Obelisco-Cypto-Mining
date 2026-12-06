@@ -15,3 +15,7 @@ Use reward-reconciliation for payout accounting. Never infer wallet balance from
 Before marking a phase complete consult docs/PHASE_GATES.md. Cite exact commit and CI evidence. Never infer completion from file count or passing tests alone; retain physical and independent review gates.
 
 Use native-lifecycle and dependency-governance skills; consult docs/TECHNOLOGY_ROADMAP.md. New dependency proposals must document purpose, license and cost; do not auto-merge Dependabot updates. No automatic marker removal or remote execution.
+
+For rewards batches use financial-data-integrity; retain exact atomic units, reject conflicting duplicate records, never sum historical report snapshots or infer a wallet balance. Dated valuation is not realized profit.
+
+Use model-integration for joint studies. Do not join unrelated experiments by thread count, mix provenance or allow economic scores to override hard constraints. Current roadmap is PHASE_GATES.md.
