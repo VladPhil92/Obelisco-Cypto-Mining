@@ -102,6 +102,11 @@ def main(argv=None):
     summary_group.add_argument("--example", action="store_true")
     commands.add_parser("treasury-dashboard", help="Abrir panel gráfico de tesorería")
     commands.add_parser("treasury-dashboard-check", help="Comprobar demostración y limpieza del panel")
+    comparison = commands.add_parser("comparison-review", help="Revisar evidencia comparativa declarada")
+    comparison_group = comparison.add_mutually_exclusive_group(required=True)
+    comparison_group.add_argument("--input")
+    comparison_group.add_argument("--example", action="store_true")
+    commands.add_parser("comparison-template", help="Imprimir plantilla de comparación sin datos")
     physical = commands.add_parser("physical-review", help="Revisar evidencia pasiva de energía declarada")
     physical_group = physical.add_mutually_exclusive_group(required=True)
     physical_group.add_argument("--input")
@@ -191,6 +196,9 @@ def main(argv=None):
         elif args.command == "treasury-dashboard-check":
             from .treasury_gui import gui_check
             result = gui_check()
+        elif args.command in ("comparison-review", "comparison-template"):
+            from . import comparison_review
+            result = comparison_review.template() if args.command == "comparison-template" else comparison_review.load(args.input)
         elif args.command in ("physical-review", "physical-template"):
             from . import physical_review
             result = physical_review.template() if args.command == "physical-template" else physical_review.load(args.input)

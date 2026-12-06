@@ -55,3 +55,5 @@ RC24 owner-requested dashboard completes the proposed analytical treasury sequen
 RC25 owner-requested integrated acceptance and scope freeze: see INTEGRATED_ACCEPTANCE.md. Confirm exact main CI and provenance, then independent review and local synthetic/manual acceptance; D–F remain NOT_RUN. No operational/financial expansion or stable release without separate approvals.
 
 RC26 owner-requested physical acceptance preparation only: passive baseline review and empty template (PHYSICAL_VALIDATION.md). Independent review and RC25 local acceptance before actual observations. No added workload, operations, release authorization or physical evidence inferred.
+
+RC27 owner-requested comparative experiment preparation: offline protocol and declared evidence review only (SUPERVISED_COMPARISON.md). Await verified delivery, local analytical acceptance, independent physical evidence and separate authorization before any future supervised experiment. No new operational functionality.
