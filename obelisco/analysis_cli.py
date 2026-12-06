@@ -77,6 +77,8 @@ def main(argv=None):
     analysis.add_argument("--input",type=Path)
     web=commands.add_parser("web",help="Abrir servidor local de análisis; Ctrl+C para detener")
     web.add_argument("--port",type=int,default=8765,help="Puerto local; 0 selecciona uno disponible")
+    start=commands.add_parser("start",help="Inicializar ejemplos y abrir consola local en primer plano")
+    start.add_argument("--port",type=int,default=8765)
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
     args=parser.parse_args(argv)
     try:
@@ -94,8 +96,14 @@ def main(argv=None):
             if TASKS[args.task][1] and path is None:
                 path=args.workspace/"experiments"/TASKS[args.task][1]
             result=execute(args.task,path)
-        elif args.command=="web":
+        elif args.command in ("web","start"):
             from .web import serve
+            if args.command=="start":
+                if args.port!=0 and not 1024<=args.port<=65535:
+                    raise ValueError("Puerto local inválido.")
+                if not assess()["static_asset_budget_pass"]:
+                    raise ValueError("Recursos de interfaz incompletos o fuera de presupuesto.")
+                initialize(args.workspace)
             return serve(args.workspace,args.port)
         else:
             from .desktop import launch

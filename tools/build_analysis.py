@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -118,8 +119,32 @@ def build(output):
          "components":[],"dependencies":[{"ref":"obelisco-analysis","dependsOn":[]}],
          "properties":[{"name":"obelisco:scope","value":"Declared application Python package dependencies only; excludes interpreter, OS, browser, and build tools."}]}
     (output/"sbom.cdx.json").write_text(json.dumps(bom,indent=2)+"\n",encoding="utf-8")
-    manifest={"schema":1,"version":__version__,"mode":"local_analysis_only","signed":False,
-              "artifacts":[{"file":p.name,"bytes":p.stat().st_size,"sha256":sha(p)} for p in [*artifacts,output/"sbom.cdx.json"]]}
+    guide=output/"START_HERE.txt"
+    guide.write_text(
+        "OBELISCO CRYPTO MINING / RESEARCH CONSOLE\n"
+        "Version "+__version__+" - experimental, analysis-only, unsigned.\n"
+        "Requires Python 3.10+; no miner, no administrator access required.\n"
+        "Before execution, review the exact CI run and verify the download using\n"
+        "tools/verify_release.py from the trusted source checkout, not this download.\n"
+        "Checksums alone are not proof of publisher identity.\n\n"
+        "Portable: python obelisco-analysis-"+__version__+".pyz start\n"
+        "Open the printed local URL in your browser. Ctrl+C closes the server.\n"
+        "Windows may use py -3; Linux may use python3.\n"
+        "Wheel: install in a fresh Python virtual environment, offline with\n"
+        "pip install --no-index --no-deps obelisco_analysis-"+__version__+"-py3-none-any.whl\n"
+        "Then run obelisco-console start. Never install both distributions together.\n"
+        "start initializes absent examples, preserves existing files and opens only\n"
+        "the foreground local analysis server. No mining or wallet custody.\n"
+        "Uninstall the wheel with pip uninstall obelisco-analysis; delete the PYZ\n"
+        "to remove the portable program. User data is preserved.\n"
+        "See docs/RELEASE_READINESS.md in the source repository for limitations.\n",
+        encoding="utf-8")
+    commit=os.environ.get("GITHUB_SHA")
+    if commit is not None and not re.fullmatch(r"[0-9a-f]{40}",commit):
+        raise ValueError("Invalid declared build commit.")
+    manifest={"schema":2,"version":__version__,"mode":"local_analysis_only","signed":False,
+              "source_commit":commit,
+              "artifacts":[{"file":p.name,"bytes":p.stat().st_size,"sha256":sha(p)} for p in [*artifacts,output/"sbom.cdx.json",guide]]}
     (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     (output/"SHA256SUMS").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(output.iterdir()) if p.is_file()),encoding="utf-8")
     print(json.dumps(manifest,indent=2))

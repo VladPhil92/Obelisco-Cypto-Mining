@@ -39,3 +39,5 @@ RC2: verify source-member equivalence, package UI evidence and static asset dige
 Workspace: preserve official identity and explicit report provenance. Use market-data-integrity and blockchain-market-researcher for offline market research. No automated trading, custodial keys, or invented live indicators. No new external runtime dependencies.
 
 RC4: use scientific-evidence skill for paired evidence. Preserve fixed planned scope and failure records, never silently omit incomplete blocks, distinguish nominal inference from measurement uncertainty and independent validation. No mining in CI.
+
+RC5: use release-verification and docs/RELEASE_READINESS.md. Verify download integrity from trusted source before execution, preserve user data, keep start explicit and foreground-only. No stable release or authenticity claim without independent evidence.

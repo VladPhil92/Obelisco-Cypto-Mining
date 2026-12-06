@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from tools.build_analysis import verify_archive, verify_source_members, ROOT
 from obelisco import __version__
+from tools.verify_release import verify
 
 def run(args,cwd,expected=0):
     process=subprocess.run([str(args[0]),"-X","utf8",*[str(x) for x in args[1:]]],
@@ -63,21 +64,12 @@ def smoke(prefix,root):
 
 def main(output, evidence=None):
     output=Path(output).resolve()
-    manifest=json.loads((output/"manifest.json").read_text(encoding="utf-8"))
-    expected={"obelisco-analysis-"+__version__+".pyz",
-              "obelisco_analysis-"+__version__+"-py3-none-any.whl","sbom.cdx.json"}
-    if (manifest.get("schema")!=1 or manifest.get("version")!=__version__
-            or manifest.get("mode")!="local_analysis_only" or manifest.get("signed") is not False
-            or len(manifest["artifacts"])!=3
-            or {item["file"] for item in manifest["artifacts"]}!=expected):
-        raise ValueError("Invalid distribution manifest.")
-    for item in manifest["artifacts"]:
-        path=output/item["file"]
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==item["sha256"]
-        assert path.stat().st_size==item["bytes"]
-        if path.suffix in (".pyz",".whl"):
-            verify_archive(path)
-            verify_source_members(path)
+    verification=verify(output,__version__,expected_source_commit=os.environ.get("GITHUB_SHA"))
+    assert verification["files_verified"]==4
+    assert not verification["publisher_authenticated"]
+    for path in [*output.glob("*.pyz"),*output.glob("*.whl")]:
+        verify_archive(path)
+        verify_source_members(path)
     wheel=next(output.glob("*.whl"))
     portable=next(output.glob("*.pyz"))
     with TemporaryDirectory(prefix="obelisco-smoke-") as directory:

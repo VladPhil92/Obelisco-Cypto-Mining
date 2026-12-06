@@ -67,3 +67,5 @@ Branded RC1 2ed488e1c86bcccdf9d00b88e711cbb4a1853246: all six workflows successf
 RC2 corrected revision d6c6f5af99a5d0cbac8845cb583402653fdbdab6 passed all six workflows (22 jobs). RC3 workspace and offline market/network expansion added; latest CI pending. Physical validation not performed.
 
 RC3 ac86366a54a07a57ca3a2df315cc9a15785de3a1: six workflows successful (47602565442, 47602565338, 47602565366, 47602565315, 47602565290, 47602565266). RC4 scientific evidence review: fixed paired study, uncertainty and declared electricity cost; current CI pending. Physical tests, independent review, licensing/signature and alert review remain open. See SCIENTIFIC_EVIDENCE.md.
+
+RC4 2ab223a7c69e17372a221f79a569295ceeda31a6: all six workflows successful (47603480501, 47603480467, 47603480459, 47603480464, 47603480468, 47603480446). RC5 adds pre-execution integrity verifier, distribution guide and explicit local start. Current CI pending; independent review, signature, licensing, native installer and physical evidence still open. See RELEASE_READINESS.md.

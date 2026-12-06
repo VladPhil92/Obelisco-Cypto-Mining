@@ -20,3 +20,5 @@ Smoke tests run outside checkout: verify artifact digests, portable launch, isol
 Windows smoke regression: isolated Python ignores PYTHONUTF8 environment settings. The package CLI now emits ASCII-safe JSON (Unicode escapes preserve values), and test subprocesses explicitly request -X utf8 for diagnostics; a separate raw ASCII JSON check runs without that option. No user data encoding changes.
 
 RC2: exact source payload checks in build and smoke tests; Chromium packaged UI checks on Python 3.12 Windows/Linux. Optional UI evidence directory argument to smoke_distribution. Screenshots are separate artifacts, not bundled resources. See RC2_ACCEPTANCE.md.
+
+RC5: schema 2 manifest includes declared source commit and START_HERE.txt. Verify all six files with tools/verify_release.py before executing any archive. Explicit start initializes examples and opens local foreground analysis. See RELEASE_READINESS.md. No signature or native installer.

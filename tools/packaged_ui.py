@@ -13,7 +13,7 @@ def check_browser(prefix, root, workspace, evidence, variant, logo_sha):
     evidence=Path(evidence).resolve()
     evidence.mkdir(parents=True,exist_ok=True)
     cmd=[str(prefix[0]),"-X","utf8",*[str(x) for x in prefix[1:]],
-         "--workspace",str(workspace),"web","--port","0"]
+         "--workspace",str(workspace),"start","--port","0"]
     # Only the already verified, analysis-only application is launched.
     with subprocess.Popen(cmd,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                           text=True,encoding="utf-8",errors="replace") as process:

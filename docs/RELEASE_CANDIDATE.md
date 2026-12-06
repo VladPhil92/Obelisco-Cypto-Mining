@@ -27,3 +27,6 @@ See RC2_ACCEPTANCE.md for packaged browser tests, source-content verification an
 
 ## RC3 / RC4
 RC3 workspace/market module and RC4 offline paired evidence review extend the analysis-only candidate. Use exact verified 1.0.0rc4 artifact name, not the old RC1 examples. RC4 is not physical or scientific validation itself; see SCIENTIFIC_EVIDENCE.md for evidence limitations.
+
+## RC5
+Use the exact 1.0.0rc5 artifact after verification from a trusted checkout. See RELEASE_READINESS.md for start, verification and remaining gates. No stable release or physical approval.
