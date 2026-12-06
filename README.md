@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.2.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.3.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -65,12 +65,24 @@ python -m obelisco rank experiments/example.csv
 
 La tabla ordena mediciones por H/J (H/s dividido por W). El CSV de ejemplo es sintético, no una prueba real. No se aplica automáticamente ninguna configuración.
 
+## Investigación avanzada (sin minar)
+
+El motor v0.3 diseña ensayos aleatorizados por bloques y analiza mediciones pareadas, con restricciones de temperatura, potencia media de pared y rendimiento. No ejecuta el plan ni aplica perfiles.
+
+```sh
+python -m obelisco plan --max-threads 4 --blocks 6
+python -m obelisco analyze experiments/paired_synthetic.csv
+```
+
+El ejemplo es sintético; no representa ingresos, eficiencia real ni recomendación de hardware. Para el protocolo, formato CSV, fórmulas y limitaciones, consultar [Research Engine](docs/RESEARCH.md). La comparación experimental requiere medición real y confirmación independiente posterior.
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/research.py`: planificación y análisis experimental pareado offline.
 - `obelisco/optimizer.py`: comparación de mediciones experimentales.
 - `obelisco/telemetry.py`: sensores y CSV local.
 - `obelisco/safety.py`: supervisión y parada por seguridad.

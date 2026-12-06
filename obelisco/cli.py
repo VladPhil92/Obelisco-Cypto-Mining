@@ -4,6 +4,7 @@ import sys
 from .hardware import scan
 from .economics import estimate
 from .optimizer import rank
+from .research import plan, analyze
 from .engine import load_config, run
 from .telemetry import sensor_from_config
 from .safety import limits, check
@@ -21,6 +22,20 @@ def main(argv=None):
     e.add_argument("--fee", type=float, default=0.02)
     e.add_argument("--reward", type=float, default=0.6)
     commands.add_parser("rank", help="Ordenar mediciones por H/J").add_argument("csv")
+    p = commands.add_parser("plan", help="Diseño experimental offline")
+    p.add_argument("--max-threads", type=int, required=True)
+    p.add_argument("--blocks", type=int, default=6)
+    p.add_argument("--seconds", type=int, default=120)
+    p.add_argument("--seed", type=int, default=2026)
+    a = commands.add_parser("analyze", help="Análisis de ensayos pareados, sin minería")
+    a.add_argument("csv")
+    a.add_argument("--baseline", type=int, default=1)
+    a.add_argument("--min-blocks", type=int, default=5)
+    a.add_argument("--max-temp", type=float, default=75)
+    a.add_argument("--max-watts", type=float, default=150)
+    a.add_argument("--min-gain", type=float, default=0.05)
+    a.add_argument("--min-rate-ratio", type=float, default=0.90)
+    a.add_argument("--tariff", type=float, default=900)
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -41,12 +56,17 @@ def main(argv=None):
         elif args.command == "estimate":
             result = estimate(args.hashrate, args.watts, args.hours, args.tariff,
                               args.network_hashrate, args.price, args.fee, args.reward)
+        elif args.command == "plan":
+            result = plan(args.max_threads, args.blocks, args.seconds, args.seed)
+        elif args.command == "analyze":
+            result = analyze(args.csv, args.baseline, args.min_blocks, args.max_temp, args.max_watts,
+                             args.min_gain, args.min_rate_ratio, args.tariff)
         elif args.command == "rank":
             result = rank(args.csv)
         else:
             return run(load_config(args.config), args.threads, args.seconds,
                        mining=args.command == "mine", confirm=args.confirm)
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
         return 0
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print("Error: " + str(exc), file=sys.stderr)
