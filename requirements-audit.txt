@@ -1,1 +1,3 @@
 pip-audit==2.9.0
+# Scanner uses Python 3.12 independently of target interpreter.
+filelock==4.3.0

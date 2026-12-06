@@ -57,3 +57,5 @@ Verified v0.9.7 commit 7bbc4eee01e590170e8477386980cd6cfca53ff4: runs 4759834057
 v0.9.8 initial distribution run 47598765663 passed Linux 3.10/3.12 and uploaded artifacts; Windows 3.12 failed decoding console output under isolated Python. Fix ASCII-safe JSON and explicitly select UTF-8 in smoke subprocesses; require new matrix evidence.
 
 Verified v0.9.8 corrected commit d4ba48e9c1f8f4c39caadaf4a1cc7d3653db05ef: all 19 jobs passed in runs 47598869831, 47598869832, 47598869857, 47598869860, 47598869886. v0.9.9 internal review and new regression evidence pending.
+
+Verified v0.9.9: 20/22 CI jobs passed; JS CodeQL extraction failed (47599319385) and 3.10 dependency audit found 44 advisories in scanner transitive filelock 4.1.0 (47599319386). Python CodeQL completed but alerts API inaccessible. Remediation: isolate scanner on Python 3.12 with filelock 4.3.0 and audit scanner plus exact resolved target inventories separately. Improve source layout of condensed JS without changing logic; extraction cause not confirmed. Require new CI, no suppressed findings.
