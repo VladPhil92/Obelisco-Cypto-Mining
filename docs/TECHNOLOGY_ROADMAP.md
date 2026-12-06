@@ -13,4 +13,4 @@ Python: retain research/economics/controller coordination. Rust: evaluate native
 ## Gates
 Each dependency needs purpose, license, supported Python/OS, pinned resolved versions, reproducible install, review and measurements of size/CPU/RAM where relevant. Keep base runtime dependency-free until proven need; tools for testing/building are separate. No claim that adding languages produces better energy efficiency. No release without actual hardware and UI evidence, permissions and security review. Use official documentation, not unreviewed third-party executables.
 ## Next sequence
-0.9.3 rewards dashboard; 0.9.4 unify advisory models; 0.9.5 package; 0.9.6 resource and native lifecycle feasibility; 1.0 RC independent physical validation. Introduce native code only after design review and test evidence. No production mining in CI.
+0.9.3 rewards dashboard; 0.9.4 unify advisory models; 0.9.5 native systems feasibility; 0.9.6 advanced quality engineering; 0.9.7 resource/performance measurements; 0.9.8 packaging; 0.9.9 audit; 1.0 RC independent physical validation. Introduce native code only after design review and test evidence. No production mining in CI.

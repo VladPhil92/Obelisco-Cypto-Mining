@@ -11,6 +11,7 @@ from .predictive import load_evaluation
 from .portfolio import load_portfolio
 from .rewards import load_rewards
 from .unified import load_unified
+from .validation import read_bounded
 from . import __version__
 
 TASKS = {
@@ -36,13 +37,8 @@ def execute(task, path=None):
     digest = None
     if needs_file:
         path = Path(path)
-        if not path.is_file() or path.stat().st_size > MAX_INPUT:
-            raise ValueError("Archivo inexistente o demasiado grande.")
         # Snapshot ensures digest and analysis refer to identical bytes.
-        with path.open("rb") as f:
-            payload = f.read(MAX_INPUT+1)
-        if len(payload) > MAX_INPUT:
-            raise ValueError("Archivo demasiado grande.")
+        payload = read_bounded(path, MAX_INPUT)
         digest = hashlib.sha256(payload).hexdigest()
         from tempfile import TemporaryDirectory
         with TemporaryDirectory(prefix="obelisco-analysis-") as d:

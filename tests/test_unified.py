@@ -81,3 +81,11 @@ class UnifiedTests(unittest.TestCase):
     def test_numeric_overflow(self):
         with self.assertRaises(ValueError):
             estimate(1e300,1e300,24,1e300,1e301,1e300)
+
+    def test_portfolio_ratio_overflow(self):
+        from obelisco.portfolio import evaluate as portfolio
+        data=json.loads(Path("experiments/multi_algorithm_synthetic.json").read_text())
+        data["candidates"][0]["availability_fraction"]=1e-320
+        data["candidates"][0]["other_cost_cop"]=1e15
+        with self.assertRaises(ValueError):
+            portfolio(data)
