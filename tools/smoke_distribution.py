@@ -49,6 +49,11 @@ def smoke(prefix,root):
     assert cost["realized_profit_verified"] is False and cost["operational_authorization"] is False
     assert not workspace.exists()
     run([*args,"cost-study"],root,2)
+    treasury=json.loads(run([*args,"treasury","--example"],root))
+    assert treasury["wallet_balance_xmr"] is None and treasury["payout_address_sha256"] is None
+    assert treasury["funds_moved"] is False and treasury["operational_authorization"] is False
+    assert not workspace.exists()
+    run([*args,"treasury"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

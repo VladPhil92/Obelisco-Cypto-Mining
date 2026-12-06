@@ -73,6 +73,10 @@ def main(argv=None):
     commands.add_parser("readiness", help="Diagnóstico local de preparación del paquete")
     rewards = commands.add_parser("rewards", help="Conciliar recompensas importadas sin custodia")
     rewards.add_argument("json")
+    treasury = commands.add_parser("treasury", help="Revisar plan de tesorería sin custodia")
+    treasury_group = treasury.add_mutually_exclusive_group(required=True)
+    treasury_group.add_argument("--input")
+    treasury_group.add_argument("--example", action="store_true")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -129,6 +133,9 @@ def main(argv=None):
         elif args.command == "rewards":
             from .rewards import load_rewards
             result = load_rewards(args.json)
+        elif args.command == "treasury":
+            from .treasury import load
+            result = load(args.input)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

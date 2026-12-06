@@ -115,6 +115,11 @@ def smoke(bundle,gui):
         assert cost["realized_profit_verified"] is False and cost["operational_authorization"] is False
         assert not workspace.exists()
         run(exe,[*args,"cost-study"],root,2)
+        treasury=json.loads(run(exe,[*args,"treasury","--example"],root))
+        assert treasury["wallet_balance_xmr"] is None and treasury["payout_address_sha256"] is None
+        assert treasury["funds_moved"] is False and treasury["operational_authorization"] is False
+        assert not workspace.exists()
+        run(exe,[*args,"treasury"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile

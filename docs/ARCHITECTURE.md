@@ -108,3 +108,6 @@ El límite de hilos no es límite térmico ni energético. La inicialización de
 
 ## 1.0.0rc1
 Analysis-only package -> doctor read-only -> first-run explicit initialization -> optional local web. Independent scanner and target audit environments. No operational authorization.
+
+## RC19 Treasury foundation
+Explicit local plan -> standard XMR address checksum -> declared destination intent -> separate existing reward and cost reports -> noncustodial JSON review. No wallet RPC, credentials, transfers, operational package or verified profit. See TREASURY_ENGINE.md.
