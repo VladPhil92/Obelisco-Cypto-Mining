@@ -27,4 +27,4 @@ source = ["obelisco"]
 branch = true
 
 [tool.setuptools.package-data]
-obelisco = ["web_assets/*.html", "web_assets/*.css", "web_assets/*.js"]
+obelisco = ["web_assets/*.html", "web_assets/*.css", "web_assets/*.js", "web_assets/*.webp"]

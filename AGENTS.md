@@ -31,3 +31,5 @@ Distribution v0.9.8: use cross-platform-build and sbom-integrity. Maintain analy
 Security v0.9.9: use codeql-review and adversarial-regression. Consult docs/SECURITY_AUDIT.md. Verify scans and actual alerts separately, preserve dependency checks and explicit distribution allowlist. Do not infer full security certification or operational readiness.
 
 RC1: use release-evidence and RELEASE_CANDIDATE.md. Audit resolved target and scanner separately. Doctor read-only; first-run preserves existing files. No operational modules in distributed artifacts and no stable release until gates satisfied.
+
+Visual identity: use brand-identity skill and brand/README.md for all interface and documentation changes. Preserve logo artwork and contrast, do not add external font/icon CDNs or fictional live mining indicators; check local asset budget and browser/desktop regressions.

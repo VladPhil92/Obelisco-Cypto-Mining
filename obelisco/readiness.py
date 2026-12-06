@@ -7,7 +7,7 @@ from . import __version__
 
 def assess():
     root=files("obelisco").joinpath("web_assets")
-    names=("index.html","style.css","app.js")
+    names=("index.html","style.css","app.js","brand-gold.webp")
     assets={name:len(root.joinpath(name).read_bytes()) if root.joinpath(name).is_file() else None for name in names}
     total=sum(v for v in assets.values() if v is not None)
     return {"version":__version__,"platform":platform.system(),"python":platform.python_version(),

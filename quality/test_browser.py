@@ -104,3 +104,13 @@ def test_narrow_view_keyboard(page):
     button.press("Enter")
     expect(page.locator("#title")).to_have_text("Catálogo de algoritmos")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
+def test_brand_identity_and_local_image(page):
+    logo=page.get_by_role("img",name="Logotipo Obelisco Crypto Mining dorado")
+    expect(logo).to_be_visible()
+    expect(logo).to_have_js_property("naturalWidth",300)
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 13, 17)"
+    assert page.evaluate("getComputedStyle(document.querySelector('section')).backgroundColor") == "rgb(21, 26, 33)"
+    page.set_viewport_size({"width":390,"height":844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
