@@ -268,3 +268,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Candidata RC14 aprobada en CI
 [Registro de candidata técnica congelada](docs/ACCEPTED_CANDIDATE.md): commit exacto, artefactos, hashes y requisitos para evaluación local. Hitos B–F pendientes; no lanzamiento comercial.
+
+### Procedencia de compilación RC14
+[Verificación criptográfica de artefactos](docs/PROVENANCE_ACCEPTANCE.md): atestaciones GitHub/Sigstore configuradas para main, sin firma nativa ni autorización comercial. Validación de esta configuración pendiente.

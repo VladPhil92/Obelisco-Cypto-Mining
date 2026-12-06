@@ -39,3 +39,69 @@ jobs:
           path: dist/native/*
           if-no-files-found: error
           retention-days: 14
+
+  attest:
+    # Separate trust boundary: no checkout or execution of downloaded program files.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'VladPhil92/Obelisco-Cypto-Mining'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - artifact: obelisco-native-internal-windows-latest
+            archive: obelisco-analysis-1.0.0rc14-windows-amd64.zip
+          - artifact: obelisco-native-internal-ubuntu-24.04
+            archive: obelisco-analysis-1.0.0rc14-linux-x86_64.tar.gz
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: evidence
+      - name: Check expected delivery files and checksums
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd evidence
+          expected="$(printf '%s\n' "$ARCHIVE" SHA256SUMS native-inventory.json native-manifest.json release-governance.json | sort)"
+          actual="$(find . -mindepth 1 -maxdepth 1 -type f -printf '%f\n' | sort)"
+          test "$actual" = "$expected"
+          test "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 5
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          paths = {os.environ["ARCHIVE"], "native-inventory.json", "native-manifest.json", "release-governance.json"}
+          actual = {}
+          for name in paths:
+              with pathlib.Path(name).open("rb") as stream:
+                  actual[name] = hashlib.file_digest(stream, "sha256").hexdigest()
+          expected = "".join(actual[n] + "  " + n + "\n" for n in sorted(actual))
+          if pathlib.Path("SHA256SUMS").read_text(encoding="ascii") != expected:
+              raise SystemExit("Checksum index mismatch")
+          PY
+      - name: Attest exact delivery files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            evidence/${{ matrix.archive }}
+            evidence/native-manifest.json
+            evidence/native-inventory.json
+            evidence/release-governance.json
+            evidence/SHA256SUMS
+      - name: Verify provenance for all five files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ matrix.archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in "$ARCHIVE" native-manifest.json native-inventory.json release-governance.json SHA256SUMS; do
+            gh attestation verify "evidence/$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native-distribution.yml" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          done

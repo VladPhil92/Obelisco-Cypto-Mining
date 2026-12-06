@@ -23,3 +23,5 @@ Optionally pass --manifest-sha256 from an independently trusted channel. Exact f
 | Physical validation | Separately approved local experiment and independent evidence |
 
 The generated report deliberately cannot mark these gates approved or authorize a public release. Record actual external evidence separately for human review. No LICENSE file found in RC9; no license chosen on owner's behalf. Native GUI installer, original application icon, desktop shortcuts and broader OS acceptance remain pending. No mining performed. Do not infer physical efficiency or commercial profitability from CI. RC10 validation pending.
+
+RC14 hito B: attestation de procedencia de compilación y verificación GitHub CLI configuradas para cinco archivos de cada candidato en main. Ver PROVENANCE_ACCEPTANCE.md. El manifiesto conserva signed=false (sin firma nativa del ejecutable) y no autoriza publicación. La verificación de procedencia es adicional al verificador local.
