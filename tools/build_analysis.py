@@ -14,7 +14,7 @@ from obelisco.workbench import TASKS
 
 ROOT=Path(__file__).resolve().parents[1]
 MODULES=("__init__","analysis_cli","algorithms","bayes","desktop","economics","hardware",
-         "history","optimizer","portfolio","predictive","readiness","research",
+         "history","market","optimizer","portfolio","predictive","readiness","research",
          "reward_batches","rewards","twin","unified","validation","web","workbench")
 ASSETS=("app.js","index.html","style.css","brand-gold.webp")
 FORBIDDEN={"engine.py","backends.py","session.py","safety.py","telemetry.py","cli.py"}

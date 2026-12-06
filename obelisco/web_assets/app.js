@@ -98,7 +98,16 @@ panel.append(list);
 if(r.valuation){const v=r.valuation;
 panel.append(el("p","Valoración declarada, no verificada · "+v.source_label+" · "+v.as_of_utc));
 for(const [k,label] of [["pool_reported","Pagos reportados"],["wallet_observed_by_operator","Pagos observados"]])metric(label+" · valoración COP",v.historical_payments_marked_to_declared_price_cop[k]);
-}break}case "economics":metric("Alternativas",r.reports.length);
+}break}case "market":metric("Par",r.coin+"/"+r.currency);
+metric("Cierre declarado",num(r.last_close)+" "+r.currency);
+metric("Fecha UTC",r.as_of_utc);
+metric("Variación diaria",num(r.last_daily_change_pct)+" %");
+metric("Volatilidad diaria",r.daily_log_volatility_pct===null?"—":num(r.daily_log_volatility_pct)+" %");
+metric("Caída máxima",num(r.max_drawdown_pct)+" %");
+if(r.network){metric("Altura declarada",num(r.network.height));metric("Red declarada H/s",num(r.network.hashrate_hs));}
+bars(r.daily.slice(-20).map(p=>({label:p.date_utc,value:p.close})),"Últimos cierres declarados · "+r.currency);
+break;
+case "economics":metric("Alternativas",r.reports.length);
 bars(r.reports.map(p=>({label:p.coin,value:p.base.net_after_declared_costs_cop})),"Margen base hipotético COP");
 break}$("export").disabled=false}
 async function refresh(){try{const data=await api("/api/history");

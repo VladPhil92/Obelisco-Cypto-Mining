@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "coin": "XMR",
+  "currency": "COP",
+  "source_label": "Example only",
+  "daily": [
+    {
+      "date_utc": "2026-01-01",
+      "close": 800000
+    },
+    {
+      "date_utc": "2026-01-02",
+      "close": 795000
+    },
+    {
+      "date_utc": "2026-01-03",
+      "close": 810000
+    },
+    {
+      "date_utc": "2026-01-04",
+      "close": 805000
+    },
+    {
+      "date_utc": "2026-01-05",
+      "close": 820000
+    }
+  ],
+  "network": {
+    "date_utc": "2026-01-05",
+    "height": 3500000,
+    "hashrate_hs": 5000000000,
+    "block_reward_coin": 0.6
+  }
+}

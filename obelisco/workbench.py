@@ -11,6 +11,7 @@ from .predictive import load_evaluation
 from .portfolio import load_portfolio
 from .rewards import load_rewards
 from .unified import load_unified
+from .market import load_market
 from .validation import read_bounded
 from . import __version__
 
@@ -25,6 +26,7 @@ TASKS = {
     "economics": ("Comparación económica", "multi_algorithm_synthetic.json"),
     "rewards": ("Centro de recompensas", "reward_batches_synthetic.json"),
     "unified": ("Inteligencia unificada", "unified_synthetic.json"),
+    "market": ("Mercado y red blockchain", "market_synthetic.json"),
 }
 MAX_INPUT = 2_000_000
 
@@ -46,7 +48,7 @@ def execute(task, path=None):
             snapshot.write_bytes(payload)
             loaders = {"research": analyze, "twin": load_study,
                        "bayes": load_optimization, "predictive": load_evaluation,
-                       "economics": load_portfolio, "rewards": load_rewards, "unified": load_unified}
+                       "economics": load_portfolio, "rewards": load_rewards, "unified": load_unified, "market": load_market}
             result = loaders[task](snapshot)
         source = result.get("source", "unknown")
     elif task == "hardware":
@@ -101,6 +103,12 @@ def summary(report):
         lines += [f"Decisión sintética: {r['decision']}",
                   f"Perfil modelado: {r['modeled_preference_threads']}",
                   "Sin autorización ni recomendación física."]
+    elif task == "market":
+        lines += [f"{r['coin']}/{r['currency']} | cierre declarado: {r['last_close']:.2f}",
+                  f"Fecha UTC: {r['as_of_utc']} | fuente: {r['source_label']}",
+                  f"Variación último día: {r['last_daily_change_pct']:.3f} %",
+                  f"Caída máxima histórica: {r['max_drawdown_pct']:.3f} %",
+                  "Sin cotización en vivo, verificación on-chain ni señal de trading."]
     return "\n".join(lines)
 
 def report_json(report):

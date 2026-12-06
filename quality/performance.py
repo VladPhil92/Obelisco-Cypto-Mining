@@ -32,6 +32,7 @@ FIXTURES = {
     "economics": "multi_algorithm_synthetic.json",
     "rewards": "reward_batches_synthetic.json",
     "unified": "unified_synthetic.json",
+    "market": "market_synthetic.json",
 }
 
 def distribution(values):

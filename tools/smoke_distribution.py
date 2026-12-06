@@ -35,14 +35,14 @@ def smoke(prefix,root):
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False
     first=first_run["initialization"]
-    assert len(first["created"])==7
+    assert len(first["created"])==8
     second=json.loads(run([*args,"init"],root))
-    assert not second["created"] and len(second["preserved"])==7
+    assert not second["created"] and len(second["preserved"])==8
     result=json.loads(run([*args,"analyze","rewards"],root))
     assert result["source"]=="synthetic"
     assert result["operational_authorization"] is False
     assert result["result"]["wallet_balance_xmr"] is None
-    for task in ("algorithms","plan","research","twin","bayes","predictive","economics","unified"):
+    for task in ("algorithms","plan","research","twin","bayes","predictive","economics","unified","market"):
         report=json.loads(run([*args,"analyze",task],root))
         assert report["operational_authorization"] is False
     target=workspace/"experiments"/"reward_batches_synthetic.json"
