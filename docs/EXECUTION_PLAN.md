@@ -63,3 +63,5 @@ RC28 owner-requested financial acceptance preparation: FINANCIAL_VALIDATION.md. 
 RC29 closes feature expansion, not acceptance. Resolve CI and remaining audit findings, verify exact main delivery and obtain independent review and local evidence. No automatic v1.0 or operational authorization. See RC29_RELEASE_AUDIT.md.
 
 RC30 owner-requested targeted analytical optimization; retain RC29 evidence and workspace, no expansion of operational scope. Fresh exact CI and performance equivalence required; no automatic upgrade or stable release. See RC30_PERFORMANCE.md.
+
+Owner clarified private use only. PERSONAL_ACCEPTANCE.md is the immediate personal evaluation path: first passive OS diagnostics, reviewed source-based analytic evaluation, then separately reviewed physical/operational prerequisites. Commercial signing and distribution deferred, not accepted; no OS security bypass or gate waiver for actual mining.
