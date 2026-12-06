@@ -123,3 +123,6 @@ RC21 declared evidence -> payout cohort by pool timestamp -> RC18 period energy 
 
 ## RC23 Exchange review
 Minimal RC19 treasury plan -> declared external XMR conversion route -> exact atomic fee and minimum checks, declared quote and network compatibility -> conditional credit range or blockers. No exchange connection or execution; RC22 conversion receipts remain separate.
+
+## RC24 Treasury Dashboard
+One local dossier -> validate RC19–23 inputs, reuse canonical nested observations and enforce matching scope -> projected summaries (no raw identifiers) -> CLI and Tk five-tab panel via launcher. Separate dated sections, no financial execution or live updates.

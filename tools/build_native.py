@@ -138,6 +138,11 @@ def smoke(bundle,gui):
         assert exchange["funds_moved"] is False and exchange["operational_authorization"] is False
         assert not workspace.exists()
         run(exe,[*args,"exchange-review"],root,2)
+        summary=json.loads(run(exe,[*args,"treasury-summary","--example"],root))
+        assert summary["profitability"]["declared_marked_cohort_surplus_cop"]["nominal"]=="490.00"
+        assert summary["wallet_balance_xmr"] is None and summary["verified_profit_cop"] is None
+        assert summary["operational_authorization"] is False and not workspace.exists()
+        run(exe,[*args,"treasury-summary"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
@@ -149,6 +154,9 @@ def smoke(bundle,gui):
             dashboard=json.loads(run(exe,[*args,"dashboard-check"],root))
             assert dashboard["dashboard_gui_available"] and dashboard["refresh_passed"]
             assert dashboard["operational_authorization"] is False
+            treasury_gui=json.loads(run(exe,[*args,"treasury-dashboard-check"],root))
+            assert treasury_gui["treasury_gui_available"] and treasury_gui["example_and_clear_passed"]
+            assert treasury_gui["operational_authorization"] is False
             assert not workspace.exists()
         result=json.loads(run(exe,[*args,"first-run"],root))
         assert result["diagnostic"]["example_set_verified"]
