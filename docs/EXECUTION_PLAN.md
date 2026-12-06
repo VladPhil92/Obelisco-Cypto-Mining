@@ -35,3 +35,5 @@ Consolidation baseline e810e832c6a7fa5f260197f5afe80ae3cff03fea approved 28/28. 
 RC14 local analytical subset passed on user-reported Windows equipment. RC15 targeted instrumentation addresses observed missing sensors and power readings; does not close independent B review or physical D/E gates. See HARDWARE_INSTRUMENTATION.md. Preserve previous candidate and user workspace; review and verify new exact-commit artifacts before separate local acceptance.
 
 RC15 automated acceptance passed 28/28. RC16 introduces explicit dashboard visualization only, see HARDWARE_DASHBOARD.md. Preserve RC14 local evidence and workspace; independent B and physical D/E gates remain open. New exact-commit CI pending.
+
+RC16 CI accepted 28/28. RC17 offline review of external energy intervals and declared errors (MEASUREMENT_STUDY.md). Physical D/E and independent B gates remain open. Preserve RC14 local acceptance; RC17 local execution after reviewed exact-commit delivery.

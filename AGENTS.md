@@ -71,3 +71,5 @@ RC14 local acceptance: only explicit synthetic analysis in a new directory, no o
 RC15 instrumentation: read-only bounded local inventory, known sensor channels with source and scope, no inferred wall power or CPU junction temperature. Declared meter intervals separate from OS readings and independently verified evidence. No active mining, stress, privilege, persistent monitor, hardware control or physical/operational approval.
 
 RC16 dashboard: manual single snapshot only, separate declared historical energy from current power, never fabricate readings or authorize operations. Keep no workspace writes, automatic monitoring, mining or new network endpoints. Test actual Tk and web behavior in packages.
+
+RC17 measurement evidence: accept only bounded chronological nonoverlapping whole-system intervals; explicit declared absolute errors, no gap extrapolation, no calibration/physical approval inferred. Separate temperature location and historical mean watts from instantaneous sensors. No mining, workloads, hardware controls or profitability claims.

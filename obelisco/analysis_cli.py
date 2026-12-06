@@ -75,6 +75,10 @@ def main(argv=None):
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
     instrument=commands.add_parser("instrumentation",help="Inventario y sensores de solo lectura; medición externa opcional")
     instrument.add_argument("--measurement",type=Path)
+    measurement=commands.add_parser("measurement-study",help="Revisar intervalos energéticos declarados sin ejecutar cargas")
+    input_group=measurement.add_mutually_exclusive_group(required=True)
+    input_group.add_argument("--input",type=Path)
+    input_group.add_argument("--example",action="store_true")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -109,6 +113,9 @@ def main(argv=None):
         elif args.command=="instrumentation":
             from .instrumentation import report
             result=report(args.measurement)
+        elif args.command=="measurement-study":
+            from .measurement_study import load
+            result=load(args.input)
         elif args.command=="dashboard":
             from .dashboard import launch
             return launch()

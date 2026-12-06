@@ -105,3 +105,5 @@ RC14 e810e832c6a7fa5f260197f5afe80ae3cff03fea: all seven workflows successful (4
 RC14 880a61f3c4fc9aac3dee8a27916e98249d481507: 28/28 CI jobs passed (47642287524 native incl. provenance). User-provided local acceptance: 12/12 modules, 9 fixtures, history and backup recovery passed, 658.08 ms; synthetic analytical evidence, not independent hardware validation. RC15 read-only instrumentation and external declared meter import published; CI pending. See HARDWARE_INSTRUMENTATION.md.
 
 RC15 6fe9704f2b4b487569168b2831e2a95255226a00: all 28 CI jobs successful (47645879707, 47645879584, 47645879532, 47645879588, 47645879595, 47645879596, 47645879630). RC16 read-only desktop dashboard and web hardware report presentation; CI pending. See HARDWARE_DASHBOARD.md. No physical validation.
+
+RC16 ceaa26273e32f9d9ce43658ed5ff7e999f858c54: 28/28 jobs passed in seven workflows (47646496898, 47646496833, 47646496863, 47646496860, 47646496844, 47646496884, 47646496802). RC17 offline measurement study and uncertainty envelope added; CI pending. No measured energy or calibration verified. See MEASUREMENT_STUDY.md.

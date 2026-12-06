@@ -102,6 +102,13 @@ def smoke(bundle,gui):
         assert instrument["scope"]=="read_only_instrumentation" and instrument["external_meter"] is None
         assert instrument["instrumentation"]["wall_power_watts"] is None
         assert instrument["physical_energy_measured"] is False and not workspace.exists()
+        study=json.loads(run(exe,[*args,"measurement-study","--example"],root))
+        assert study["source"]=="synthetic" and study["energy_wh"]==11
+        assert study["mean_wall_watts"]==33 and study["unobserved_gap_seconds"]==300
+        assert study["mean_wall_watts_bounds"][0]<33<study["mean_wall_watts_bounds"][1]
+        assert study["physical_energy_measured"] is False and study["operational_authorization"] is False
+        assert not workspace.exists()
+        run(exe,[*args,"measurement-study"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
@@ -142,7 +149,7 @@ def smoke(bundle,gui):
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
         return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
-                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True,"dashboard_gui_smoke_passed":gui}
+                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True,"dashboard_gui_smoke_passed":gui,"measurement_study_smoke_passed":True}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()

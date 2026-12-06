@@ -36,6 +36,13 @@ def smoke(prefix,root):
     assert instrument["scope"]=="read_only_instrumentation" and instrument["external_meter"] is None
     assert instrument["instrumentation"]["wall_power_watts"] is None
     assert instrument["physical_energy_measured"] is False and not workspace.exists()
+    study=json.loads(run([*args,"measurement-study","--example"],root))
+    assert study["source"]=="synthetic" and study["energy_wh"]==11
+    assert study["mean_wall_watts"]==33 and study["unobserved_gap_seconds"]==300
+    assert study["mean_wall_watts_bounds"][0]<33<study["mean_wall_watts_bounds"][1]
+    assert study["physical_energy_measured"] is False and study["operational_authorization"] is False
+    assert not workspace.exists()
+    run([*args,"measurement-study"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False
