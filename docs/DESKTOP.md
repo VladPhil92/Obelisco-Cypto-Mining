@@ -26,3 +26,5 @@ AGENTS.md is the shared policy. GitHub agent profiles in .github/agents and skil
 Python 3.10 requiere tomli para que Coverage lea pyproject.toml; la dependencia está fijada condicionalmente en requirements-dev.txt. Python 3.11+ usa tomllib de la biblioteca estándar.
 
 The rewards module accepts schema 1 and 2 manual exports. See REWARDS_CENTER.md.
+
+RC6: see DESKTOP_EXPERIENCE.md for the current twelve-module analysis package, launcher, bundled examples and preferences. Historical v0.8 instructions above refer to the development checkout; packaged command syntax differs.

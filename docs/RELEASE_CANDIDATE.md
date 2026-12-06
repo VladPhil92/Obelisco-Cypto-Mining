@@ -30,3 +30,6 @@ RC3 workspace/market module and RC4 offline paired evidence review extend the an
 
 ## RC5
 Use the exact 1.0.0rc5 artifact after verification from a trusted checkout. See RELEASE_READINESS.md for start, verification and remaining gates. No stable release or physical approval.
+
+## RC6
+Graphical launcher and local preferences, verified analysis-only packages remain Wheel/PYZ. See DESKTOP_EXPERIENCE.md. No physical approval or stable release.

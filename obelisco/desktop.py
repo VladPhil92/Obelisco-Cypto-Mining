@@ -6,7 +6,9 @@ from .workbench import TASKS, execute, summary, report_json
 from .history import History
 from . import __version__
 
-def launch(workspace="."):
+def launch(workspace=".", initial_task="hardware"):
+    if initial_task not in TASKS:
+        raise ValueError("Módulo inicial inválido.")
     try:
         import tkinter as tk
         from tkinter import ttk, filedialog, messagebox
@@ -61,7 +63,7 @@ def launch(workspace="."):
     notebook.add(lab, text="Laboratorio")
     notebook.add(past, text="Historial")
     labels = {value[0]: key for key, value in TASKS.items()}
-    task = tk.StringVar(value=next(iter(labels)))
+    task = tk.StringVar(value=TASKS[initial_task][0])
     path = tk.StringVar()
     status = tk.StringVar(value="Listo para análisis offline.")
     current = {"report": None, "busy": False}
@@ -86,6 +88,7 @@ def launch(workspace="."):
         path.set(str(workspace / "experiments" / file) if file else "")
     ttk.Button(controls,text="Ejemplo",command=example).grid(row=1,column=3)
     combo.bind("<<ComboboxSelected>>",lambda _: example())
+    example()
     frame = ttk.Frame(lab)
     frame.pack(fill="both",expand=True,pady=(12,0))
     output = tk.Text(frame,wrap="none",state="disabled",font=(mono, 10), background=surface, foreground=ink, insertbackground=ink, selectbackground=accent, selectforeground=bg)

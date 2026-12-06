@@ -58,6 +58,7 @@ def smoke(prefix,root):
         assert target.read_bytes()==b"preserved user example"
     finally:
         target.write_bytes(original)
+    assert "launcher" in run([*prefix,"--help"],root)
     run([*args,"mine"],root,2)
     run([*args,"benchmark"],root,2)
     return workspace
@@ -93,6 +94,8 @@ def main(output, evidence=None):
         workspace=smoke(wheel_prefix,installed_dir)
         if evidence is not None:
             check_browser(wheel_prefix,installed_dir,workspace,evidence,"wheel",logo_sha)
+            from tools.launcher_smoke import check_launcher
+            check_launcher(python,root)
         run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco.engine') is None; assert importlib.util.find_spec('obelisco.backends') is None"],root)
         run([python,"-I","-m","pip","uninstall","-y","obelisco-analysis"],root)
         run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco') is None"],root)

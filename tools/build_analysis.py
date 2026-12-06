@@ -15,7 +15,7 @@ from obelisco.workbench import TASKS
 
 ROOT=Path(__file__).resolve().parents[1]
 MODULES=("__init__","analysis_cli","algorithms","bayes","desktop","economics","evidence","hardware",
-         "history","market","optimizer","portfolio","predictive","readiness","research",
+         "history","launcher","market","optimizer","portfolio","preferences","predictive","readiness","research",
          "reward_batches","rewards","twin","unified","validation","web","workbench")
 ASSETS=("app.js","index.html","style.css","brand-gold.webp")
 FORBIDDEN={"engine.py","backends.py","session.py","safety.py","telemetry.py","cli.py"}
@@ -129,6 +129,7 @@ def build(output):
         "Checksums alone are not proof of publisher identity.\n\n"
         "Portable: python obelisco-analysis-"+__version__+".pyz start\n"
         "Open the printed local URL in your browser. Ctrl+C closes the server.\n"
+        "Graphical launcher (requires Tk): use launcher instead of start.\n"
         "Windows may use py -3; Linux may use python3.\n"
         "Wheel: install in a fresh Python virtual environment, offline with\n"
         "pip install --no-index --no-deps obelisco_analysis-"+__version__+"-py3-none-any.whl\n"

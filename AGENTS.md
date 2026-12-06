@@ -41,3 +41,5 @@ Workspace: preserve official identity and explicit report provenance. Use market
 RC4: use scientific-evidence skill for paired evidence. Preserve fixed planned scope and failure records, never silently omit incomplete blocks, distinguish nominal inference from measurement uncertainty and independent validation. No mining in CI.
 
 RC5: use release-verification and docs/RELEASE_READINESS.md. Verify download integrity from trusted source before execution, preserve user data, keep start explicit and foreground-only. No stable release or authenticity claim without independent evidence.
+
+RC6: use desktop-experience skill. Launcher and preferences are analysis-only, explicit and local. Preserve visual identity and user data. Verify installed Tk smoke, keep CLI/web fallback, no native installer or physical claims without evidence.
