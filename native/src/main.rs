@@ -115,11 +115,18 @@ fn run(args: &[String]) -> io::Result<u8> {
         }
         [mode] if mode == "fixture-long" => fixture(Duration::from_secs(15)),
         [mode] if mode == "fixture-short" => fixture(Duration::from_secs(2)),
-        [mode] if matches!(mode.as_str(), "self-test" | "deadline-demo" | "parent-loss-demo") => {
+        [mode]
+            if matches!(
+                mode.as_str(),
+                "self-test" | "deadline-demo" | "parent-loss-demo"
+            ) =>
+        {
             demo(mode)
         }
         _ => {
-            eprintln!("Usage: obelisco-native probe | self-test | deadline-demo | parent-loss-demo");
+            eprintln!(
+                "Usage: obelisco-native probe | self-test | deadline-demo | parent-loss-demo"
+            );
             Ok(2)
         }
     }
