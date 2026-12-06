@@ -29,3 +29,5 @@ Hito B: trabajo de procedencia OIDC/Sigstore incorporado en workflow nativo, sep
 Hito B: verificador integral de entrega (DELIVERY_VERIFICATION.md), con dos trabajos de verificación de solo lectura después de atestación. Mantener congelada la funcionalidad y no confundir procedencia con aprobación independiente.
 
 Hito B: verificación integral anterior aprobada (28/28 en 650274e44cb5a7456002f74f992cf9ecea66bf63). Consolidación focalizada de código y dependencias registrada en CODE_CONSOLIDATION.md. Correcciones de límites y comprobaciones de entrega, no nueva expansión funcional. Nueva evidencia CI pendiente; revisión independiente y C–F pendientes.
+
+Consolidation baseline e810e832c6a7fa5f260197f5afe80ae3cff03fea approved 28/28. Local analytical acceptance command added; see LOCAL_HARDWARE_ACCEPTANCE.md. Current CI pending; manual and independent evidence still required before closing B/C.

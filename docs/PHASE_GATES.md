@@ -99,3 +99,5 @@ Hito B follow-up: f9a4e9fbaaf73bdc35c575333692ef92ae068957 native builds 2/2 suc
 During publication, main advanced through externally merged Dependabot PRs. The new change preserves the current workflow and development dependencies; the open PRs at reconciliation were #9. Both platform attestation jobs of run 47640866422 completed successfully. Fresh combined-commit CI is required; no independent review inferred.
 
 RC14 650274e44cb5a7456002f74f992cf9ecea66bf63: siete workflows aprobados, 28/28 jobs; native attestation and read-only verification succeeded (47641277366). Follow-up: CODE_CONSOLIDATION.md documents malformed PR #9, canonical dependency update and targeted backup/inventory corrections with ten tests. Combined CI pending.
+
+RC14 e810e832c6a7fa5f260197f5afe80ae3cff03fea: all seven workflows successful (47641803249, 47641803279, 47641803229, 47641803269, 47641803265, 47641803273, 47641803298), 28/28 jobs. Local analytical acceptance tooling added in next revision, package and unit regressions pending. No physical acceptance.

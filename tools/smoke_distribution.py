@@ -66,6 +66,13 @@ def smoke(prefix,root):
     assert json.loads(run([*prefix,"--workspace",recovered,"restore",backup],root))["experiments"]==9
     assert (recovered/"experiments"/"evidence_synthetic.json").read_bytes()==(workspace/"experiments"/"evidence_synthetic.json").read_bytes()
     run([*prefix,"--workspace",recovered,"restore",backup],root,2)
+    acceptance=root/"analytical acceptance"
+    receipt=json.loads(run([*prefix,"local-acceptance",acceptance,"--confirm"],root))
+    assert receipt["modules_passed"]==12 and receipt["fixtures_verified"]==9
+    assert receipt["history_roundtrip_passed"] and receipt["backup_restore_passed"]
+    assert receipt["operational_authorization"] is False
+    assert json.loads((acceptance/"acceptance.json").read_text(encoding="utf-8"))==receipt
+    run([*prefix,"local-acceptance",acceptance,"--confirm"],root,2)
     assert "launcher" in run([*prefix,"--help"],root)
     run([*args,"mine"],root,2)
     run([*args,"benchmark"],root,2)

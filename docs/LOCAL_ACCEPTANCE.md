@@ -34,3 +34,5 @@ Revisor: pendiente
 Registrar PASS/FAIL/NOT RUN y evidencia redactada por prueba. No subir claves, datos personales ni informes privados al repositorio. Los resultados CI no completan esta tabla. Cualquier fallo bloqueante exige corrección y regresión. Pruebas físicas, contención, firma, licencia propia, revisión independiente y SBOM integral siguen pendientes; ningún resultado autoriza minería o lanzamiento comercial.
 
 Corrección RC14 aprobada: e5f60b5f547a500857b1fe03c5db3b444576dd53. Usar ACCEPTED_CANDIDATE.md para identificar los artefactos, huellas y requisitos de revisión. C01–C10 permanecen NOT RUN.
+
+Automated analytical subset: see LOCAL_HARDWARE_ACCEPTANCE.md for explicit local-acceptance command and receipt. This does not replace C01–C10 manual acceptance or independent review. No real-user evidence recorded yet.

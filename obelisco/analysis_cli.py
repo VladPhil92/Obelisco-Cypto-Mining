@@ -69,6 +69,9 @@ def main(argv=None):
     parser=argparse.ArgumentParser(prog="obelisco-console",description="Obelisco Research Console: análisis local, sin minería.")
     parser.add_argument("--workspace",type=Path,default=default_workspace())
     commands=parser.add_subparsers(dest="command",required=True)
+    acceptance=commands.add_parser("local-acceptance",help="Prueba analítica sintética en directorio nuevo")
+    acceptance.add_argument("directory",type=Path)
+    acceptance.add_argument("--confirm",action="store_true",required=True)
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
     commands.add_parser("first-run",help="Inicializar ejemplos y obtener diagnóstico local")
@@ -94,7 +97,10 @@ def main(argv=None):
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
     args=parser.parse_args(argv)
     try:
-        if args.command=="init":
+        if args.command=="local-acceptance":
+            from .local_acceptance import run
+            result=run(args.directory,args.confirm)
+        elif args.command=="init":
             result=initialize(args.workspace)
         elif args.command=="doctor":
             result=doctor(args.workspace)

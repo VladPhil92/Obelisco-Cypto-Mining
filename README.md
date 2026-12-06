@@ -277,3 +277,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Consolidación de código RC14
 [CODE_CONSOLIDATION.md](docs/CODE_CONSOLIDATION.md): revisión focalizada de dependencias, límites de respaldo e inventario de distribución; revalidación pendiente. Sin expansión operativa.
+
+### Aceptación analítica local RC14
+[Guía de comprobación local](docs/LOCAL_HARDWARE_ACCEPTANCE.md): comando local-acceptance, doce módulos con datos sintéticos, historial, respaldo y recuperación en carpeta nueva. Sin minería ni medición energética. Revisión previa del paquete y CI pendientes.

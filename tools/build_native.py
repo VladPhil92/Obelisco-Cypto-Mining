@@ -122,13 +122,20 @@ def smoke(bundle,gui):
         assert json.loads(run(exe,["--workspace",recovered,"restore",backup],root))["experiments"]==9
         assert (recovered/"experiments"/"evidence_synthetic.json").read_bytes()==(workspace/"experiments"/"evidence_synthetic.json").read_bytes()
         run(exe,["--workspace",recovered,"restore",backup],root,2)
+        acceptance=root/"analytical acceptance"
+        receipt=json.loads(run(exe,["local-acceptance",acceptance,"--confirm"],root))
+        assert receipt["modules_passed"]==12 and receipt["fixtures_verified"]==9
+        assert receipt["backup_restore_passed"] and receipt["history_roundtrip_passed"]
+        assert receipt["operational_authorization"] is False
+        assert json.loads((acceptance/"acceptance.json").read_text(encoding="utf-8"))==receipt
+        run(exe,["local-acceptance",acceptance,"--confirm"],root,2)
         run(exe,[*args,"mine"],root,2)
         run(exe,[*args,"benchmark"],root,2)
         # Removing the portable program cannot remove the separate workspace.
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
         return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
-                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True}
+                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()
