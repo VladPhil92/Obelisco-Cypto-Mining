@@ -31,6 +31,10 @@ Series por sesión -> ajuste RC en train -> calibración conformal por sesión -
 
 Registro estático -> compatibilidad preliminar -> escenarios económicos normalizados en COP y kWh -> reporte sin autorización operativa. Despacho explícito separado, único backend RandomX/XMRig CPU. Ver MULTI_ALGORITHM.md.
 
+## v0.8: Desktop Workbench
+
+Tkinter -> despachador analítico estático -> motores offline -> informes JSON -> historial SQLite y exportación. Hilo de trabajo único; no ruta hacia minería. Ver DESKTOP.md. Empaquetado, dependencias de desarrollo y agentes/skills configurados.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
@@ -50,7 +54,7 @@ Registro estático -> compatibilidad preliminar -> escenarios económicos normal
 - v0.5: búsqueda bayesiana discreta sintética publicada, comparación con búsqueda aleatoria y exhaustiva; validación independiente pendiente.
 - v0.6: identificación térmica RC y validación separada publicadas; integración física, pronóstico de potencia/hashrate y validación externa pendientes.
 - v0.7: catálogo, despacho estático y comparación económica publicados; adaptadores GPU/ASIC y validación física pendientes.
-- v0.8: interfaz de escritorio local e historial.
+- v0.8: laboratorio gráfico local, historial, empaquetado y herramientas publicados; pruebas gráficas reales pendientes.
 - v0.9: auditoría de seguridad, fiabilidad, licencias y distribución.
 - v1.0: validación experimental integral sobre hardware autorizado; ninguna promesa de rentabilidad.
 

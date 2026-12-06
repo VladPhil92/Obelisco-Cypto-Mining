@@ -62,6 +62,8 @@ def main(argv=None):
     commands.add_parser("algorithms", help="Registro de algoritmos y alcance")
     portfolio = commands.add_parser("compare", help="Comparar escenarios económicos offline")
     portfolio.add_argument("json")
+    desktop = commands.add_parser("desktop", help="Laboratorio gráfico local sin minería")
+    desktop.add_argument("--workspace", default=".")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -97,6 +99,9 @@ def main(argv=None):
             result = catalog()
         elif args.command == "compare":
             result = load_portfolio(args.json)
+        elif args.command == "desktop":
+            from .desktop import launch
+            return launch(args.workspace)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

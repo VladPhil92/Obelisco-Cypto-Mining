@@ -1,0 +1,1 @@
+Follow the repository-wide AGENTS.md. Use the local research, quality and security skills when relevant. Never execute mining in CI or cloud. Preserve explicit consent and report synthetic provenance.

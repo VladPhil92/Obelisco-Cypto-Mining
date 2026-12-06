@@ -1,0 +1,90 @@
+"""Offline research workbench shared by the desktop and headless tests."""
+import hashlib
+import json
+from pathlib import Path
+from .algorithms import catalog
+from .hardware import scan
+from .research import plan, analyze
+from .twin import load_study
+from .bayes import load_optimization
+from .predictive import load_evaluation
+from .portfolio import load_portfolio
+from . import __version__
+
+TASKS = {
+    "hardware": ("Diagnóstico de hardware", None),
+    "algorithms": ("Catálogo de algoritmos", None),
+    "plan": ("Diseño experimental", None),
+    "research": ("Análisis de ensayos", "paired_synthetic.csv"),
+    "twin": ("Gemelo digital", "twin_synthetic.json"),
+    "bayes": ("Optimización bayesiana", "bayes_synthetic.json"),
+    "predictive": ("Inteligencia predictiva", "predictive_synthetic.json"),
+    "economics": ("Comparación económica", "multi_algorithm_synthetic.json"),
+}
+MAX_INPUT = 2_000_000
+
+def execute(task, path=None):
+    if not isinstance(task, str) or task not in TASKS:
+        raise ValueError("Tarea no permitida en el laboratorio.")
+    needs_file = TASKS[task][1] is not None
+    if needs_file != (path is not None):
+        raise ValueError("Selecciona un archivo de entrada cuando corresponda.")
+    digest = None
+    if needs_file:
+        path = Path(path)
+        if not path.is_file() or path.stat().st_size > MAX_INPUT:
+            raise ValueError("Archivo inexistente o demasiado grande.")
+        # Snapshot ensures digest and analysis refer to identical bytes.
+        with path.open("rb") as f:
+            payload = f.read(MAX_INPUT+1)
+        if len(payload) > MAX_INPUT:
+            raise ValueError("Archivo demasiado grande.")
+        digest = hashlib.sha256(payload).hexdigest()
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(prefix="obelisco-analysis-") as d:
+            snapshot = Path(d) / ("input.csv" if task == "research" else "input.json")
+            snapshot.write_bytes(payload)
+            loaders = {"research": analyze, "twin": load_study,
+                       "bayes": load_optimization, "predictive": load_evaluation,
+                       "economics": load_portfolio}
+            result = loaders[task](snapshot)
+        source = result.get("source", "unknown")
+    elif task == "hardware":
+        result, source = scan(), "local_diagnostic"
+    elif task == "algorithms":
+        result, source = catalog(), "static_registry"
+    else:
+        result, source = plan(4), "experimental_plan"
+    return {"schema": 1, "app_version": __version__, "task": task,
+            "source": source, "input_file_sha256": digest,
+            "operational_authorization": False, "result": result}
+
+def summary(report):
+    task, r = report["task"], report["result"]
+    lines = [TASKS[task][0], "Origen: " + str(report["source"]),
+             "Solo análisis; no autoriza minería."]
+    if task == "hardware":
+        lines += [f"CPU: {r['cpu']}", f"Hilos lógicos: {r['logical_cpus']}",
+                  f"RAM GiB: {r['ram_gib'] if r['ram_gib'] is not None else 'desconocida'}"]
+    elif task == "algorithms":
+        lines += [f"{a['coin']} | {a['id']} | {a['execution_status']}" for a in r["algorithms"]]
+    elif task == "plan":
+        lines += [f"Bloques: {r['blocks']}", f"Ensayos planificados: {len(r['trials'])}"]
+    elif task == "research":
+        lines += [f"Bloques: {r['blocks']}", f"Perfil exploratorio: {r['selected_threads']}"]
+    elif task == "twin":
+        lines += [f"Escenarios por perfil: {r['scenarios']}", f"Perfil modelado: {r['modeled_best_efficiency_threads']}"]
+    elif task == "bayes":
+        best = r["bayesian"]["best"]
+        lines += [f"Evaluaciones: {r['bayesian']['evaluations']}",
+                  f"Mejor perfil sintético: {best['threads'] if best else 'ninguno'}"]
+    elif task == "predictive":
+        lines += [f"RMSE de prueba: {r['test_metrics']['rmse_c']:.3f} °C",
+                  f"Comprobaciones exploratorias: {r['passes_exploratory_checks']}"]
+    elif task == "economics":
+        lines += [f"{p['coin']} | margen base: {p['base']['net_after_declared_costs_cop']:.2f} COP"
+                  for p in r["reports"]]
+    return "\n".join(lines)
+
+def report_json(report):
+    return json.dumps(report, ensure_ascii=False, sort_keys=True, allow_nan=False, indent=2)

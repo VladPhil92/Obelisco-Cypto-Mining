@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.7.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.8.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -117,12 +117,29 @@ python -m obelisco compare experiments/multi_algorithm_synthetic.json
 
 Solo RandomX/XMRig CPU dispone del adaptador de ejecución experimental. Los otros algoritmos son de análisis exclusivamente; no hay motores GPU/ASIC instalados. No comparar H/s de algoritmos distintos. Los datos económicos de ejemplo son sintéticos, no actuales. Ver [Multi-Algorithm Architecture](docs/MULTI_ALGORITHM.md).
 
+## Obelisco Desktop (v0.8)
+
+Laboratorio gráfico local de ocho módulos, historial SQLite, informes JSON y análisis en un hilo de trabajo. No ofrece controles para iniciar minería. No es necesario instalarlo durante el desarrollo.
+
+```sh
+python -m obelisco desktop --workspace .
+```
+
+Requiere Tkinter y entorno gráfico; SQLite y los motores analíticos usan biblioteca estándar. Ver [Desktop y herramientas de desarrollo](docs/DESKTOP.md). Las pruebas de escritorio son headless; interacción gráfica física pendiente.
+
+## Desarrollo y agentes
+
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete, ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, tres agentes especializados y tres skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/desktop.py`: laboratorio gráfico offline.
+- `obelisco/workbench.py`: interfaz unificada de análisis.
+- `obelisco/history.py`: persistencia local SQLite.
 - `obelisco/algorithms.py`: registro y filtro preliminar de compatibilidad.
 - `obelisco/backends.py`: despacho explícito de adaptadores permitidos.
 - `obelisco/portfolio.py`: comparación económica de escenarios offline.

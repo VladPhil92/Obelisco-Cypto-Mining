@@ -8,3 +8,12 @@ config.local.json
 xmrig
 xmrig-*/
 results/
+
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/
+build/
+dist/
+*.egg-info/

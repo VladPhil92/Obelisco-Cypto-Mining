@@ -1,0 +1,9 @@
+# Obelisco repository instructions
+
+Scope: all contributors and coding agents. Read README and docs/ARCHITECTURE.md before editing. Maintain Python 3.10+ and Windows/Linux support. Keep research/desktop offline and separate from explicitly authorized local execution. Never run mining or XMRig in CI, cloud or third-party hardware; tests must mock process launch. Never weaken consent, thermal checks, duration limits or binary verification. Never add autostart, covert execution, remote workers, credentials or a default wallet. Do not use synthetic results as measured evidence.
+
+Use a small reviewable change, add regression tests, update docs and version consistently. Run:
+    python -m ruff check obelisco tests
+    python -m coverage run -m unittest discover -s tests -v
+    python -m coverage report -m
+Do not claim passing tests without logs. Report outstanding hardware validation, data provenance and model assumptions. Prefer stdlib; add dependencies only for justified functionality and pin versions. No external agent installation, privileged changes, secrets or paid services without authorization. Agent profiles/skills are repository configuration, not running agents.
