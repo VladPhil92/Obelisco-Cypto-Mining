@@ -75,6 +75,11 @@ def main(argv=None):
     integrated=commands.add_parser("integrated-acceptance",help="Aceptación sintética integrada en directorio nuevo")
     integrated.add_argument("directory",type=Path)
     integrated.add_argument("--confirm",action="store_true",required=True)
+    comparison=commands.add_parser("comparison-review",help="Revisar evidencia comparativa declarada")
+    comparison_group=comparison.add_mutually_exclusive_group(required=True)
+    comparison_group.add_argument("--input",type=Path)
+    comparison_group.add_argument("--example",action="store_true")
+    commands.add_parser("comparison-template",help="Imprimir plantilla de comparación sin datos")
     physical=commands.add_parser("physical-review",help="Revisar evidencia pasiva de energía declarada")
     physical_group=physical.add_mutually_exclusive_group(required=True)
     physical_group.add_argument("--input",type=Path)
@@ -147,6 +152,9 @@ def main(argv=None):
         if args.command=="local-acceptance":
             from .local_acceptance import run
             result=run(args.directory,args.confirm)
+        elif args.command in ("comparison-review","comparison-template"):
+            from . import comparison_review
+            result=comparison_review.template() if args.command=="comparison-template" else comparison_review.load(args.input)
         elif args.command in ("physical-review","physical-template"):
             from . import physical_review
             result=physical_review.template() if args.command=="physical-template" else physical_review.load(args.input)

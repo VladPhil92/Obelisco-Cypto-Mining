@@ -87,6 +87,13 @@ def smoke(prefix,root):
     template=json.loads(run([*args,"physical-template"],root))
     assert all(r["measurement"] is None for r in template["observations"]) and not workspace.exists()
     run([*args,"physical-review"],root,2)
+    comparison=json.loads(run([*args,"comparison-review","--example"],root))
+    assert comparison["review_status"]=="declared_criteria_met" and comparison["complete_pairs"]==12
+    assert abs(comparison["statistics"]["paired_statistics"]["median_gain_pct"]-25)<1e-8
+    assert comparison["operational_authorization"] is False and comparison["physical_hardware_validated"] is False
+    blank=json.loads(run([*args,"comparison-template"],root))
+    assert all(r["status"]=="not_run" for p in blank["pairs"] for r in p["observations"]) and not workspace.exists()
+    run([*args,"comparison-review"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

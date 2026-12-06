@@ -91,3 +91,5 @@ RC24 treasury dashboard: recompute from one bounded local dossier, require exact
 RC25: freeze feature expansion; exact-commit CI, verified delivery, independent review and explicit new-directory synthetic acceptance only. Retain failures, never infer external gates or actual profit. No new operational modules or user-data overwrite. See INTEGRATED_ACCEPTANCE.md.
 
 RC26 acceptance tooling only: passive ordinary idle baseline, explicit three slots including failed/not-run, cumulative meter difference with conservative per-reading errors, no workload/control/mining. Evidence references are unverified; no physical/calibration/operational approval. See PHYSICAL_VALIDATION.md.
+
+RC27 acceptance preparation only: fixed counterbalanced 12 pairs, declared preregistration digest and matched scope, retain safety stops and all missing trials; conservative H/J and H/s bounds, no aggregate when blocked. No workload, configuration application, mining or operational authorization. See SUPERVISED_COMPARISON.md.

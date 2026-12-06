@@ -153,6 +153,13 @@ def smoke(bundle,gui):
         template=json.loads(run(exe,[*args,"physical-template"],root))
         assert all(r["measurement"] is None for r in template["observations"]) and not workspace.exists()
         run(exe,[*args,"physical-review"],root,2)
+        comparison=json.loads(run(exe,[*args,"comparison-review","--example"],root))
+        assert comparison["review_status"]=="declared_criteria_met" and comparison["complete_pairs"]==12
+        assert abs(comparison["statistics"]["paired_statistics"]["median_gain_pct"]-25)<1e-8
+        assert comparison["operational_authorization"] is False and comparison["physical_hardware_validated"] is False
+        blank=json.loads(run(exe,[*args,"comparison-template"],root))
+        assert all(r["status"]=="not_run" for p in blank["pairs"] for r in p["observations"]) and not workspace.exists()
+        run(exe,[*args,"comparison-review"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile

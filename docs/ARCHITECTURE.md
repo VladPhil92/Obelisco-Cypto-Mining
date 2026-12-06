@@ -132,3 +132,6 @@ Fixed synthetic financial regressions through RC24 dossier + existing local anal
 
 ## RC26 Physical evidence review
 Fixed passive observation slots + declared meter/counter metadata -> conservative differences -> existing RC17 validator -> explicit incomplete/declaration status, no physical validation claims.
+
+## RC27 Comparative evidence
+Fixed paired protocol + declared observed windows -> scope, chronology, uncertainty and retrospective constraints -> existing evidence statistics only when full declared criteria met. No execution, hardware recommendation or independent verification.
