@@ -128,6 +128,11 @@ def smoke(bundle,gui):
         assert payment["eligible_observed_xmr"]=="0.000500000000" and payment["verified_on_chain"] is False
         assert payment["wallet_balance_xmr"] is None and not workspace.exists()
         run(exe,[*args,"payment-review"],root,2)
+        profit=json.loads(run(exe,[*args,"profitability","--example"],root))
+        assert profit["declared_marked_cohort_surplus_cop"]["nominal"]=="490.00"
+        assert profit["verified_profit_cop"] is None and profit["operational_authorization"] is False
+        assert not workspace.exists()
+        run(exe,[*args,"profitability"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile

@@ -119,3 +119,5 @@ RC19 initial PR #10: native and wheel/PYZ verification failed because workflows 
 RC20 proposed atop RC19 correction: MoneroOcean offline adapter plus explicitly consented source-only GET. No live wallet evidence, CI pending; all prior gates open. See POOL_INTEGRATION.md.
 
 RC21 proposed: offline payment evidence comparison, exact amounts, confirmation/lock/double-spend states, no claims of verified funds. RC19 correction had 6/7 workflows successful at inspection, final quality pending; RC20 and RC21 CI pending. See PAYMENT_VERIFICATION.md.
+
+RC19 corrected PR a0dc934c86455a806c6002160435783cd4b20117 and merged main 169980ccf0f8fb0d14e74ae6bfa84c3fa0f90c76: all seven workflows successful; native run 47649644153 build, attest and delivery verification passed on both OSes. RC20 4624b0bf8a5a0f900a95267d3bc3502de4189368 and RC21 819ef20afa3d134ff818e4ac57cc7602782478bd: six workflows successful each; CodeQL PR trigger filtered out non-main bases. RC22 extends CodeQL PR trigger to all bases, adds conditional cohort economics; fresh CI pending. No independent or physical acceptance.
