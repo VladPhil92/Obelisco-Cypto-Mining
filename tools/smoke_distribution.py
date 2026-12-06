@@ -77,6 +77,9 @@ def smoke(prefix,root):
     assert summary["wallet_balance_xmr"] is None and summary["verified_profit_cop"] is None
     assert summary["operational_authorization"] is False and not workspace.exists()
     run([*args,"treasury-summary"],root,2)
+    financial=json.loads(run([*args,"financial-check"],root))
+    assert financial["cases_passed"]==financial["cases_total"]==16 and financial["status"]=="PASS"
+    assert not workspace.exists()
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False
@@ -118,6 +121,12 @@ def smoke(prefix,root):
     assert receipt["operational_authorization"] is False
     assert json.loads((acceptance/"acceptance.json").read_text(encoding="utf-8"))==receipt
     run([*prefix,"local-acceptance",acceptance,"--confirm"],root,2)
+    integrated=root/"integrated acceptance"
+    receipt=json.loads(run([*prefix,"integrated-acceptance",integrated,"--confirm"],root))
+    assert receipt["status"]=="PASS" and receipt["analytical_modules_passed"]==12 and receipt["fixtures_verified"]==9
+    assert receipt["financial"]["cases_passed"]==16 and receipt["operational_authorization"] is False
+    assert json.loads((integrated/"integrated-acceptance.json").read_text(encoding="utf-8"))==receipt
+    run([*prefix,"integrated-acceptance",integrated,"--confirm"],root,2)
     assert "launcher" in run([*prefix,"--help"],root)
     run([*args,"mine"],root,2)
     run([*args,"benchmark"],root,2)

@@ -72,6 +72,10 @@ def main(argv=None):
     acceptance=commands.add_parser("local-acceptance",help="Prueba analítica sintética en directorio nuevo")
     acceptance.add_argument("directory",type=Path)
     acceptance.add_argument("--confirm",action="store_true",required=True)
+    integrated=commands.add_parser("integrated-acceptance",help="Aceptación sintética integrada en directorio nuevo")
+    integrated.add_argument("directory",type=Path)
+    integrated.add_argument("--confirm",action="store_true",required=True)
+    commands.add_parser("financial-check",help="Comprobar integración financiera sintética sin escritura")
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
     instrument=commands.add_parser("instrumentation",help="Inventario y sensores de solo lectura; medición externa opcional")
     instrument.add_argument("--measurement",type=Path)
@@ -138,6 +142,11 @@ def main(argv=None):
         if args.command=="local-acceptance":
             from .local_acceptance import run
             result=run(args.directory,args.confirm)
+        elif args.command in ("financial-check","integrated-acceptance"):
+            from . import integrated_acceptance as acceptance_checks
+            result=acceptance_checks.financial_check() if args.command=="financial-check" else acceptance_checks.run(args.directory,args.confirm)
+            print(json.dumps(result,ensure_ascii=True,allow_nan=False,indent=2))
+            return 0 if result["status"]=="PASS" else 2
         elif args.command=="init":
             result=initialize(args.workspace)
         elif args.command=="instrumentation":

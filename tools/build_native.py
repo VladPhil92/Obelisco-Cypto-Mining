@@ -143,6 +143,9 @@ def smoke(bundle,gui):
         assert summary["wallet_balance_xmr"] is None and summary["verified_profit_cop"] is None
         assert summary["operational_authorization"] is False and not workspace.exists()
         run(exe,[*args,"treasury-summary"],root,2)
+        financial=json.loads(run(exe,[*args,"financial-check"],root))
+        assert financial["cases_passed"]==financial["cases_total"]==16 and financial["status"]=="PASS"
+        assert not workspace.exists()
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
@@ -180,6 +183,12 @@ def smoke(bundle,gui):
         assert receipt["operational_authorization"] is False
         assert json.loads((acceptance/"acceptance.json").read_text(encoding="utf-8"))==receipt
         run(exe,["local-acceptance",acceptance,"--confirm"],root,2)
+        integrated=root/"integrated acceptance"
+        receipt=json.loads(run(exe,["integrated-acceptance",integrated,"--confirm"],root))
+        assert receipt["status"]=="PASS" and receipt["analytical_modules_passed"]==12 and receipt["fixtures_verified"]==9
+        assert receipt["financial"]["cases_passed"]==16 and receipt["operational_authorization"] is False
+        assert json.loads((integrated/"integrated-acceptance.json").read_text(encoding="utf-8"))==receipt
+        run(exe,["integrated-acceptance",integrated,"--confirm"],root,2)
         run(exe,[*args,"mine"],root,2)
         run(exe,[*args,"benchmark"],root,2)
         # Removing the portable program cannot remove the separate workspace.
