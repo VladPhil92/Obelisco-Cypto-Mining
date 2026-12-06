@@ -28,7 +28,7 @@ jobs:
           python -m pip install --no-build-isolation --no-deps .
           python -m pip check
       - name: Static correctness checks
-        run: python -m ruff check obelisco tests
+        run: python -m ruff check obelisco tests tools/personal_preflight.py
       - name: Test offline modules and report coverage
         run: |
           python -m coverage run -m unittest discover -s tests -v
