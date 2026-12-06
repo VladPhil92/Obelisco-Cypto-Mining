@@ -36,3 +36,6 @@ Graphical launcher and local preferences, verified analysis-only packages remain
 
 ## RC7
 Internal native onedir distribution configured on Windows/Linux; see NATIVE_DISTRIBUTION.md. Retain existing Wheel/PYZ and explicit analysis-only constraints. No native installer, signature or stable release authorization.
+
+## RC8
+Native archive roundtrip and exact inventory gates, see FINAL_ACCEPTANCE.md. Analysis-only internal candidate; no stable or operational approval.

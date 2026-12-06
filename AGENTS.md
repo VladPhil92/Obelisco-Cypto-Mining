@@ -45,3 +45,5 @@ RC5: use release-verification and docs/RELEASE_READINESS.md. Verify download int
 RC6: use desktop-experience skill. Launcher and preferences are analysis-only, explicit and local. Preserve visual identity and user data. Verify installed Tk smoke, keep CLI/web fallback, no native installer or physical claims without evidence.
 
 RC7: use native-distribution skill and NATIVE_DISTRIBUTION.md. Build from staged analysis allowlist, no arbitrary execution, no mining, no autostart. Verify actual native build logs and retain legal, clean-machine, signature and physical gates.
+
+RC8: use final-acceptance and docs/FINAL_ACCEPTANCE.md. Require actual generated archive roundtrip before smoke, maintain resource allowlist and record inventory scope. No public stable release or mining activation; record unresolved gates.

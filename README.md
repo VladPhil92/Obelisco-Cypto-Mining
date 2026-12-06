@@ -2,7 +2,7 @@
 
 ![Obelisco Crypto Mining — identidad dorada](obelisco/web_assets/brand-gold.webp)
 
-**v1.0.0rc7 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc8 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -241,3 +241,6 @@ En el paquete analítico verificado, usa `python obelisco-analysis-1.0.0rc6.pyz 
 
 ## RC7 — Distribución autónoma experimental
 Compilación por sistema con PyInstaller en modo onedir, sin instalación previa de Python. El paquete sigue siendo analítico; abrir el ejecutable inicia el lanzador gráfico. Artefactos internos sujetos a CI, sin firma ni instalador de sistema. [Distribución nativa](docs/NATIVE_DISTRIBUTION.md).
+
+## RC8 — Aceptación de distribución autónoma
+Corrección de rutas de compilación, verificación de recursos exactos, inventario SHA-256 de archivos, prueba del archivo comprimido tras extracción y medición de tamaño/tiempo de diagnóstico. [Criterios RC8](docs/FINAL_ACCEPTANCE.md). Candidata analítica interna, no instalador firmado.

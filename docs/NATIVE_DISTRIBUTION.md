@@ -13,3 +13,5 @@ Windows artifact ZIP and Linux TAR.GZ preserve the onedir layout (Linux symlinks
 Dependency audit now includes native build requirements in existing Linux target environments. Does not cover Windows-specific build dependencies, bundled interpreter/Tcl/Tk, OS libraries, or native binary CVEs comprehensively. PyInstaller has a distribution exception; review actual licenses and notices of bundled components and Obelisco ownership before public distribution. No license choice inferred. Runtime size/performance and clean-system Windows/Linux tests remain open. Native installer, icon resource and digital signature pending. Physical validation and actual mining not performed.
 
 Current RC7 CI pending.
+
+RC8: absolute resource paths fix RC7 failure; exact resource sets and generated archive roundtrip now required before smoke. Actual generated file inventory and archive/diagnostic metrics accompany artifacts. Linux runner Ubuntu 24.04. See FINAL_ACCEPTANCE.md. Prior note on pending roundtrip superseded by implementation, not by verified CI evidence.

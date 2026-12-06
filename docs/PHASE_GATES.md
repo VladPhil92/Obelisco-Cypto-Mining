@@ -73,3 +73,5 @@ RC4 2ab223a7c69e17372a221f79a569295ceeda31a6: all six workflows successful (4760
 RC5 61cf823876f9016e6423444021b8122b27666078: all six workflows successful (47604250033, 47604250039, 47604250053, 47604250080, 47604250018, 47604250013). RC6 graphical launcher, preference persistence and installed Tk smoke checks; latest CI pending. Native installers, signature, license and independent/physical validation remain open. See DESKTOP_EXPERIENCE.md.
 
 RC6 634f5a0dc748154da3d8cdd07964e95f15e3cc72: all six workflows successful (47605048002, 47605047959, 47605048003, 47605047995, 47605047940, 47605048018). RC7 PyInstaller onedir internal builds, relocated executable and GUI smoke, native archive digest. Latest CI pending; clean OS without Python, full bundled license/inventory, signature and physical validation remain gates. See NATIVE_DISTRIBUTION.md.
+
+RC7 c8f942a0467f4ef1ea484004b2b69fcbe50b7824: six workflows passed, native distribution failed on both OSes (47606983335). Absolute resource path correction facc3d7b38e1418d67caa930b0d5e874cee0c401. RC8 archive roundtrip, inventory and runtime metrics added; current CI pending. See FINAL_ACCEPTANCE.md.

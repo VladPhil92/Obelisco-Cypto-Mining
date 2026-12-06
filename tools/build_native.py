@@ -8,11 +8,13 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from obelisco import __version__
-from tools.build_analysis import ROOT, MODULES, stage
+from tools.build_analysis import ROOT, MODULES, ASSETS, stage
+from obelisco.workbench import TASKS
 
 ENTRY = """import sys
 import importlib.util
@@ -55,13 +57,17 @@ def verify_bundle(bundle):
               "obelisco.workbench","obelisco.preferences"}
     if not required.issubset(actual) or not actual.issubset(allowed):
         raise ValueError("Unexpected or missing application modules: "+str(sorted(actual)))
+    resource_names={"web_assets":set(ASSETS),
+                    "fixtures":{v[1] for v in TASKS.values() if v[1]}}
     for directory in ("web_assets","fixtures"):
         expected=ROOT/("obelisco/web_assets" if directory=="web_assets" else "experiments")
         packaged=bundle/"_internal"/"obelisco"/directory
         if not packaged.is_dir():
             raise ValueError("Missing packaged resource directory.")
+        if {p.name for p in packaged.iterdir()}!=resource_names[directory]:
+            raise ValueError("Unexpected or missing packaged resources.")
         for path in packaged.iterdir():
-            if not path.is_file() or path.read_bytes()!=(expected/path.name).read_bytes():
+            if path.is_symlink() or not path.is_file() or path.read_bytes()!=(expected/path.name).read_bytes():
                 raise ValueError("Packaged resource differs from checkout.")
     return exe
 
@@ -83,7 +89,9 @@ def smoke(bundle,gui):
         workspace=root/"user data"
         args=["--workspace",workspace]
         assert "launcher" in run(exe,["--help"],root)
+        started=time.perf_counter()
         readiness=json.loads(run(exe,[*args,"readiness"],root))
+        readiness_ms=(time.perf_counter()-started)*1000
         assert readiness["version"]==__version__ and readiness["static_asset_budget_pass"]
         assert not workspace.exists()
         doctor=json.loads(run(exe,[*args,"doctor"],root))
@@ -104,6 +112,8 @@ def smoke(bundle,gui):
         # Removing the portable program cannot remove the separate workspace.
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
+        return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
+                "gui_checked":gui,"workspace_preserved":True}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()
@@ -120,6 +130,68 @@ def pack(bundle,output):
         with tarfile.open(path,"w:gz",dereference=False) as archive:
             archive.add(bundle,arcname="Obelisco")
     return path
+
+def inventory(bundle):
+    """Inventory of actual generated files, not a component-license SBOM."""
+    root=Path(bundle).resolve()
+    entries=[]
+    for path in sorted(root.rglob("*")):
+        name=path.relative_to(root).as_posix()
+        if path.is_symlink():
+            if not path.resolve(strict=True).is_relative_to(root):
+                raise ValueError("External bundle link.")
+            entries.append({"path":name,"type":"symlink","target":os.readlink(path)})
+        elif path.is_file():
+            entries.append({"path":name,"type":"file","bytes":path.stat().st_size,"sha256":digest(path)})
+        elif not path.is_dir():
+            raise ValueError("Unsupported bundle entry.")
+    return entries
+
+def roundtrip(archive,bundle,destination):
+    """Only unpack an archive generated in the current trusted build."""
+    expected=inventory(bundle)
+    files={e["path"]:e for e in expected}
+    directories={"Obelisco"}
+    for p in bundle.rglob("*"):
+        if p.is_dir() and not p.is_symlink():
+            directories.add("Obelisco/"+p.relative_to(bundle).as_posix())
+    names={"Obelisco/"+name for name in files}
+    destination.mkdir()
+    if archive.suffix==".zip":
+        with zipfile.ZipFile(archive) as z:
+            items=z.infolist()
+            if len(items)!=len(names) or {i.filename for i in items}!=names:
+                raise ValueError("Archive names differ from build.")
+            for item in items:
+                e=files[item.filename.removeprefix("Obelisco/")]
+                if e["type"]!="file" or item.file_size!=e["bytes"]:
+                    raise ValueError("Archive member differs from build.")
+                target=destination/item.filename
+                target.parent.mkdir(parents=True,exist_ok=True)
+                with z.open(item) as reader,target.open("xb") as writer:
+                    shutil.copyfileobj(reader,writer)
+    else:
+        # Python 3.12 native build only; data filter rejects unsafe link targets.
+        with tarfile.open(archive,"r:gz") as t:
+            items=t.getmembers()
+            if len(items)!=len(names|directories) or {i.name for i in items}!=names|directories:
+                raise ValueError("Archive names differ from build.")
+            for item in items:
+                if item.name in directories:
+                    if not item.isdir():
+                        raise ValueError("Unexpected archive directory.")
+                    continue
+                e=files[item.name.removeprefix("Obelisco/")]
+                if e["type"]=="symlink":
+                    if not item.issym() or item.linkname!=e["target"]:
+                        raise ValueError("Archive link differs from build.")
+                elif not item.isfile() or item.size!=e["bytes"]:
+                    raise ValueError("Archive member differs from build.")
+            t.extractall(destination,members=items,filter="data")
+    extracted=destination/"Obelisco"
+    if inventory(extracted)!=expected:
+        raise ValueError("Extracted bundle differs from build inventory.")
+    return extracted
 
 def build(output,gui=True):
     output=Path(output).resolve()
@@ -146,7 +218,6 @@ def build(output,gui=True):
         subprocess.run([*command,str(entry)],cwd=source,check=True,timeout=600)
         bundle=root/"dist"/"Obelisco"
         verify_bundle(bundle)
-        smoke(bundle,gui)
         (bundle/"START_HERE.txt").write_text(
             "OBELISCO / RESEARCH CONSOLE\nExperimental analysis-only candidate; unsigned.\n"
             "Extract the entire archive to a local folder. Keep _internal next to Obelisco.\n"
@@ -159,14 +230,24 @@ def build(output,gui=True):
             "Checksums are not signatures. Internal testing only; license review pending.\n",
             encoding="utf-8")
         archive=pack(bundle,output)
+        entries=inventory(bundle)
+        restored=roundtrip(archive,bundle,root/"extracted")
+        metrics=smoke(restored,gui)
+        inventory_path=output/"native-inventory.json"
+        inventory_path.write_text(json.dumps({"schema":1,"scope":"generated_file_inventory_not_sbom",
+            "entries":entries},indent=2)+"\n",encoding="utf-8")
     manifest={"schema":1,"version":__version__,"platform":platform.system(),
               "architecture":platform.machine(),"python":platform.python_version(),
               "source_commit":os.environ.get("GITHUB_SHA"),
               "archive":archive.name,"bytes":archive.stat().st_size,"sha256":digest(archive),
               "mode":"local_analysis_only","signed":False,"gui_smoke_passed":gui,
+              "archive_roundtrip_passed":True,"inventory_sha256":digest(inventory_path),
+              "file_count":sum(e["type"]=="file" for e in entries),
+              "uncompressed_file_bytes":sum(e.get("bytes",0) for e in entries),
+              "smoke_metrics":metrics,
               "operational_authorization":False}
     (output/"native-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
-    (output/"SHA256SUMS").write_text(manifest["sha256"]+"  "+archive.name+"\n",encoding="ascii")
+    (output/"SHA256SUMS").write_text("".join(digest(p)+"  "+p.name+"\n" for p in sorted(output.iterdir()) if p.is_file()),encoding="ascii")
     print(json.dumps(manifest,indent=2))
 
 if __name__=="__main__":

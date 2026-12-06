@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch, Mock
 from obelisco.analysis_cli import main
-from tools.build_native import ENTRY, digest
+from tools.build_native import ENTRY, digest, inventory, roundtrip
+import zipfile
 from tools.build_analysis import MODULES
 
 class NativeDistributionTests(unittest.TestCase):
@@ -29,3 +30,42 @@ class NativeDistributionTests(unittest.TestCase):
             self.assertFalse(workspace.exists())
         root.update_idletasks.assert_called_once()
         root.destroy.assert_called_once()
+
+
+    def test_archive_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            bundle=root/"bundle"
+            bundle.mkdir()
+            (bundle/"example.txt").write_bytes(b"fixture")
+            archive=root/"fixture.zip"
+            with zipfile.ZipFile(archive,"w") as z:
+                z.write(bundle/"example.txt","Obelisco/example.txt")
+            restored=roundtrip(archive,bundle,root/"extracted")
+            self.assertEqual(inventory(restored),inventory(bundle))
+
+    def test_archive_changed_payload_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            bundle=root/"bundle"
+            bundle.mkdir()
+            (bundle/"example.txt").write_bytes(b"fixture")
+            archive=root/"fixture.zip"
+            with zipfile.ZipFile(archive,"w") as z:
+                z.writestr("Obelisco/example.txt",b"changed")
+            with self.assertRaises(ValueError):
+                roundtrip(archive,bundle,root/"extracted")
+
+    def test_unexpected_member_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            bundle=root/"bundle"
+            bundle.mkdir()
+            (bundle/"example.txt").write_bytes(b"fixture")
+            archive=root/"fixture.zip"
+            with zipfile.ZipFile(archive,"w") as z:
+                z.writestr("Obelisco/example.txt",b"fixture")
+                z.writestr("unexpected.txt",b"fixture")
+            with self.assertRaises(ValueError):
+                roundtrip(archive,bundle,root/"extracted")
+            self.assertFalse((root/"extracted"/"unexpected.txt").exists())
