@@ -87,6 +87,10 @@ def main(argv=None):
     treasury_group=treasury.add_mutually_exclusive_group(required=True)
     treasury_group.add_argument("--input",type=Path)
     treasury_group.add_argument("--example",action="store_true")
+    pool=commands.add_parser("pool-report",help="Normalizar captura local de MoneroOcean")
+    pool_group=pool.add_mutually_exclusive_group(required=True)
+    pool_group.add_argument("--input",type=Path)
+    pool_group.add_argument("--example",action="store_true")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -129,6 +133,9 @@ def main(argv=None):
             result=load(args.input)
         elif args.command=="treasury":
             from .treasury import load
+            result=load(args.input)
+        elif args.command=="pool-report":
+            from .pool_import import load
             result=load(args.input)
         elif args.command=="dashboard":
             from .dashboard import launch

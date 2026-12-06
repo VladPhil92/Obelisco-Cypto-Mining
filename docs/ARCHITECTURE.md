@@ -111,3 +111,6 @@ Analysis-only package -> doctor read-only -> first-run explicit initialization -
 
 ## RC19 Treasury foundation
 Explicit local plan -> standard XMR address checksum -> declared destination intent -> separate existing reward and cost reports -> noncustodial JSON review. No wallet RPC, credentials, transfers, operational package or verified profit. See TREASURY_ENGINE.md.
+
+## RC20 Mining Pool adapter
+Offline normalization of MoneroOcean stats, first payment page and declared policy -> existing reward engine. Source-only explicit fixed-host HTTPS GET, excluded from analytical distribution. No wallet balance, transfers or mining authorization.

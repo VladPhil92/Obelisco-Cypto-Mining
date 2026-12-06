@@ -115,3 +115,5 @@ RC17 final inspection: all seven workflows completed successfully, 28/28 jobs. R
 RC19 proposed: offline treasury foundation, address checksum vectors, declared destination, separate reward and cost reports, package smoke. CI and independent review pending; no verified payouts, physical operation or live transfer. See TREASURY_ENGINE.md.
 
 RC19 initial PR #10: native and wheel/PYZ verification failed because workflows still expected RC18; builds produced RC19. Updated workflow version/attestation archive expectations to RC19. Fresh CI required; no approval inferred.
+
+RC20 proposed atop RC19 correction: MoneroOcean offline adapter plus explicitly consented source-only GET. No live wallet evidence, CI pending; all prior gates open. See POOL_INTEGRATION.md.

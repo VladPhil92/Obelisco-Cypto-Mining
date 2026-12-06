@@ -21,7 +21,7 @@ from tools.release_governance import collect, verify as verify_release
 ENTRY = """import sys
 import importlib.util
 from obelisco.analysis_cli import main
-for name in ("engine", "backends", "session", "safety", "telemetry", "cli"):
+for name in ("engine", "backends", "session", "safety", "telemetry", "cli", "pool_live"):
     if importlib.util.find_spec("obelisco."+name) is not None:
         raise RuntimeError("Unexpected operational module in analysis build.")
 raise SystemExit(main(sys.argv[1:] or ["launcher"]))
@@ -120,6 +120,10 @@ def smoke(bundle,gui):
         assert treasury["funds_moved"] is False and treasury["operational_authorization"] is False
         assert not workspace.exists()
         run(exe,[*args,"treasury"],root,2)
+        pool=json.loads(run(exe,[*args,"pool-report","--example"],root))
+        assert pool["pool_pending_xmr"]=="0.000250000000" and pool["wallet_balance_xmr"] is None
+        assert pool["operational_authorization"] is False and not workspace.exists()
+        run(exe,[*args,"pool-query"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile

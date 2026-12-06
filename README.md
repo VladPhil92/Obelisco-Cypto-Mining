@@ -2,7 +2,7 @@
 
 ![Obelisco Crypto Mining — identidad dorada](obelisco/web_assets/brand-gold.webp)
 
-**v1.0.0rc19 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc20 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -295,3 +295,6 @@ Desde el lanzador, abre Panel de hardware o usa `obelisco-console dashboard`. Ac
 
 ## RC19 — Treasury Engine (fundamentos)
 Revisión local de dirección pública XMR mediante checksum Keccak, destino declarativo y reutilización separada de informes de recompensas y costos. `python -m obelisco treasury --example` (checkout) u `obelisco-console treasury --example` (paquete analítico). Sin custodia, API, transferencia, saldo verificado ni autorización de minería. [Guía RC19](docs/TREASURY_ENGINE.md).
+
+## RC20 — Mining Pool Integration
+Primer adaptador MoneroOcean, importación offline de estadísticas, primera página de pagos y política declarada. `python -m obelisco pool-report --example` o `obelisco-console pool-report --example`. Consulta HTTPS de solo lectura exclusivamente desde checkout, consentimiento explícito; sin minería, credenciales, saldo verificado ni transferencias. [Guía RC20](docs/POOL_INTEGRATION.md).
