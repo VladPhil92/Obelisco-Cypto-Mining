@@ -29,3 +29,5 @@ The new developer-only preflight is not in the analytic artifact and requires fr
 5. Real mining evaluation requires separate explicit operator consent, validated local hardware, pool eligibility and address/network checks, independently verified security, physical and legal review. Reconcile actual receipts and costs separately. No schedule or guarantee for payout or profit.
 
 Keep all commercial requirements deferred, not misrepresented as approved. Do not claim commercial code signing is a requirement to run reviewed Python source in an appropriate personal test environment. No independent review or physical acceptance inferred from this change.
+
+Owner local OS evidence: Intel Core 3 100U, 6 physical/8 logical cores, 7.65 GiB RAM, Python 3.12.10, Windows 11 Home; observed free RAM below 1 GiB, local daemon subsequently stopped, wallet remote mode. LHM showed physical readings; supplied short CSV has one-second timestamps, not stability evidence. Passive LHM diagnostic is separate from engine; no mining or physical approval. See TELEMETRY.md. Unit workflow duplicate run key from combined branches corrected, fresh exact CI required.
