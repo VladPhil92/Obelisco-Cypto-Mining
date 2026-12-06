@@ -35,6 +35,10 @@ Registro estático -> compatibilidad preliminar -> escenarios económicos normal
 
 Tkinter -> despachador analítico estático -> motores offline -> informes JSON -> historial SQLite y exportación. Hilo de trabajo único; no ruta hacia minería. Ver DESKTOP.md. Empaquetado, dependencias de desarrollo y agentes/skills configurados.
 
+## v0.8.1: Research Console
+
+HTML/CSS/JS -> HTTP loopback con token -> workbench offline -> SQLite. Sin endpoints de minería. Ver WEB.md y PRODUCT_PLAN.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

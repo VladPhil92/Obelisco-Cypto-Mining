@@ -64,6 +64,9 @@ def main(argv=None):
     portfolio.add_argument("json")
     desktop = commands.add_parser("desktop", help="Laboratorio gráfico local sin minería")
     desktop.add_argument("--workspace", default=".")
+    web = commands.add_parser("web", help="Consola web local de investigación")
+    web.add_argument("--workspace", default=".")
+    web.add_argument("--port", type=int, default=8765)
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -102,6 +105,9 @@ def main(argv=None):
         elif args.command == "desktop":
             from .desktop import launch
             return launch(args.workspace)
+        elif args.command == "web":
+            from .web import serve
+            return serve(args.workspace, args.port)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

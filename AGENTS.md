@@ -7,3 +7,5 @@ Use a small reviewable change, add regression tests, update docs and version con
     python -m coverage run -m unittest discover -s tests -v
     python -m coverage report -m
 Do not claim passing tests without logs. Report outstanding hardware validation, data provenance and model assumptions. Prefer stdlib; add dependencies only for justified functionality and pin versions. No external agent installation, privileged changes, secrets or paid services without authorization. Agent profiles/skills are repository configuration, not running agents.
+
+For frontend/backend and releases, read docs/WEB.md and docs/PRODUCT_PLAN.md, use local-console and release-readiness skills. No browser mining endpoints, no private wallet keys, distinguish estimates from payments. Verify CI logs and retain Python 3.10 compatibility.

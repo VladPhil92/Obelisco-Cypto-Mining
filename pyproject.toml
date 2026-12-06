@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "obelisco-research"
-version = "0.8.0"
+version = "0.8.1"
 description = "Local offline mining research workbench"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,3 +25,6 @@ select = ["E9", "F63", "F7", "F82"]
 [tool.coverage.run]
 source = ["obelisco"]
 branch = true
+
+[tool.setuptools.package-data]
+obelisco = ["web_assets/*.html", "web_assets/*.css", "web_assets/*.js"]
