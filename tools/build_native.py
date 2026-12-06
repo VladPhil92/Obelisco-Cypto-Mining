@@ -110,6 +110,9 @@ def smoke(bundle,gui):
             assert check["gui_available"] and not check["operational_authorization"]
             center=json.loads(run(exe,[*args,"workspace-gui-check"],root))
             assert center["gui_available"] and not center["operational_authorization"]
+            dashboard=json.loads(run(exe,[*args,"dashboard-check"],root))
+            assert dashboard["dashboard_gui_available"] and dashboard["refresh_passed"]
+            assert dashboard["operational_authorization"] is False
             assert not workspace.exists()
         result=json.loads(run(exe,[*args,"first-run"],root))
         assert result["diagnostic"]["example_set_verified"]
@@ -139,7 +142,7 @@ def smoke(bundle,gui):
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
         return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
-                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True}
+                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True,"dashboard_gui_smoke_passed":gui}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()

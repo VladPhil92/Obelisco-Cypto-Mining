@@ -1,0 +1,11 @@
+# RC16 — Hardware dashboard
+
+RC15 commit 6fe9704f2b4b487569168b2831e2a95255226a00: all seven workflows and 28 jobs passed, including native distribution, attestations and read-only verification (47645879630). RC14 user-reported local analytical acceptance remains the baseline, not a physical benchmark.
+
+RC16 adds a desktop hardware panel from the launcher or command dashboard. The window is read-only; no workspace initialization or writes. Select Actualizar diagnóstico for one explicit OS snapshot. One worker at a time; controls and close blocked until completion, Tk updates on main thread. No recurring sampler. CPU label, logical CPU count, reported RAM and platform; explicit OS display adapter and temperature channel source/scope; UTC snapshot timestamp. Current wall power, hashrate and income remain unknown. A user-selected external meter JSON uses RC15 validation, shown separately with historical interval and calculated mean wall watts; never replaces current wall power or CPU thermal channels. New refresh without a file clears imported record. Failure retains prior readings with visible status. No direct Windows temperature provider or energy meter integration; no calibration claims, drivers, privileged controls, mining, stress or automatic monitoring.
+
+Existing local web hardware reports show observed time, adapter labels and thermal channel origin. No new HTTP endpoints or permissions. Older reports without instrumentation show unavailable details. Panel general reflects the last opened report, not a current live reading.
+
+Four view-model unit tests, installed-wheel Tk refresh and synthetic external import checks, actual native dashboard-check, and packaged browser hardware-report checks. CI pending. No new runtime dependencies. Retain existing twelve modules and backup format; use separate directory and review new exact-commit artifacts. User need not change their installed RC14 until RC16 is validated and reviewed.
+
+Next: scientific measurement evidence using user-owned independent instrumentation, with declared data and uncertainty, not active mining. Independent security and license review, physical validation, clean-machine tests and native signing remain open.

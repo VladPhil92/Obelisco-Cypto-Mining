@@ -75,6 +75,8 @@ def main(argv=None):
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
     instrument=commands.add_parser("instrumentation",help="Inventario y sensores de solo lectura; medición externa opcional")
     instrument.add_argument("--measurement",type=Path)
+    commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
+    commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
     commands.add_parser("first-run",help="Inicializar ejemplos y obtener diagnóstico local")
     commands.add_parser("readiness",help="Diagnóstico del paquete sin cambios en disco")
@@ -107,6 +109,12 @@ def main(argv=None):
         elif args.command=="instrumentation":
             from .instrumentation import report
             result=report(args.measurement)
+        elif args.command=="dashboard":
+            from .dashboard import launch
+            return launch()
+        elif args.command=="dashboard-check":
+            from .dashboard import gui_check
+            result=gui_check()
         elif args.command=="doctor":
             result=doctor(args.workspace)
         elif args.command=="first-run":

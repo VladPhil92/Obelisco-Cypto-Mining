@@ -11,6 +11,7 @@ from obelisco.workbench import TASKS,execute
 from obelisco.history import History
 from obelisco.analysis_cli import initialize
 from obelisco.workspace_center import create_window as center_window
+from obelisco.dashboard import create_window as dashboard_window
 from unittest.mock import patch
 import time
 import json
@@ -24,6 +25,37 @@ with TemporaryDirectory() as d:
         root.update()
         assert 'Validación física: pendiente.' in root.nametowidget('.panel.diagnostic').get('1.0','end')
         assert not workspace.exists()
+        dashboard,values,dstatus,external=dashboard_window(root)
+        try:
+            button=dashboard.nametowidget('panel.actions.refresh')
+            button.invoke()
+            end=time.monotonic()+20
+            while button.instate(['disabled']):
+                if time.monotonic()>end:
+                    raise TimeoutError('Dashboard refresh timeout')
+                dashboard.update()
+                time.sleep(.02)
+            assert dstatus.get()=='Diagnóstico actualizado.'
+            assert values['power'].get()=='No disponible'
+            assert not workspace.exists()
+            meter=Path(d)/'meter.json'
+            meter.write_text(json.dumps({'schema':1,'source':'operator_declared_external_meter',
+                'scope':'whole_system_wall','started_at_utc':'2026-12-06T12:00:00Z',
+                'ended_at_utc':'2026-12-06T12:10:00Z','energy_wh':5,
+                'temperature_c':None,'temperature_location':None}),encoding='utf-8')
+            with patch('tkinter.filedialog.askopenfilename',return_value=str(meter)):
+                dashboard.nametowidget('panel.actions.import').invoke()
+            end=time.monotonic()+20
+            while button.instate(['disabled']):
+                if time.monotonic()>end:
+                    raise TimeoutError('Dashboard import timeout')
+                dashboard.update()
+                time.sleep(.02)
+            assert dstatus.get()=='Diagnóstico actualizado.'
+            assert '30.00 W' in external.get()
+            assert values['power'].get()=='No disponible'
+        finally:
+            dashboard.destroy()
         root.nametowidget('.panel.module').set(TASKS['evidence'][0])
         root.nametowidget('.panel.save').invoke()
         assert load(workspace)['initial_module']=='evidence'

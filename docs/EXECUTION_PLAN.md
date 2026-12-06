@@ -33,3 +33,5 @@ Hito B: verificación integral anterior aprobada (28/28 en 650274e44cb5a7456002f
 Consolidation baseline e810e832c6a7fa5f260197f5afe80ae3cff03fea approved 28/28. Local analytical acceptance command added; see LOCAL_HARDWARE_ACCEPTANCE.md. Current CI pending; manual and independent evidence still required before closing B/C.
 
 RC14 local analytical subset passed on user-reported Windows equipment. RC15 targeted instrumentation addresses observed missing sensors and power readings; does not close independent B review or physical D/E gates. See HARDWARE_INSTRUMENTATION.md. Preserve previous candidate and user workspace; review and verify new exact-commit artifacts before separate local acceptance.
+
+RC15 automated acceptance passed 28/28. RC16 introduces explicit dashboard visualization only, see HARDWARE_DASHBOARD.md. Preserve RC14 local evidence and workspace; independent B and physical D/E gates remain open. New exact-commit CI pending.

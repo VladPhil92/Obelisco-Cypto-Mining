@@ -16,6 +16,21 @@ headers["Content-Type"]="application/json";
 options.body=JSON.stringify(body)}const response=await fetch(path,options),data=await response.json();
 if(!response.ok)throw new Error(data.error||"Error local.");
 return data}
+function hardwareMetrics(r,target){
+metric("CPU",r.cpu,target);
+metric("Hilos lógicos",r.logical_cpus,target);
+metric("RAM GiB",num(r.ram_gib),target);
+const s=r.instrumentation;
+metric("Potencia actual de pared","Sin medición",target);
+if(!s){
+metric("Instrumentación","Informe anterior",target);
+return
+}
+metric("Observado UTC",s.observed_at_utc,target);
+metric("Adaptadores de pantalla",s.display_adapters.map(d=>d.label+" ("+d.source+")").join(" · ")||"No disponible",target);
+metric("Canales térmicos CPU",s.cpu_temperature_channels.length||"No disponible",target);
+for(const c of s.cpu_temperature_channels)metric(c.driver+" / "+(c.label||c.channel),num(c.value_c)+" °C · "+c.source,target);
+}
 function choose(t){if(state.busy)return;
 state.selected=t;
 $("dashboard").hidden=true;
@@ -58,11 +73,9 @@ function dashboardReport(report){
 const r=report.result,source=report.source;
 $("last-evidence").textContent=state.tasks.find(t=>t.id===report.task)?.label+" · "+source+" · "+report.app_version;
 if(report.task==="hardware"){
-$("hardware-caption").textContent="Diagnóstico local; sin medición térmica o eléctrica.";
+$("hardware-caption").textContent="Último informe abierto en esta sesión · lecturas del SO, sin calibración independiente. No es monitorización en vivo.";
 $("hardware-kpis").replaceChildren();
-metric("CPU",r.cpu,"hardware-kpis");
-metric("Hilos lógicos",r.logical_cpus,"hardware-kpis");
-metric("RAM GiB",num(r.ram_gib),"hardware-kpis");
+hardwareMetrics(r,"hardware-kpis");
 }else if(report.task==="market"){
 $("market-caption").textContent=source+" · "+r.source_label+" · "+r.as_of_utc+" UTC · no verificado";
 $("market-kpis").replaceChildren();
@@ -97,9 +110,7 @@ $("json").textContent="";
 $("provenance").textContent="Origen: "+report.source+" · "+report.app_version+" · No autoriza minería.";
 $("summary").textContent=data.summary;
 
-switch(report.task){case "hardware":metric("CPU",r.cpu);
-metric("Hilos lógicos",r.logical_cpus);
-metric("RAM GiB",num(r.ram_gib));
+switch(report.task){case "hardware":hardwareMetrics(r,"metrics");
 break;
 case "algorithms":metric("Algoritmos",r.algorithms.length);
 break;

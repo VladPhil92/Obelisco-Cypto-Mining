@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "obelisco-research"
-version = "1.0.0rc15"
+version = "1.0.0rc16"
 description = "Local offline mining research workbench"
 readme = "README.md"
 requires-python = ">=3.10"
