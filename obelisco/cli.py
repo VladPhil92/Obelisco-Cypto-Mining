@@ -67,6 +67,7 @@ def main(argv=None):
     web = commands.add_parser("web", help="Consola web local de investigación")
     web.add_argument("--workspace", default=".")
     web.add_argument("--port", type=int, default=8765)
+    commands.add_parser("unified", help="Estudio integrado sintético").add_argument("json")
     commands.add_parser("session-status", help="Consultar bloqueo local sin minería")
     commands.add_parser("readiness", help="Diagnóstico local de preparación del paquete")
     rewards = commands.add_parser("rewards", help="Conciliar recompensas importadas sin custodia")
@@ -112,6 +113,9 @@ def main(argv=None):
         elif args.command == "web":
             from .web import serve
             return serve(args.workspace, args.port)
+        elif args.command == "unified":
+            from .unified import load_unified
+            result = load_unified(args.json)
         elif args.command == "session-status":
             from .session import session_status
             result = session_status()

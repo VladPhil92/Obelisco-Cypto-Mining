@@ -5,6 +5,7 @@ No live prices, execution, automatic switching or investment recommendation.
 """
 import hashlib
 import json
+import math
 from .validation import read_json
 from .algorithms import lookup, compatibility
 from .twin import number, exact_keys
@@ -73,11 +74,14 @@ def evaluate(data):
             revenue = coins*price*s["price_factor"]
             electricity = kwh*tariff*s["tariff_factor"]
             net = revenue-electricity-other
-            results.append({"id": s["id"], "expected_coin_after_fees": coins,
+            outcome = {"id": s["id"], "expected_coin_after_fees": coins,
                             "revenue_cop": revenue, "electricity_cop": electricity,
                             "net_after_declared_costs_cop": net,
                             "net_cop_per_kwh": net/kwh if kwh else None,
-                            "break_even_tariff_cop_kwh": (revenue-other)/kwh if kwh else None})
+                            "break_even_tariff_cop_kwh": (revenue-other)/kwh if kwh else None}
+            if any(isinstance(v, float) and not math.isfinite(v) for v in outcome.values()):
+                raise ValueError("Métrica económica fuera de rango.")
+            results.append(outcome)
         base = next(r for r in results if r["id"] == "base")
         worst = min(r["net_after_declared_costs_cop"] for r in results)
         reports.append({"id": cid, "algorithm": spec.id, "coin": spec.coin,

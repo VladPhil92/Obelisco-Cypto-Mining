@@ -1,6 +1,6 @@
 # Obelisco Desktop v0.8
 
-Local Tkinter workbench for eight offline modules: hardware, algorithm catalog, experiment plan, paired research, twin, Bayesian, predictive and economic comparison. Select a module and input file or the bundled repository example. Reports show provenance, summary and full JSON, with export. A single worker thread executes bounded analysis while the UI remains responsive; no mining controls, remote services or wallet fields. No automatic sensor capture or model application. History in workspace/results/history.sqlite3 stores local reports and SHA-256 payload digests; the digest detects accidental changes, not hostile tampering. Do not commit results or share sensitive imported data. SQLite is standard-library; Tkinter requires a graphical Python installation.
+Local Tkinter workbench for ten offline modules: hardware, algorithm catalog, experiment plan, paired research, twin, Bayesian, predictive, economic comparison, rewards reconciliation and unified intelligence. Select a module and input file or the bundled repository example. Reports show provenance, summary and full JSON, with export. A single worker thread executes bounded analysis while the UI remains responsive; no mining controls, remote services or wallet fields. No automatic sensor capture or model application. History in workspace/results/history.sqlite3 stores local reports and SHA-256 payload digests; the digest detects accidental changes, not hostile tampering. Do not commit results or share sensitive imported data. SQLite is standard-library; Tkinter requires a graphical Python installation.
 
 Launch later from a repository checkout (not necessary for development now):
     python -m obelisco desktop --workspace .
@@ -24,3 +24,5 @@ Pinned build/dev tools are installed by CI on Windows/Linux (Python 3.10/3.12), 
 AGENTS.md is the shared policy. GitHub agent profiles in .github/agents and skills in .github/skills are discoverable by compatible Copilot clients. They are not active workers or installed global applications; activation requires an eligible client/account and explicit invocation. No MCP secrets, API keys or paid services configured. Reference: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
 
 Python 3.10 requiere tomli para que Coverage lea pyproject.toml; la dependencia está fijada condicionalmente en requirements-dev.txt. Python 3.11+ usa tomllib de la biblioteca estándar.
+
+The rewards module accepts schema 1 and 2 manual exports. See REWARDS_CENTER.md.

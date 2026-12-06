@@ -44,7 +44,25 @@ class WebTests(unittest.TestCase):
     def test_status(self):
         code, _, body = self.request("GET", "/api/status")
         self.assertEqual(code, 200)
-        self.assertEqual(len(json.loads(body)["tasks"]), 8)
+        self.assertEqual(len(json.loads(body)["tasks"]), 10)
+    def test_rewards_upload_history(self):
+        payload=Path("experiments/reward_batches_synthetic.json").read_text(encoding="utf-8")
+        code, _, body=self.request("POST","/api/run",{"task":"rewards","mode":"upload","content":payload})
+        self.assertEqual(code,200)
+        report=json.loads(body)
+        self.assertIsNone(report["report"]["result"]["wallet_balance_xmr"])
+        self.assertEqual(report["report"]["result"]["duplicate_payment_observations"],1)
+        self.assertEqual(self.request("GET","/api/history/"+report["id"])[0],200)
+    @patch("obelisco.engine.subprocess.Popen")
+    def test_unified_http_integration(self, popen):
+        payload=Path("experiments/unified_synthetic.json").read_text(encoding="utf-8")
+        code, _, body=self.request("POST","/api/run",{"task":"unified","mode":"upload","content":payload})
+        self.assertEqual(code,200)
+        result=json.loads(body)
+        self.assertFalse(result["report"]["operational_authorization"])
+        self.assertIsNone(result["report"]["result"]["hardware_recommendation"])
+        self.assertEqual(self.request("GET","/api/history/"+result["id"])[0],200)
+        popen.assert_not_called()
     def test_no_token(self):
         self.assertEqual(self.request("GET", "/api/status", auth=False)[0], 403)
     def test_wrong_host(self):

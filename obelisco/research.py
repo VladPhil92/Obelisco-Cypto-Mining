@@ -112,7 +112,10 @@ def analyze(path, baseline=1, min_blocks=5, max_temp=75, max_watts=150,
             if abs(a["seconds"] / b["seconds"] - 1) > 0.05:
                 reasons.append("unmatched_measurement_windows")
                 continue
-            paired.append((a["efficiency"] / b["efficiency"] - 1, a["rate"] / b["rate"]))
+            gain, ratio = a["efficiency"] / b["efficiency"] - 1, a["rate"] / b["rate"]
+            if not math.isfinite(gain) or not math.isfinite(ratio):
+                raise ValueError("Comparación pareada fuera de rango.")
+            paired.append((gain, ratio))
         if len(paired) < min_blocks:
             reasons.append("insufficient_valid_pairs")
         gains = [g for g, _ in paired]
@@ -123,6 +126,9 @@ def analyze(path, baseline=1, min_blocks=5, max_temp=75, max_watts=150,
             reasons.append("throughput_below_floor")
         valid = [r for r in trials.values() if allowed(r)]
         efficiency = statistics.median(r["efficiency"] for r in valid) if valid else None
+        cost = (tariff / 3.6) / efficiency if efficiency else None
+        if cost is not None and not math.isfinite(cost):
+            raise ValueError("Costo por millón de hashes fuera de rango.")
         results.append({"threads": threads, "eligible": not reasons, "reasons": sorted(set(reasons)),
                         "valid_pairs": len(paired), "median_hashes_per_joule": efficiency,
                         "median_hashrate_hs": statistics.median(r["rate"] for r in valid) if valid else None,
@@ -130,7 +136,7 @@ def analyze(path, baseline=1, min_blocks=5, max_temp=75, max_watts=150,
                         "median_paired_gain": statistics.median(gains) if gains else None,
                         "worst_observed_paired_gain": min(gains) if gains else None,
                         "worst_observed_rate_ratio": min(ratios) if ratios else None,
-                        "electricity_cop_per_million_hashes": tariff * 1e6 / (efficiency * 3.6e6) if efficiency else None})
+                        "electricity_cop_per_million_hashes": cost})
     eligible = [r for r in results if r["eligible"]]
     winner = max(eligible, key=lambda r: (r["median_paired_gain"], -r["threads"])) if eligible else None
     return {"schema": 1, "source": rows[0]["source"], "baseline_threads": baseline,
