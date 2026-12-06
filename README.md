@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.5 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.9.6 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -166,9 +166,13 @@ Estudio sintético compartido entre predicción RC, gemelo digital, optimizació
 
 Prototipo Rust separado para verificar el ciclo de vida de un hijo cooperativo e inocuo: cierre por EOF, plazo propio y pérdida del padre. No admite comandos externos, minería ni integración operativa con XMRig. Python mantiene su supervisor vigente. Cargo, Rustfmt y Clippy en CI de Windows/Linux, sin crates externos. Ver [Native Systems](docs/NATIVE_SYSTEMS.md).
 
+## Advanced Quality Engineering (v0.9.6)
+
+Pruebas generativas Hypothesis/pytest, comprobación estricta de tipos en validación, pruebas Chromium de los diez módulos y auditoría pip-audit. Dependencias separadas del producto; sin minería en CI. Ver [Quality Engineering](docs/QUALITY_ENGINEERING.md).
+
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, nueve agentes especializados y once skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, once agentes especializados y catorce skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 

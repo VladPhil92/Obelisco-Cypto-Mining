@@ -17,3 +17,6 @@ Each dependency needs purpose, license, supported Python/OS, pinned resolved ver
 
 ## Native feasibility v0.9.5
 Rust/Cargo, Rustfmt and Clippy configured for standalone inert lifecycle tests in CI. No external crates or Python runtime dependency. Windows/Linux OS-level containment, measured overhead and integration remain open. See NATIVE_SYSTEMS.md.
+
+## v0.9.6
+Hypothesis, pytest, mypy, Playwright and pip-audit configured in dedicated development manifests and CI. No new runtime dependencies; CodeQL, psutil, scientific accelerators, full locking and installer tooling remain gated by their respective phases.

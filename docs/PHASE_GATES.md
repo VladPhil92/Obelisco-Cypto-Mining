@@ -19,8 +19,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.2 | State machine, persistent per-user marker, status and mock tests | Orphan containment, physical verification, audit |
 | 0.9.3 | Shared dashboard, offline batch reconciliation, dated COP valuation | Actual UI, provider-specific adapter, real payment evidence |
 | 0.9.4 | Integrated synthetic advisory and numeric regression checks | Independent physical validation |
-| 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Latest native/Python CI, actual native OS containment and integration review |
-| 0.9.6 | Planned | Advanced quality engineering and browser tests |
+| 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Actual native OS containment and integration review |
+| 0.9.6 | Property tests, scoped typing, Chromium E2E, dependency audit | Exact CI results, broader typing/accessibility, transitive lock and independent audit |
 | 0.9.7 | Planned | Resource and performance measurements |
 | 0.9.8 | Planned | Package build, install/uninstall, signature, license decision |
 | 0.9.9 | Planned | Independent security and reliability audit |
@@ -45,3 +45,5 @@ Verified v0.9.3: commit ae5c6529d5f59b007949a48aadf29609e8a49f41, run 4759647196
 Additional v0.9.4 review: common bounded snapshot reader, portfolio derived-ratio overflow rejection, HTTP integration regression. Latest CI evidence pending.
 
 Verified v0.9.4 commit ebc5b26cc3e6e93f9e6c4c54028c0f028e894f29, run 47597024218: all four jobs successful; Ubuntu Python 3.12: 177 tests and 80% aggregate coverage. Dependabot PRs #1–#5 individually passed and merged; #4/#5 conflict resolution preserves all upgrades. Combined CI pending at merge 5ba67bada34db21a406da14f6dec424be96a566f. v0.9.5 native CI pending.
+
+Verified v0.9.5 Python run 47597575154: four jobs passed, 177 tests, 80% coverage. Native run 47597575137 failed Rustfmt before compilation on both platforms. Formatting corrected in 5e974a257660dee2949b236924bb297e1d1265db; native run 47597749188 and Python run 47597749220 both completed successfully. Combined PR merge run 47597435297 passed. v0.9.6 quality jobs pending.

@@ -19,3 +19,7 @@ dist/
 *.egg-info/
 
 /native/target/
+
+.hypothesis/
+.pytest_cache/
+.mypy_cache/

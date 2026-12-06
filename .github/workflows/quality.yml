@@ -1,0 +1,70 @@
+name: Advanced quality (offline application)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  properties:
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-quality.txt
+      - run: python -m pip install -r requirements-quality.txt
+      - run: python -m pip check
+      - run: python -m ruff check quality obelisco tests
+      - run: python -m mypy --strict --follow-imports=silent obelisco/validation.py
+      - run: python -m pytest quality/test_properties.py -q
+  browser:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-quality.txt
+            requirements-browser.txt
+      - run: python -m pip install -r requirements-browser.txt
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: python -m playwright install chromium
+      - run: python -m pytest quality/test_browser.py -q
+  dependency-audit:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-browser.txt -r requirements-audit.txt
+      - run: python -m pip check
+      - run: python -m pip freeze --all
+      - run: python -m pip_audit --local --strict

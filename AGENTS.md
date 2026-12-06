@@ -21,3 +21,5 @@ For rewards batches use financial-data-integrity; retain exact atomic units, rej
 Use model-integration for joint studies. Do not join unrelated experiments by thread count, mix provenance or allow economic scores to override hard constraints. Current roadmap is PHASE_GATES.md.
 
 Native prototype: read docs/NATIVE_SYSTEMS.md and rust-engineering skill. Test only fixed inert fixtures, no arbitrary executable/PID and no mining in CI. Keep Rust separate until independent integration and physical safety review. Verify both native and Python workflows after dependency merges.
+
+Quality v0.9.6: use property-based-testing, browser-testing and static-quality-audit skills. Run dedicated quality CI and preserve existing unittest/native gates. Browser testing is loopback-only with disposable data. Never suppress failures or vulnerability findings to mark a phase complete. Development-only tooling is not a runtime dependency.

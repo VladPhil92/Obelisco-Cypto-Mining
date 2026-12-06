@@ -6,30 +6,32 @@ import math
 import os
 import stat
 from pathlib import Path
+from collections.abc import Iterator, Sequence
+from typing import Any, NoReturn
 
-def _unique(pairs):
-    result = {}
+def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
     for key, value in pairs:
         if key in result:
             raise ValueError("Clave JSON duplicada.")
         result[key] = value
     return result
 
-def _constant(value):
+def _constant(value: str) -> NoReturn:
     raise ValueError("Constante JSON no finita.")
 
-def _float(value):
+def _float(value: str) -> float:
     result = float(value)
     if not math.isfinite(result):
         raise ValueError("Número JSON no finito.")
     return result
 
-def _int(value):
+def _int(value: str) -> int:
     if len(value.lstrip("-")) > 64:
         raise ValueError("Entero JSON demasiado grande.")
     return int(value)
 
-def _depth_limit(text, maximum=64):
+def _depth_limit(text: str, maximum: int = 64) -> None:
     depth = 0
     quoted = escaped = False
     for char in text:
@@ -51,7 +53,7 @@ def _depth_limit(text, maximum=64):
             if depth < 0:
                 raise ValueError("JSON inválido.")
 
-def strict_json(text):
+def strict_json(text: str) -> Any:
     if not isinstance(text, str):
         raise ValueError("Se requiere texto JSON.")
     _depth_limit(text)
@@ -61,7 +63,9 @@ def strict_json(text):
     except (RecursionError, UnicodeError, OverflowError) as exc:
         raise ValueError("JSON inválido o demasiado complejo.") from exc
 
-def read_bounded(path, max_bytes):
+def read_bounded(path: str | Path, max_bytes: int) -> bytes:
+    if type(max_bytes) is not int or max_bytes < 1:
+        raise ValueError("Límite de bytes inválido.")
     path = Path(path).expanduser()
     if not path.is_file():
         raise ValueError("Se requiere archivo regular.")
@@ -75,10 +79,13 @@ def read_bounded(path, max_bytes):
     return raw
 
 
-def read_json(path, max_bytes):
+def read_json(path: str | Path, max_bytes: int) -> Any:
     return strict_json(read_bounded(path, max_bytes).decode("utf-8"))
 
-def csv_rows(path, fields, max_rows=2000, max_bytes=2_000_000):
+def csv_rows(path: str | Path, fields: Sequence[str], max_rows: int = 2000,
+             max_bytes: int = 2_000_000) -> Iterator[dict[str, str]]:
+    if type(max_rows) is not int or max_rows < 1:
+        raise ValueError("Límite de filas inválido.")
     text = read_bounded(path, max_bytes).decode("utf-8")
     try:
         reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)

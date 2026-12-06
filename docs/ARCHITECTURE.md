@@ -63,6 +63,10 @@ Single synthetic scope -> compatibility -> predictive validation -> calibrated d
 
 Standalone Rust -> fixed inert child -> cooperative EOF/deadline -> observed exit. Independent CI; no integration with real mining or Python execution. See NATIVE_SYSTEMS.md.
 
+## v0.9.6: Advanced Quality Engineering
+
+Pruebas unitarias existentes + propiedades generativas + tipado estricto de validación + navegador Chromium local + auditoría de dependencias. Herramientas exclusivas de CI/desarrollo. Ver QUALITY_ENGINEERING.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
