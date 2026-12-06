@@ -19,6 +19,13 @@ class HardeningTests(unittest.TestCase):
                 strict_json(body)
         self.assertEqual(strict_json('{"a":1,"b":1.25}'), {"a":1,"b":1.25})
 
+    def test_depth_limit_independent_of_interpreter(self):
+        self.assertEqual(strict_json('"' + "["*100 + '"'), "["*100)
+        self.assertEqual(strict_json(json.dumps({"quoted": '\"[{}]' })), {"quoted": '\"[{}]'})
+        strict_json("["*64 + "0" + "]"*64)
+        with self.assertRaisesRegex(ValueError, "Profundidad"):
+            strict_json("["*65 + "0" + "]"*65)
+
     def test_file_bound(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"a.json"

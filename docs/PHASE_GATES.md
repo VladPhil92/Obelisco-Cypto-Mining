@@ -29,3 +29,5 @@ Run lint, all regression tests, dependency checks and installed-package smoke te
 Reinforced strict JSON for config, sensor, HTTP envelopes and stored reports; strict session parameter types, finite supervisor measurements, second preflight, schema checks, termination race. Remaining risks include local filesystem races, executable substitution between check and start, parent-process crash, cross-process exclusion, external sensor accuracy and independent audit. The loopback boundary does not protect against a compromised local account. No complete audit claimed.
 
 Additional v0.9.1 hardening: all five JSON research/reward loaders use common strict byte-bounded parsing; both CSV readers require exact unique headers, bounded rows and file size; CI verifies installed package resources in isolated Python mode. New test evidence pending for latest commit.
+
+CI regression: run 47595534402 on intermediate commit bed362d exposed that Python 3.12 Linux accepts nesting rejected by other interpreters. Added explicit 64-container depth limit before parsing and boundary/quoted-string tests. Recheck latest commit; do not classify the intermediate run as passing.

@@ -43,6 +43,10 @@ HTML/CSS/JS -> HTTP loopback con token -> workbench offline -> SQLite. Sin endpo
 
 Diagnóstico de paquete y conciliación no custodial offline con cantidades atómicas, snapshots y deduplicación. No acceso a wallets ni pagos. Ver SECURITY_READINESS.md.
 
+## v0.9.1: Security Hardening
+
+Shared strict JSON/CSV readers with explicit byte, depth and row limits; validated session types and sensor values, second preflight, history schema and installed asset checks. Phase evidence and unresolved risks: PHASE_GATES.md. Not an independent audit.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

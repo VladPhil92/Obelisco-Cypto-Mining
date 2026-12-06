@@ -29,7 +29,32 @@ def _int(value):
         raise ValueError("Entero JSON demasiado grande.")
     return int(value)
 
+def _depth_limit(text, maximum=64):
+    depth = 0
+    quoted = escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            if depth > maximum:
+                raise ValueError("Profundidad JSON excedida.")
+        elif char in "]}":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("JSON inválido.")
+
 def strict_json(text):
+    if not isinstance(text, str):
+        raise ValueError("Se requiere texto JSON.")
+    _depth_limit(text)
     try:
         return json.loads(text, object_pairs_hook=_unique, parse_constant=_constant,
                           parse_float=_float, parse_int=_int)
