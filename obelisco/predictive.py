@@ -89,9 +89,31 @@ def metrics(errors):
 
 
 def fit(train):
-    # Equal session weight rather than allowing the longest series to dominate.
-    def loss(r, tau):
-        return statistics.mean(statistics.mean(v*v for v in residuals(s, r, tau)) for s in train)
+    # Compile the same recurrence inputs once; keep the exact floating-point
+    # operation order and statistics.mean (equal weight per session).
+    prepared=[]
+    for session in train:
+        points=session["points"]
+        prepared.append((points[0]["temperature_c"], [
+            (b["elapsed_s"]-a["elapsed_s"],a["ambient_c"],a["cpu_heat_w"],b["temperature_c"])
+            for a,b in zip(points,points[1:])]))
+
+    def weights(tau):
+        # Per-stage, per-tau temporary data; no unbounded or cross-request cache.
+        return [(initial,[(ambient,heat,observed,-math.expm1(-dt/tau))
+                          for dt,ambient,heat,observed in steps])
+                for initial,steps in prepared]
+
+    def loss(r, weighted):
+        def squared_errors(initial, steps):
+            temp=initial
+            for ambient,heat,observed,weight in steps:
+                equilibrium=ambient+r*heat
+                temp+=(equilibrium-temp)*weight
+                value=observed-temp
+                yield value*value
+        return statistics.mean(statistics.mean(squared_errors(initial,steps))
+                               for initial,steps in weighted)
     # Bounded deterministic search in log-space, then local refinements.
     bounds = [(math.log(.03), math.log(3)), (math.log(5), math.log(3600))]
     intervals = bounds[:]
@@ -99,9 +121,13 @@ def fit(train):
     evaluations = 0
     for _ in range(4):
         grid = [[lo+(hi-lo)*i/12 for i in range(13)] for lo, hi in intervals]
-        for x in grid[0]:
-            for y in grid[1]:
-                candidate = (loss(math.exp(x), math.exp(y)), x, y)
+        # The tuple comparison preserves the original deterministic tie-break
+        # independently of traversal order. Only 13 exponent-weight passes/stage.
+        resistances=[(x,math.exp(x)) for x in grid[0]]
+        for y in grid[1]:
+            weighted=weights(math.exp(y))
+            for x,r in resistances:
+                candidate = (loss(r, weighted), x, y)
                 evaluations += 1
                 if candidate < best:
                     best = candidate

@@ -57,19 +57,40 @@ class GaussianProcess:
         if not 1 <= len(x) == len(y) <= 32 or len(set(x)) != len(x):
             raise ValueError("Observaciones GP vacías, duplicadas o incompatibles.")
         self.x = [number(v, 0, 1, "x") for v in x]
-        targets = [number(v, -1e9, 1e9, "y") for v in y]
         matrix = [[kernel(a, b, self.length_scale) + (self.noise ** 2 + 1e-10 if i == j else 0)
                    for j, b in enumerate(self.x)] for i, a in enumerate(self.x)]
         self.lower = cholesky(matrix)
-        self.alpha = backward(self.lower, forward(self.lower, targets))
+        self.alpha = self._solve_targets(y)
 
-    def predict(self, x):
+    def _solve_targets(self, y):
+        if len(y)!=len(self.x):
+            raise ValueError("Dimensiones GP incompatibles.")
+        targets=[number(v,-1e9,1e9,"y") for v in y]
+        return backward(self.lower,forward(self.lower,targets))
+
+    def _prediction_components(self, x):
         x = number(x, 0, 1, "x")
         cov = [kernel(a, x, self.length_scale) for a in self.x]
-        mean = math.fsum(a * b for a, b in zip(cov, self.alpha))
         solved = forward(self.lower, cov)
         variance = max(0.0, 1.0 - math.fsum(v*v for v in solved))
-        return mean, math.sqrt(variance)
+        return cov, math.sqrt(variance)
+
+    def predict(self, x):
+        cov,sd=self._prediction_components(x)
+        return math.fsum(a*b for a,b in zip(cov,self.alpha)),sd
+
+
+def _surrogate_predictions(observed_x,objective,feasibility,candidate_x):
+    # Same inputs, RBF hyperparameters and noise => same covariance factor
+    # and latent variance. Targets remain independently solved.
+    gp=GaussianProcess(observed_x,objective)
+    other_alpha=gp._solve_targets(feasibility)
+    results=[]
+    for x in candidate_x:
+        cov,sd=gp._prediction_components(x)
+        results.append((math.fsum(a*b for a,b in zip(cov,gp.alpha)),sd,
+                        math.fsum(a*b for a,b in zip(cov,other_alpha)),sd))
+    return results
 
 
 def expected_improvement(mean, sd, incumbent, exploration=.01):
@@ -129,13 +150,13 @@ def _search(candidates, evaluate, budget, seed, method):
             # approximate regression surrogate, not calibrated probabilities.
             scale = max(1.0, max(r["objective_hj"] for r in records))
             observed_x = [x[r["threads"]] for r in records]
-            objective_gp = GaussianProcess(observed_x, [r["objective_hj"]/scale for r in records])
-            feasibility_gp = GaussianProcess(observed_x, [1.0 if r["eligible"] else -1.0 for r in records])
+            predictions=_surrogate_predictions(observed_x,
+                [r["objective_hj"]/scale for r in records],
+                [1.0 if r["eligible"] else -1.0 for r in records],
+                [x[t] for t in remaining])
             incumbent = best_observed(records)
             scores = []
-            for t in remaining:
-                mu, sd = objective_gp.predict(x[t])
-                fmu, fsd = feasibility_gp.predict(x[t])
+            for t,(mu,sd,fmu,fsd) in zip(remaining,predictions):
                 feasibility = probability_positive(fmu, fsd)
                 ei = expected_improvement(mu, sd, incumbent["objective_hj"]/scale) if incumbent else None
                 # Before any feasible incumbent, use optimistic feasibility

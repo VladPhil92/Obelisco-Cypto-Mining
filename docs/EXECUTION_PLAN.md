@@ -61,3 +61,5 @@ RC27 owner-requested comparative experiment preparation: offline protocol and de
 RC28 owner-requested financial acceptance preparation: FINANCIAL_VALIDATION.md. Keep experimental electricity unit costs independent from payout-cohort break-even and declared surplus; independent evidence needed for actual production attribution and financial validation. No new operations or stable release. RC29 audit/remediation depends on external evidence.
 
 RC29 closes feature expansion, not acceptance. Resolve CI and remaining audit findings, verify exact main delivery and obtain independent review and local evidence. No automatic v1.0 or operational authorization. See RC29_RELEASE_AUDIT.md.
+
+RC30 owner-requested targeted analytical optimization; retain RC29 evidence and workspace, no expansion of operational scope. Fresh exact CI and performance equivalence required; no automatic upgrade or stable release. See RC30_PERFORMANCE.md.

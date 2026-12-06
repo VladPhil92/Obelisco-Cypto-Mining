@@ -11,6 +11,7 @@ from .workbench import TASKS
 from .validation import strict_json
 
 MAX_REPORT = 8_000_000
+RECENT_INDEX = "reports_recent_idx"
 
 def validate_report(report):
     if (not isinstance(report, dict) or set(report) != {"schema", "app_version", "task", "source",
@@ -39,6 +40,10 @@ class History:
             db.execute("""CREATE TABLE IF NOT EXISTS reports (
                 id TEXT PRIMARY KEY, created TEXT NOT NULL, task TEXT NOT NULL,
                 source TEXT NOT NULL, digest TEXT NOT NULL, payload TEXT NOT NULL)""")
+            # Only new databases receive the index. Existing v1 workspaces
+            # remain compatible with RC29; logical restore creates a new indexed DB.
+            if version==0:
+                db.execute("CREATE INDEX IF NOT EXISTS reports_recent_idx ON reports(created DESC,id DESC)")
             db.execute("PRAGMA user_version=1")
 
     @contextmanager
