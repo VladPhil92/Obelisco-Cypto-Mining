@@ -1,0 +1,91 @@
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def load_config(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("La configuración debe ser un objeto JSON.")
+    return data
+
+
+def checked_binary(config):
+    path = Path(config.get("binary", "")).expanduser().resolve()
+    expected = config.get("sha256", "")
+    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected):
+        raise ValueError("Configura un SHA-256 verificado del binario oficial.")
+    if not path.is_file():
+        raise ValueError("Ejecutable XMRig no encontrado.")
+    with path.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").hexdigest() if hasattr(hashlib, "file_digest") else _digest(stream)
+    if actual.lower() != expected.lower():
+        raise ValueError("SHA-256 incorrecto; no se ejecutará el archivo.")
+    return str(path)
+
+
+def _digest(stream):
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+        digest.update(chunk)
+    return digest.hexdigest()
+
+
+def miner_config(config, threads, mining):
+    cores = os.cpu_count() or 1
+    if not 1 <= threads <= max(1, cores // 2):
+        raise ValueError("La v0.1 permite hasta la mitad de los hilos lógicos.")
+    pools = []
+    if mining:
+        host = config.get("pool", "")
+        wallet = config.get("wallet", "")
+        fingerprint = config.get("tls_fingerprint", "")
+        if not isinstance(host, str) or not re.fullmatch(r"[A-Za-z0-9.-]+:[0-9]{1,5}", host):
+            raise ValueError("Pool requerido: host:puerto (IPv4 o DNS).")
+        if not 1 <= int(host.rsplit(":", 1)[1]) <= 65535:
+            raise ValueError("Puerto inválido.")
+        if not isinstance(wallet, str) or not re.fullmatch(r"4[1-9A-HJ-NP-Za-km-z]{94}", wallet):
+            raise ValueError("Dirección XMR estándar de mainnet requerida (validación de formato, no checksum).")
+        if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", fingerprint):
+            raise ValueError("Huella TLS SHA-256 verificada del pool requerida.")
+        password = config.get("password", "x")
+        if not isinstance(password, str) or len(password) > 128 or any(ord(c) < 32 for c in password):
+            raise ValueError("Password de pool inválido.")
+        pools.append({"coin": "monero", "url": host, "user": wallet,
+                      "pass": password, "tls": True, "tls-fingerprint": fingerprint})
+    return {"autosave": False, "background": False, "watch": False,
+            "http": {"enabled": False}, "randomx": {"rdmsr": False, "wrmsr": False},
+            "cpu": {"enabled": True, "priority": 0, "yield": True, "huge-pages": False},
+            "opencl": False, "cuda": False, "pools": pools}
+
+
+def run(config, threads, seconds, mining=False, confirm=False):
+    if not confirm:
+        raise ValueError("Se requiere --confirm para ejecutar una carga CPU local autorizada.")
+    if not 10 <= seconds <= 1800:
+        raise ValueError("Duración permitida: 10 a 1800 segundos.")
+    settings = miner_config(config, threads, mining)
+    binary = checked_binary(config)
+    with tempfile.TemporaryDirectory(prefix="obelisco-") as directory:
+        path = Path(directory) / "xmrig.json"
+        path.write_text(json.dumps(settings), encoding="utf-8")
+        args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
+        if not mining:
+            args.append("--bench=1M")
+        print("Sesión local visible. Ctrl+C para detener. Supervisa temperatura.", flush=True)
+        with subprocess.Popen(args, cwd=directory, shell=False) as process:
+            try:
+                return process.wait(timeout=seconds)
+            except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                print("Deteniendo sesión.", flush=True)
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                return 0
