@@ -113,3 +113,5 @@ RC17 f211bdae04ee6d33eb40fa4f21a30a9ffcfa81b2: initial review 25/28 passed, thre
 RC17 final inspection: all seven workflows completed successfully, 28/28 jobs. RC18 follow-up fixes the documented input example, adds extreme finite decimal precision and normalizes rounded zero, with two additional tests. Current combined commit CI pending.
 
 RC19 proposed: offline treasury foundation, address checksum vectors, declared destination, separate reward and cost reports, package smoke. CI and independent review pending; no verified payouts, physical operation or live transfer. See TREASURY_ENGINE.md.
+
+RC19 initial PR #10: native and wheel/PYZ verification failed because workflows still expected RC18; builds produced RC19. Updated workflow version/attestation archive expectations to RC19. Fresh CI required; no approval inferred.
