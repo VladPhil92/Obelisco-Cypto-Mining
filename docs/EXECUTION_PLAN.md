@@ -51,3 +51,5 @@ RC22 owner-requested profitability study: align declared payout cohort and cover
 RC23 owner-requested exchange foundation: conditional offline route review with explicit fees, limits, time and network checks. No financial execution or custodial functionality. Stacked on RC22; CI and independent acceptance pending.
 
 RC24 owner-requested dashboard completes the proposed analytical treasury sequence. Exact-commit CI, artifact provenance, independent review and separate local analytical acceptance are next. Do not add operational financial/mining capabilities or stable release solely because synthetic tests pass. See TREASURY_DASHBOARD.md.
+
+RC25 owner-requested integrated acceptance and scope freeze: see INTEGRATED_ACCEPTANCE.md. Confirm exact main CI and provenance, then independent review and local synthetic/manual acceptance; D–F remain NOT_RUN. No operational/financial expansion or stable release without separate approvals.

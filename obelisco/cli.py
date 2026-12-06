@@ -102,6 +102,7 @@ def main(argv=None):
     summary_group.add_argument("--example", action="store_true")
     commands.add_parser("treasury-dashboard", help="Abrir panel gráfico de tesorería")
     commands.add_parser("treasury-dashboard-check", help="Comprobar demostración y limpieza del panel")
+    commands.add_parser("financial-check",help="Comprobar integración financiera sintética sin escritura")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -185,6 +186,11 @@ def main(argv=None):
         elif args.command == "treasury-dashboard-check":
             from .treasury_gui import gui_check
             result = gui_check()
+        elif args.command == "financial-check":
+            from .integrated_acceptance import financial_check
+            result = financial_check()
+            print(json.dumps(result,indent=2,ensure_ascii=True,allow_nan=False))
+            return 0 if result["status"]=="PASS" else 2
         elif args.command == "rank":
             result = rank(args.csv)
         else:

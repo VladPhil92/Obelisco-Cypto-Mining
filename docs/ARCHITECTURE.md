@@ -126,3 +126,6 @@ Minimal RC19 treasury plan -> declared external XMR conversion route -> exact at
 
 ## RC24 Treasury Dashboard
 One local dossier -> validate RC19–23 inputs, reuse canonical nested observations and enforce matching scope -> projected summaries (no raw identifiers) -> CLI and Tk five-tab panel via launcher. Separate dated sections, no financial execution or live updates.
+
+## RC25 Integrated acceptance
+Fixed synthetic financial regressions through RC24 dossier + existing local analytical acceptance in a new directory -> digest-linked receipts, explicit failures and external gates NOT_RUN. No mining, funds, network or new runtime dependencies.
