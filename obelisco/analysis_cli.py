@@ -62,7 +62,8 @@ def main(argv=None):
         else:
             from .desktop import launch
             return launch(args.workspace)
-        print(json.dumps(result,ensure_ascii=False,allow_nan=False,indent=2))
+        # ASCII JSON is portable even when the terminal uses a legacy code page.
+        print(json.dumps(result,ensure_ascii=True,allow_nan=False,indent=2))
         return 0
     except (OSError,ValueError,TypeError,KeyError,RuntimeError) as exc:
         print("Error: "+str(exc),file=sys.stderr)

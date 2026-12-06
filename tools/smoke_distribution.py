@@ -9,8 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 def run(args,cwd,expected=0):
-    process=subprocess.run([str(x) for x in args],cwd=cwd,capture_output=True,text=True,
-                           encoding="utf-8",env=dict(os.environ,PYTHONUTF8="1"),timeout=90)
+    process=subprocess.run([str(args[0]),"-X","utf8",*[str(x) for x in args[1:]]],
+                           cwd=cwd,capture_output=True,text=True,encoding="utf-8",timeout=90)
     if process.returncode!=expected:
         raise RuntimeError(f"Unexpected exit {process.returncode}: {process.stdout}\n{process.stderr}")
     return process.stdout
@@ -18,6 +18,10 @@ def run(args,cwd,expected=0):
 def smoke(prefix,root):
     workspace=root/"user data"
     args=[*prefix,"--workspace",workspace]
+    # JSON output must also be portable without relying on UTF-8 mode.
+    raw=subprocess.run([str(x) for x in [*args,"readiness"]],cwd=root,
+                       capture_output=True,check=True,timeout=30).stdout
+    assert json.loads(raw.decode("ascii"))["static_asset_budget_pass"]
     result=json.loads(run([*args,"readiness"],root))
     assert result["static_asset_budget_pass"]
     assert not workspace.exists()

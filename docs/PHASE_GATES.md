@@ -53,3 +53,5 @@ v0.9.6: Python run 47598025954 and Rust run 47598025957 passed. Both Chromium jo
 v0.9.7: added isolated psutil performance manifest, offline profiling on Windows/Linux, five regression tests and documented measurement limitations. Audit includes performance dependencies. Latest results pending.
 
 Verified v0.9.7 commit 7bbc4eee01e590170e8477386980cd6cfca53ff4: runs 47598340571–47598340574 all successful (15 jobs). Performance idle RSS after: Windows 30945280 bytes; Linux 30625792 bytes; idle CPU one-core 0.0% recorded / 0.0160758%; startup 37.457 / 5.382668 ms. CI only. v0.9.8 distribution evidence pending.
+
+v0.9.8 initial distribution run 47598765663 passed Linux 3.10/3.12 and uploaded artifacts; Windows 3.12 failed decoding console output under isolated Python. Fix ASCII-safe JSON and explicitly select UTF-8 in smoke subprocesses; require new matrix evidence.
