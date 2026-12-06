@@ -21,3 +21,5 @@ Record exact commit, artifact digest, platform, test ID, date, expected and obse
 
 ## Seguimiento de aceptación RC14
 La revisión inicial obtuvo 22/24 trabajos aprobados; se corrigió el direccionamiento de widgets de la prueba Tk y se ampliaron las pruebas de entrega. Véase LOCAL_ACCEPTANCE.md para el registro manual y requisitos de revisión. La revisión del commit corregido aún requiere CI. No nueva versión funcional.
+
+Hito A aprobado para el commit de compilación e5f60b5f547a500857b1fe03c5db3b444576dd53 (24/24 jobs). Referencias exactas, huellas y requisitos de entrega en ACCEPTED_CANDIDATE.md. Hitos B–F pendientes. Los cambios documentales posteriores no cambian el commit de compilación aceptado.

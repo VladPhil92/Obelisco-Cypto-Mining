@@ -265,3 +265,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Aceptación local RC14
 [Registro de pruebas y requisitos previos](docs/LOCAL_ACCEPTANCE.md). El desarrollo funcional se mantiene congelado; únicamente correcciones y aceptación basada en evidencia.
+
+### Candidata RC14 aprobada en CI
+[Registro de candidata técnica congelada](docs/ACCEPTED_CANDIDATE.md): commit exacto, artefactos, hashes y requisitos para evaluación local. Hitos B–F pendientes; no lanzamiento comercial.

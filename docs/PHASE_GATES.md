@@ -89,3 +89,5 @@ RC12 669c0c1490d61efa8a747140d34aaa2bf3e258cd: all seven workflows successful (4
 RC13 79d99b5cda2a462d4ed504ce6b74b9fb761af5a4: all seven workflows successful (47610426729, 47610426722, 47610426757, 47610426771, 47610426762, 47610426715, 47610426710). RC14 integrated workspace center and finite execution plan. Current CI pending. See EXECUTION_PLAN.md. External gates remain open.
 
 RC14 inicial 609a428d8846fd0831128d204942a5fa9027a5f4: 22/24 jobs, dos fallos de distribución Python 3.12 (run 47611092994, KeyError actions por ruta absoluta de widget Toplevel); corregida prueba con rutas relativas y ampliada aceptación. Revalidación pendiente. Registro manual LOCAL_ACCEPTANCE.md; revisión individual CodeQL y procedencia autenticada pendientes.
+
+RC14 corregida e5f60b5f547a500857b1fe03c5db3b444576dd53: 24/24 jobs aprobados en siete workflows (47612054877, 47612054846, 47612054851, 47612054901, 47612054862, 47612054874, 47612054866). Hito A aprobado para este commit exacto. ACCEPTED_CANDIDATE.md registra artefactos y evidencia; no revisión independiente ni autorización operativa. Cambios posteriores exclusivamente documentales.
