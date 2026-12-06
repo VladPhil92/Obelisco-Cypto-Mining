@@ -5,6 +5,8 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from .telemetry import sensor_from_config, SessionLog
+from .safety import check, limits, supervise, stop
 
 
 def load_config(path):
@@ -38,7 +40,7 @@ def _digest(stream):
 def miner_config(config, threads, mining):
     cores = os.cpu_count() or 1
     if not 1 <= threads <= max(1, cores // 2):
-        raise ValueError("La v0.1 permite hasta la mitad de los hilos lógicos.")
+        raise ValueError("Obelisco permite hasta la mitad de los hilos lógicos.")
     pools = []
     if mining:
         host = config.get("pool", "")
@@ -70,22 +72,25 @@ def run(config, threads, seconds, mining=False, confirm=False):
         raise ValueError("Duración permitida: 10 a 1800 segundos.")
     settings = miner_config(config, threads, mining)
     binary = checked_binary(config)
-    with tempfile.TemporaryDirectory(prefix="obelisco-") as directory:
-        path = Path(directory) / "xmrig.json"
-        path.write_text(json.dumps(settings), encoding="utf-8")
-        args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
-        if not mining:
-            args.append("--bench=1M")
-        print("Sesión local visible. Ctrl+C para detener. Supervisa temperatura.", flush=True)
-        with subprocess.Popen(args, cwd=directory, shell=False) as process:
+    limit, interval, power_limit = limits(config)
+    sensor = sensor_from_config(config)
+    initial = sensor.read()
+    check(initial, limit, power_limit)
+    log = SessionLog("results", threads, "mine" if mining else "benchmark",
+                     config.get("baseline_wall_watts"))
+    try:
+        log.record(0, initial, "preflight")
+        with tempfile.TemporaryDirectory(prefix="obelisco-") as directory:
+            path = Path(directory) / "xmrig.json"
+            path.write_text(json.dumps(settings), encoding="utf-8")
+            args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
+            if not mining:
+                args.append("--bench=1M")
+            print(f"Sesión local visible. Registro: {log.path}. Ctrl+C para detener.", flush=True)
+            process = subprocess.Popen(args, cwd=directory, shell=False)
             try:
-                return process.wait(timeout=seconds)
-            except (subprocess.TimeoutExpired, KeyboardInterrupt):
-                print("Deteniendo sesión.", flush=True)
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
-                return 0
+                return supervise(process, sensor, log, seconds, limit, interval, power_limit)
+            finally:
+                stop(process)
+    finally:
+        log.close()

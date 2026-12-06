@@ -4,5 +4,14 @@
   "pool": "",
   "wallet": "",
   "tls_fingerprint": "",
-  "password": "x"
+  "password": "x",
+  "sensor": {
+    "type": "linux"
+  },
+  "safety": {
+    "max_temperature_c": 75,
+    "poll_seconds": 2,
+    "max_wall_watts": null
+  },
+  "baseline_wall_watts": null
 }

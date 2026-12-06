@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.1.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.2.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -25,7 +25,17 @@ python -m obelisco estimate --hashrate 5000 --watts 65 --hours 12 --tariff 900 -
 
 Valores ilustrativos, no cotizaciones ni mediciones. Hashrate en H/s, potencia adicional medida en W, tarifa COP/kWh, precio COP/XMR. Dificultad, precio, comisiones y suerte varían; los ingresos esperados no equivalen a pagos reales.
 
-### 2. Benchmark offline (carga CPU)
+### 2. Telemetría y comprobación previa (sin minar)
+
+Copia config.example.json a config.local.json. En Linux, el sensor predeterminado busca controladores CPU conocidos en sysfs. En Windows, configura un exportador local de sensores de confianza (no incluido) mediante el adaptador JSON descrito en [Telemetría](docs/TELEMETRY.md). Sin sensor válido, Obelisco NO inicia una sesión.
+
+```sh
+python -m obelisco sensors --config config.local.json
+```
+
+El límite térmico inicial es 75 °C y el intervalo de muestreo es 2 segundos. Ajusta el límite a las especificaciones de tu procesador, nunca por encima de 85 °C en esta versión. La potencia de pared solo se registra cuando un sensor externo proporciona una lectura real. Un límite de potencia opcional exige dicha lectura. El control por muestreo no sustituye las protecciones físicas ni garantiza evitar picos o fallos.
+
+### 3. Benchmark offline (carga CPU)
 
 Descarga XMRig manualmente desde https://github.com/xmrig/xmrig/releases y verifica la integridad del archivo contra el checksum de la publicación oficial. Extrae el ejecutable y comprueba su SHA-256; no desactives protecciones de seguridad. Copia `config.example.json` a `config.local.json` y edita `binary` y `sha256` con los valores reales. Windows: usa barras / en la ruta JSON o escapa las barras invertidas. Linux: requiere permisos de ejecución en el archivo. Usa la versión compatible con la red/algoritmo vigente.
 
@@ -33,9 +43,9 @@ Descarga XMRig manualmente desde https://github.com/xmrig/xmrig/releases y verif
 python -m obelisco benchmark --config config.local.json --threads 2 --seconds 120 --confirm
 ```
 
-El benchmark usa el modo local 1M de XMRig, sin enviar resultados al servicio de benchmark. Puede alcanzar el límite de tiempo antes de completar 1M hashes. El resultado es salida de XMRig y no constituye una recompensa. Supervisa temperatura y consumo con herramientas del fabricante y un vatímetro; detén con Ctrl+C ante sobrecalentamiento o problemas. No existe aún protección térmica automática ni límite de vatios.
+El benchmark usa el modo local 1M de XMRig, sin enviar resultados al servicio de benchmark. Puede alcanzar el límite de tiempo antes de completar 1M hashes. El resultado es salida de XMRig y no constituye una recompensa. Supervisa temperatura y consumo con herramientas del fabricante y un vatímetro; detén con Ctrl+C ante sobrecalentamiento o problemas. Se detiene ante temperatura excesiva, lectura inválida o fallo del registro; el límite de potencia requiere telemetría real. Cada sesión crea un CSV local en results/.
 
-### 3. Minería real opcional
+### 4. Minería real opcional
 
 Crea una wallet XMR con software oficial, elige un pool confiable compatible con Monero y TLS y consulta su dirección host:puerto, huella SHA-256 del certificado si está publicada y política de comisiones. Rellena los campos `pool`, `wallet` (solo dirección pública estándar), `tls_fingerprint` y `password` según el pool. La huella debe verificarse por un canal confiable. Nunca incluyas seed ni claves privadas.
 
@@ -43,9 +53,9 @@ Crea una wallet XMR con software oficial, elige un pool confiable compatible con
 python -m obelisco mine --config config.local.json --threads 2 --seconds 300 --confirm
 ```
 
-La sesión termina al límite configurado o Ctrl+C. Se muestra la actividad en la consola. No hay autoinicio, ejecución oculta, API pública ni distribución remota. XMRig puede aplicar su donación predeterminada; el pool puede cobrar comisiones y exigir mínimo de retiro. No se usa una wallet predeterminada de Obelisco.
+La sesión termina al límite configurado, por parada de seguridad o Ctrl+C. No se permite minería sin una lectura térmica válida. Se muestra la actividad en la consola. No hay autoinicio, ejecución oculta, API pública ni distribución remota. XMRig puede aplicar su donación predeterminada; el pool puede cobrar comisiones y exigir mínimo de retiro. No se usa una wallet predeterminada de Obelisco.
 
-### 4. Optimización experimental
+### 5. Optimización experimental
 
 Registra tasas estables y potencia incremental medida con el mismo equipo, algoritmo y condiciones. Ejemplo:
 
@@ -62,6 +72,8 @@ La tabla ordena mediciones por H/J (H/s dividido por W). El CSV de ejemplo es si
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
 - `obelisco/optimizer.py`: comparación de mediciones experimentales.
+- `obelisco/telemetry.py`: sensores y CSV local.
+- `obelisco/safety.py`: supervisión y parada por seguridad.
 - `tests/`: pruebas unitarias sin ejecutar minería.
 - `docs/ARCHITECTURE.md`: arquitectura, criterios de aceptación y roadmap.
 

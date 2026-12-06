@@ -5,12 +5,16 @@ from .hardware import scan
 from .economics import estimate
 from .optimizer import rank
 from .engine import load_config, run
+from .telemetry import sensor_from_config
+from .safety import limits, check
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="obelisco", description="Laboratorio local de minería CPU.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("scan", help="Diagnóstico sin minería")
+    sensor = commands.add_parser("sensors", help="Comprobar sensores sin carga CPU")
+    sensor.add_argument("--config", required=True)
     e = commands.add_parser("estimate", help="Estimación económica")
     for name in ("hashrate", "watts", "hours", "tariff", "network-hashrate", "price"):
         e.add_argument("--" + name, required=True, type=float)
@@ -27,6 +31,13 @@ def main(argv=None):
     try:
         if args.command == "scan":
             result = scan()
+        elif args.command == "sensors":
+            config = load_config(args.config)
+            temp, _, power = limits(config)
+            sample = sensor_from_config(config).read()
+            check(sample, temp, power)
+            result = {"temperature_c": sample.temperature_c, "wall_watts": sample.wall_watts,
+                      "max_temperature_c": temp, "max_wall_watts": power, "status": "preflight_ok"}
         elif args.command == "estimate":
             result = estimate(args.hashrate, args.watts, args.hours, args.tariff,
                               args.network_hashrate, args.price, args.fee, args.reward)
