@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 from obelisco import __version__
 from tools.build_analysis import ROOT, MODULES, ASSETS, stage
 from obelisco.workbench import TASKS
+from tools.delivery import install, remove, read_inventory
 
 ENTRY = """import sys
 import importlib.util
@@ -227,21 +228,32 @@ def build(output,gui=True):
             "Use --help for explicit CLI commands. No mining or wallet custody.\n"
             "Delete the extracted program folder to remove it. User workspace stays separate.\n"
             "Verify the archive SHA-256 from a trusted source before extraction or execution.\n"
-            "Checksums are not signatures. Internal testing only; license review pending.\n",
+            "Checksums are not signatures. Internal testing only; license review pending.\n"
+            "Optional controlled per-user delivery: reviewed tools/delivery.py in the source checkout.\n",
             encoding="utf-8")
         archive=pack(bundle,output)
         entries=inventory(bundle)
         restored=roundtrip(archive,bundle,root/"extracted")
-        metrics=smoke(restored,gui)
         inventory_path=output/"native-inventory.json"
         inventory_path.write_text(json.dumps({"schema":1,"scope":"generated_file_inventory_not_sbom",
             "entries":entries},indent=2)+"\n",encoding="utf-8")
+        verified=read_inventory(inventory_path,digest(inventory_path))
+        parent=root/"user programs"
+        parent.mkdir()
+        user_data=root/"separate user data"
+        user_data.mkdir()
+        (user_data/"example.txt").write_bytes(b"preserved")
+        installed=Path(install(restored,parent,__version__,verified)["installed"])
+        metrics=smoke(installed,gui)
+        removal=remove(parent,__version__,verified)
+        assert removal["program_files_removed"] and not removal["directory_remaining"]
+        assert (user_data/"example.txt").read_bytes()==b"preserved"
     manifest={"schema":1,"version":__version__,"platform":platform.system(),
               "architecture":platform.machine(),"python":platform.python_version(),
               "source_commit":os.environ.get("GITHUB_SHA"),
               "archive":archive.name,"bytes":archive.stat().st_size,"sha256":digest(archive),
               "mode":"local_analysis_only","signed":False,"gui_smoke_passed":gui,
-              "archive_roundtrip_passed":True,"inventory_sha256":digest(inventory_path),
+              "archive_roundtrip_passed":True,"delivery_install_remove_passed":True,"inventory_sha256":digest(inventory_path),
               "file_count":sum(e["type"]=="file" for e in entries),
               "uncompressed_file_bytes":sum(e.get("bytes",0) for e in entries),
               "smoke_metrics":metrics,

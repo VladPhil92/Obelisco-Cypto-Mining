@@ -15,3 +15,5 @@ Dependency audit now includes native build requirements in existing Linux target
 Current RC7 CI pending.
 
 RC8: absolute resource paths fix RC7 failure; exact resource sets and generated archive roundtrip now required before smoke. Actual generated file inventory and archive/diagnostic metrics accompany artifacts. Linux runner Ubuntu 24.04. See FINAL_ACCEPTANCE.md. Prior note on pending roundtrip superseded by implementation, not by verified CI evidence.
+
+RC9: optional verified developer-side per-user delivery tool, tested with the actual extracted candidate in native CI. See PRODUCT_DELIVERY.md. Not a signed installer or GUI wizard.

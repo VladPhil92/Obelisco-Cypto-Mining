@@ -13,3 +13,5 @@ Native build changes: explicit exact resource names; generated file inventory in
 - Physical hardware calibration, energy measurement, process containment, scientific and economic evidence: not performed.
 
 Internal analysis-only build; no operational modules or mining in CI. No public stable release or user installation authorization inferred. Do not mark final acceptance complete until applicable evidence has been reviewed. Do not convert an analysis-only candidate into a mining distribution by changing its allowlist.
+
+RC8 all 24 jobs passed at commit 8538e56d2e7cfed18e05a6fc9aacb163d2c4b261; native builds both successful. RC9 adds explicit verified delivery from trusted checkout. Remaining gates and scope in PRODUCT_DELIVERY.md.

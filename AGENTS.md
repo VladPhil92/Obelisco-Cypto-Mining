@@ -47,3 +47,5 @@ RC6: use desktop-experience skill. Launcher and preferences are analysis-only, e
 RC7: use native-distribution skill and NATIVE_DISTRIBUTION.md. Build from staged analysis allowlist, no arbitrary execution, no mining, no autostart. Verify actual native build logs and retain legal, clean-machine, signature and physical gates.
 
 RC8: use final-acceptance and docs/FINAL_ACCEPTANCE.md. Require actual generated archive roundtrip before smoke, maintain resource allowlist and record inventory scope. No public stable release or mining activation; record unresolved gates.
+
+RC9: use product-delivery skill. Keep delivery explicit and scoped to verified analysis program files in new versioned folders. No startup hooks, privileged installation, arbitrary recursive deletion or mining. Distinguish developer-side utility from native GUI installer.

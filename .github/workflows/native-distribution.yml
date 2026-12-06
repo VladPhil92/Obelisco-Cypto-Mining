@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-native-build.txt
       - run: python -m pip check
-      - run: python -m ruff check tools/build_native.py obelisco/analysis_cli.py
+      - run: python -m ruff check tools/build_native.py tools/delivery.py obelisco/analysis_cli.py
       - name: Record build environment
         run: python -m pip freeze --all
       - if: runner.os == 'Linux'
