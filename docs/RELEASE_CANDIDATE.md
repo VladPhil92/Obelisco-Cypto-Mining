@@ -24,3 +24,6 @@ Synthetic reports and CI time do not establish physical efficiency. No operation
 
 ## RC2
 See RC2_ACCEPTANCE.md for packaged browser tests, source-content verification and remaining gates. RC1 branded revision passed all workflows. Current candidate version 1.0.0rc2; replace RC1 filename in example commands with the exact verified RC2 artifact name.
+
+## RC3 / RC4
+RC3 workspace/market module and RC4 offline paired evidence review extend the analysis-only candidate. Use exact verified 1.0.0rc4 artifact name, not the old RC1 examples. RC4 is not physical or scientific validation itself; see SCIENTIFIC_EVIDENCE.md for evidence limitations.

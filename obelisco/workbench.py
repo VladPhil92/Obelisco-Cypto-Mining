@@ -12,6 +12,7 @@ from .portfolio import load_portfolio
 from .rewards import load_rewards
 from .unified import load_unified
 from .market import load_market
+from .evidence import load_evidence
 from .validation import read_bounded
 from . import __version__
 
@@ -27,6 +28,7 @@ TASKS = {
     "rewards": ("Centro de recompensas", "reward_batches_synthetic.json"),
     "unified": ("Inteligencia unificada", "unified_synthetic.json"),
     "market": ("Mercado y red blockchain", "market_synthetic.json"),
+    "evidence": ("Evidencia científica", "evidence_synthetic.json"),
 }
 MAX_INPUT = 2_000_000
 
@@ -48,7 +50,7 @@ def execute(task, path=None):
             snapshot.write_bytes(payload)
             loaders = {"research": analyze, "twin": load_study,
                        "bayes": load_optimization, "predictive": load_evaluation,
-                       "economics": load_portfolio, "rewards": load_rewards, "unified": load_unified, "market": load_market}
+                       "economics": load_portfolio, "rewards": load_rewards, "unified": load_unified, "market": load_market, "evidence": load_evidence}
             result = loaders[task](snapshot)
         source = result.get("source", "unknown")
     elif task == "hardware":
@@ -109,6 +111,13 @@ def summary(report):
                   f"Variación último día: {r['last_daily_change_pct']:.3f} %",
                   f"Caída máxima histórica: {r['max_drawdown_pct']:.3f} %",
                   "Sin cotización en vivo, verificación on-chain ni señal de trading."]
+    elif task == "evidence":
+        lines += [f"Pares comparables: {r['comparable_pairs']} / {r['planned_pairs']}",
+                  f"Bloqueos: {len(r['blockers'])}",
+                  "Resultados declarados; sin validación física ni beneficio realizado."]
+        if r["statistics"]:
+            lines += [f"Mediana de diferencia H/J: {r['statistics']['median_gain_pct']:.3f} %",
+                      f"p unilateral de signos: {r['statistics']['one_sided_sign_p']:.6f}"]
     return "\n".join(lines)
 
 def report_json(report):

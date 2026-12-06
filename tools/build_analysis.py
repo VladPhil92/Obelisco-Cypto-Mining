@@ -13,7 +13,7 @@ from obelisco import __version__
 from obelisco.workbench import TASKS
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULES=("__init__","analysis_cli","algorithms","bayes","desktop","economics","hardware",
+MODULES=("__init__","analysis_cli","algorithms","bayes","desktop","economics","evidence","hardware",
          "history","market","optimizer","portfolio","predictive","readiness","research",
          "reward_batches","rewards","twin","unified","validation","web","workbench")
 ASSETS=("app.js","index.html","style.css","brand-gold.webp")

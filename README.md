@@ -2,7 +2,7 @@
 
 ![Obelisco Crypto Mining — identidad dorada](obelisco/web_assets/brand-gold.webp)
 
-**v1.0.0rc3 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc4 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -229,3 +229,6 @@ GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprue
 Solo en equipos propios o con autorización explícita del propietario. No utilizar CI, VPS, equipos escolares o de trabajo sin autorización específica para minería. Las pruebas unitarias no minan. No elevar privilegios, desactivar antivirus ni alterar protecciones térmicas. El consumo de CPU sigue siendo real. El hash del ejecutable comprueba identidad respecto al checksum que el operador haya verificado; no certifica por sí mismo que el binario sea seguro.
 
 Referencias: [Monero Mining](https://www.getmonero.org/get-started/mining/), [XMRig CLI](https://xmrig.com/docs/miner/command-line-options), [RandomX](https://github.com/tevador/RandomX). XMRig es software separado con su propia licencia GPL-3.0; no se redistribuye aquí. La licencia del código propio queda pendiente de decisión del propietario.
+
+## RC4 — Evidencia científica
+Revisión offline de pares declarados, intervalo de mediana, envolvente de incertidumbre, prueba de signos y costo eléctrico declarado. Disponible en web/Tk y CLI. Bloquea agregados si faltan pares o fallan. [Metodología](docs/SCIENTIFIC_EVIDENCE.md). Sin validación física ni beneficio realizado.

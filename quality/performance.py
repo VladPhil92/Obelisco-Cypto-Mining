@@ -33,6 +33,7 @@ FIXTURES = {
     "rewards": "reward_batches_synthetic.json",
     "unified": "unified_synthetic.json",
     "market": "market_synthetic.json",
+    "evidence": "evidence_synthetic.json",
 }
 
 def distribution(values):

@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "study_id": "synthetic-demo",
+  "protocol": {
+    "planned_pairs": 12,
+    "window_seconds": 60,
+    "tariff_cop_kwh": 900,
+    "relative_energy_error": 0.02,
+    "relative_count_error": 0.01,
+    "protocol_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "pairs": [
+    {
+      "block": 1,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60000,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60000,
+        "wall_joules": 5500,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 2,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60100,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60100,
+        "wall_joules": 5520,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 3,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60200,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60200,
+        "wall_joules": 5540,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 4,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60300,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60300,
+        "wall_joules": 5560,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 5,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60400,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60400,
+        "wall_joules": 5580,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 6,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60500,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60500,
+        "wall_joules": 5600,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 7,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60600,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60600,
+        "wall_joules": 5620,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 8,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60700,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60700,
+        "wall_joules": 5640,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 9,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60800,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60800,
+        "wall_joules": 5660,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 10,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60900,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 60900,
+        "wall_joules": 5680,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 11,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 61000,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 61000,
+        "wall_joules": 5700,
+        "peak_temp_c": 49
+      }
+    },
+    {
+      "block": 12,
+      "baseline": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 61100,
+        "wall_joules": 6000,
+        "peak_temp_c": 50
+      },
+      "candidate": {
+        "status": "ok",
+        "seconds": 60,
+        "hashes": 61100,
+        "wall_joules": 5720,
+        "peak_temp_c": 49
+      }
+    }
+  ]
+}

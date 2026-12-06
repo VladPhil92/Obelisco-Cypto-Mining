@@ -37,3 +37,5 @@ Visual identity: use brand-identity skill and brand/README.md for all interface 
 RC2: verify source-member equivalence, package UI evidence and static asset digests. Use actual installed/portable analysis-only artifacts and loopback-only browser tests. Do not treat screenshots or scans as physical validation, signatures or independent audit. See docs/RC2_ACCEPTANCE.md.
 
 Workspace: preserve official identity and explicit report provenance. Use market-data-integrity and blockchain-market-researcher for offline market research. No automated trading, custodial keys, or invented live indicators. No new external runtime dependencies.
+
+RC4: use scientific-evidence skill for paired evidence. Preserve fixed planned scope and failure records, never silently omit incomplete blocks, distinguish nominal inference from measurement uncertainty and independent validation. No mining in CI.

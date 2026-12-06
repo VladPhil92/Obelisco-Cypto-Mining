@@ -30,7 +30,7 @@ class FirstRunTests(unittest.TestCase):
     def test_preserve_modified_data(self):
         with patch("obelisco.analysis_cli.files",return_value=self.resources):
             created=initialize(self.workspace)
-            self.assertEqual(len(created["created"]),8)
+            self.assertEqual(len(created["created"]),9)
             self.assertTrue(doctor(self.workspace)["example_set_verified"])
             target=self.workspace/"experiments"/created["created"][0]
             target.write_bytes(b"user data")
