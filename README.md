@@ -328,3 +328,6 @@ Revisión offline separada de costos eléctricos experimentales por millón de h
 
 ## RC30 — Performance Engineering
 Optimización analítica de ajuste térmico, GP compartido e índice de historial para espacios nuevos; equivalencia numérica y pruebas comparativas. RC29 se conserva como candidata congelada. [Informe RC30](docs/RC30_PERFORMANCE.md). No nueva capacidad operativa.
+
+## RC30 — Code signing readiness
+[Signing and review gates](docs/RC30_SIGNING_READINESS.md). Reviewer-only signature screening, not a signed distribution or public release. Existing RC30 remains unsigned.
