@@ -331,3 +331,5 @@ Optimización analítica de ajuste térmico, GP compartido e índice de historia
 
 ## RC30 — Code signing readiness
 [Signing and review gates](docs/RC30_SIGNING_READINESS.md). Reviewer-only signature screening, not a signed distribution or public release. Existing RC30 remains unsigned.
+## Private owner evaluation
+Owner scope: private personal research/mining on owned hardware, no commercial distribution. Commercial signing/release work deferred. Start with read-only OS and source preflight diagnostics; see [PERSONAL_ACCEPTANCE](docs/PERSONAL_ACCEPTANCE.md). No change to experimental execution safety or analysis distribution allowlist.
