@@ -16,6 +16,7 @@ from obelisco import __version__
 from tools.build_analysis import ROOT, MODULES, ASSETS, stage
 from obelisco.workbench import TASKS
 from tools.delivery import install, remove, read_inventory
+from tools.release_governance import collect, verify as verify_release
 
 ENTRY = """import sys
 import importlib.util
@@ -248,18 +249,23 @@ def build(output,gui=True):
         removal=remove(parent,__version__,verified)
         assert removal["program_files_removed"] and not removal["directory_remaining"]
         assert (user_data/"example.txt").read_bytes()==b"preserved"
+    governance_path=output/"release-governance.json"
+    governance_path.write_text(json.dumps(collect(entries,__version__),indent=2)+"\n",encoding="utf-8")
     manifest={"schema":1,"version":__version__,"platform":platform.system(),
               "architecture":platform.machine(),"python":platform.python_version(),
               "source_commit":os.environ.get("GITHUB_SHA"),
               "archive":archive.name,"bytes":archive.stat().st_size,"sha256":digest(archive),
               "mode":"local_analysis_only","signed":False,"gui_smoke_passed":gui,
               "archive_roundtrip_passed":True,"delivery_install_remove_passed":True,"inventory_sha256":digest(inventory_path),
+              "governance_sha256":digest(governance_path),
               "file_count":sum(e["type"]=="file" for e in entries),
               "uncompressed_file_bytes":sum(e.get("bytes",0) for e in entries),
               "smoke_metrics":metrics,
               "operational_authorization":False}
     (output/"native-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     (output/"SHA256SUMS").write_text("".join(digest(p)+"  "+p.name+"\n" for p in sorted(output.iterdir()) if p.is_file()),encoding="ascii")
+    if gui:
+        verify_release(output,__version__,os.environ.get("GITHUB_SHA"))
     print(json.dumps(manifest,indent=2))
 
 if __name__=="__main__":

@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-native-build.txt
       - run: python -m pip check
-      - run: python -m ruff check tools/build_native.py tools/delivery.py obelisco/analysis_cli.py
+      - run: python -m ruff check tools/build_native.py tools/delivery.py tools/release_governance.py obelisco/analysis_cli.py
       - name: Record build environment
         run: python -m pip freeze --all
       - if: runner.os == 'Linux'
@@ -31,6 +31,8 @@ jobs:
           xvfb-run -a python -m tools.build_native dist/native
       - if: runner.os == 'Windows'
         run: python -m tools.build_native dist/native
+      - name: Verify native delivery evidence
+        run: python -m tools.release_governance dist/native --version 1.0.0rc10 --source-commit ${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
           name: obelisco-native-internal-${{ matrix.os }}

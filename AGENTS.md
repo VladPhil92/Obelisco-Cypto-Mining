@@ -49,3 +49,5 @@ RC7: use native-distribution skill and NATIVE_DISTRIBUTION.md. Build from staged
 RC8: use final-acceptance and docs/FINAL_ACCEPTANCE.md. Require actual generated archive roundtrip before smoke, maintain resource allowlist and record inventory scope. No public stable release or mining activation; record unresolved gates.
 
 RC9: use product-delivery skill. Keep delivery explicit and scoped to verified analysis program files in new versioned folders. No startup hooks, privileged installation, arbitrary recursive deletion or mining. Distinguish developer-side utility from native GUI installer.
+
+RC10: use release-governance skill. Keep generated evidence separate from external approvals; verify native archive without execution before delivery. No license selection, signature, complete SBOM, independent review or public/operational authorization inferred from CI.

@@ -77,3 +77,5 @@ RC6 634f5a0dc748154da3d8cdd07964e95f15e3cc72: all six workflows successful (4760
 RC7 c8f942a0467f4ef1ea484004b2b69fcbe50b7824: six workflows passed, native distribution failed on both OSes (47606983335). Absolute resource path correction facc3d7b38e1418d67caa930b0d5e874cee0c401. RC8 archive roundtrip, inventory and runtime metrics added; current CI pending. See FINAL_ACCEPTANCE.md.
 
 RC8 8538e56d2e7cfed18e05a6fc9aacb163d2c4b261: all seven workflows successful (47607335352, 47607335379, 47607335389, 47607335449, 47607335395, 47607335407, 47607335448). RC9 explicit per-user delivery and actual artifact installation/removal CI; latest validation pending. See PRODUCT_DELIVERY.md. Native installer, legal/signing, independent and physical gates remain open.
+
+RC9 b1e055350d75126815d4bbaf93d9dc2cf522f1ff: all seven workflows successful (47607769695, 47607769598, 47607769653, 47607769626, 47607769613, 47607769604, 47607769644). RC10 native governance metadata, exact delivery integrity verifier and pending review register. Current CI pending. See RELEASE_GOVERNANCE.md; no public authorization or legal/security/physical approval.

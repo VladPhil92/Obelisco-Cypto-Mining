@@ -39,3 +39,6 @@ Internal native onedir distribution configured on Windows/Linux; see NATIVE_DIST
 
 ## RC8
 Native archive roundtrip and exact inventory gates, see FINAL_ACCEPTANCE.md. Analysis-only internal candidate; no stable or operational approval.
+
+## RC9 / RC10
+RC9 verified per-user delivery passed CI. RC10 adds generated review leads and a read-only native release verifier. See PRODUCT_DELIVERY.md and RELEASE_GOVERNANCE.md. External approval gates remain pending.
