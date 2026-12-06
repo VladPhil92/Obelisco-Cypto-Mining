@@ -102,3 +102,5 @@ RC30 owner-requested performance remediation: preserve RC29 frozen build and ana
 
 RC30 signing readiness: preserve frozen unsigned evidence, no signing credentials, no trust-root installation or protection bypass. Reviewer-only Windows signature screening; exact independent certificate and binary digests; no publication/operational authorization. Real signing requires owner approval and new provenance/inventory.
 Owner scope clarification: personal use only, no commercial release or paid certificate prerequisite. Defer commercial gates, preserve applicable internal-use terms, independent source/security review and exact provenance, OS protections, local explicit consent and physical safeguards. Developer-only personal_preflight is read-only, redacted and never authorizes execution. See PERSONAL_ACCEPTANCE.md.
+
+Personal LHM diagnostic: bounded read-only CSV inspection, explicit offset, sensor ID/label matching, strict freshness/continuity, no raw operator logs, no engine adapter/export, power scope separated, no mining or physical approval. Fix duplicate CI run key; verify exact CI.
