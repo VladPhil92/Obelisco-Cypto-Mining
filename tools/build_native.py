@@ -139,8 +139,8 @@ def build(output,gui=True):
                  "--console","--noupx","--name","Obelisco","--paths",str(source),
                  "--distpath",str(root/"dist"),"--workpath",str(root/"work"),
                  "--specpath",str(root/"spec"),
-                 "--add-data","obelisco/web_assets:obelisco/web_assets",
-                 "--add-data","obelisco/fixtures:obelisco/fixtures"]
+                 "--add-data",str(source/"obelisco/web_assets")+":obelisco/web_assets",
+                 "--add-data",str(source/"obelisco/fixtures")+":obelisco/fixtures"]
         for name in ("engine","backends","session","safety","telemetry","cli"):
             command.extend(["--exclude-module","obelisco."+name])
         subprocess.run([*command,str(entry)],cwd=source,check=True,timeout=600)
