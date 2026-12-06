@@ -19,3 +19,5 @@ Use native-lifecycle and dependency-governance skills; consult docs/TECHNOLOGY_R
 For rewards batches use financial-data-integrity; retain exact atomic units, reject conflicting duplicate records, never sum historical report snapshots or infer a wallet balance. Dated valuation is not realized profit.
 
 Use model-integration for joint studies. Do not join unrelated experiments by thread count, mix provenance or allow economic scores to override hard constraints. Current roadmap is PHASE_GATES.md.
+
+Native prototype: read docs/NATIVE_SYSTEMS.md and rust-engineering skill. Test only fixed inert fixtures, no arbitrary executable/PID and no mining in CI. Keep Rust separate until independent integration and physical safety review. Verify both native and Python workflows after dependency merges.

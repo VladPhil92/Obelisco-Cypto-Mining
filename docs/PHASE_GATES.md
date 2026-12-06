@@ -18,8 +18,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Parent-crash containment, permissions, full audit |
 | 0.9.2 | State machine, persistent per-user marker, status and mock tests | Orphan containment, physical verification, audit |
 | 0.9.3 | Shared dashboard, offline batch reconciliation, dated COP valuation | Actual UI, provider-specific adapter, real payment evidence |
-| 0.9.4 | Integrated synthetic advisory and numeric regression checks | Latest CI, independent physical validation |
-| 0.9.5 | Planned | Native systems feasibility and inert process containment tests |
+| 0.9.4 | Integrated synthetic advisory and numeric regression checks | Independent physical validation |
+| 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Latest native/Python CI, actual native OS containment and integration review |
 | 0.9.6 | Planned | Advanced quality engineering and browser tests |
 | 0.9.7 | Planned | Resource and performance measurements |
 | 0.9.8 | Planned | Package build, install/uninstall, signature, license decision |
@@ -43,3 +43,5 @@ Verified v0.9.2 commit 613ac410f4c8556b153cf9d6702d808aaa4641d8, run 47596138516
 Verified v0.9.3: commit ae5c6529d5f59b007949a48aadf29609e8a49f41, run 47596471966, four jobs successful, Ubuntu Python 3.12: 165 tests and 79% coverage. v0.9.4 evidence pending.
 
 Additional v0.9.4 review: common bounded snapshot reader, portfolio derived-ratio overflow rejection, HTTP integration regression. Latest CI evidence pending.
+
+Verified v0.9.4 commit ebc5b26cc3e6e93f9e6c4c54028c0f028e894f29, run 47597024218: all four jobs successful; Ubuntu Python 3.12: 177 tests and 80% aggregate coverage. Dependabot PRs #1–#5 individually passed and merged; #4/#5 conflict resolution preserves all upgrades. Combined CI pending at merge 5ba67bada34db21a406da14f6dec424be96a566f. v0.9.5 native CI pending.

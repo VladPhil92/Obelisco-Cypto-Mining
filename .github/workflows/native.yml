@@ -1,0 +1,33 @@
+name: Native lifecycle lab (inert only)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - name: Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Static analysis
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Inert lifecycle tests
+        run: cargo test --locked --all-targets
+      - name: Build release prototype
+        run: cargo build --locked --release
+      - name: Non-operational probe
+        run: cargo run --locked --release -- probe

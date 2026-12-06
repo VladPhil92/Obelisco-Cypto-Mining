@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.4 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.9.5 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -162,9 +162,13 @@ Ejemplo sintético. Sin consulta de wallet ni pool en vivo, sin custodia, sin sa
 
 Estudio sintético compartido entre predicción RC, gemelo digital, optimización bayesiana y economía. Filtros obligatorios antes de puntuar. Puede concluir que no existe candidato. Disponible en web, escritorio y CLI: `python -m obelisco unified experiments/unified_synthetic.json`. Ver [documentación](docs/UNIFIED_INTELLIGENCE.md).
 
+## Native Systems Core (v0.9.5)
+
+Prototipo Rust separado para verificar el ciclo de vida de un hijo cooperativo e inocuo: cierre por EOF, plazo propio y pérdida del padre. No admite comandos externos, minería ni integración operativa con XMRig. Python mantiene su supervisor vigente. Cargo, Rustfmt y Clippy en CI de Windows/Linux, sin crates externos. Ver [Native Systems](docs/NATIVE_SYSTEMS.md).
+
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, ocho agentes especializados y diez skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, nueve agentes especializados y once skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 

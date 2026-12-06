@@ -59,6 +59,10 @@ Importaciones manuales -> reconciliación por lote y TXID -> valoración declara
 
 Single synthetic scope -> compatibility -> predictive validation -> calibrated digital twin and Bayesian efficiency comparison -> conservative economics -> hard constraints -> advisory score. No execution. See UNIFIED_INTELLIGENCE.md and PHASE_GATES.md.
 
+## v0.9.5: Native Systems Core
+
+Standalone Rust -> fixed inert child -> cooperative EOF/deadline -> observed exit. Independent CI; no integration with real mining or Python execution. See NATIVE_SYSTEMS.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
