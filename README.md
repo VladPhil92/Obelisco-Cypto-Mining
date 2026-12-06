@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.3.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.4.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -76,12 +76,23 @@ python -m obelisco analyze experiments/paired_synthetic.csv
 
 El ejemplo es sintético; no representa ingresos, eficiencia real ni recomendación de hardware. Para el protocolo, formato CSV, fórmulas y limitaciones, consultar [Research Engine](docs/RESEARCH.md). La comparación experimental requiere medición real y confirmación independiente posterior.
 
+## Digital Twin (v0.4, sin minar)
+
+Simulación térmica RC, energía de pared, costo, escenarios de sensibilidad y frontera de Pareto. No requiere XMRig ni sensores ni ejecuta minería.
+
+```sh
+python -m obelisco simulate experiments/twin_synthetic.json --scenarios 128 --seed 2026
+```
+
+Los resultados son exclusivamente hipotéticos; la fracción de escenarios detenidos no es una probabilidad de fallo real. La simulación nunca autoriza ni configura minería. Ver [Digital Twin](docs/DIGITAL_TWIN.md) para ecuaciones, supuestos y requisitos de calibración.
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/twin.py`: simulador térmico y energético sintético offline.
 - `obelisco/research.py`: planificación y análisis experimental pareado offline.
 - `obelisco/optimizer.py`: comparación de mediciones experimentales.
 - `obelisco/telemetry.py`: sensores y CSV local.

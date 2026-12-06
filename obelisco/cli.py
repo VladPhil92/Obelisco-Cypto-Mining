@@ -5,6 +5,7 @@ from .hardware import scan
 from .economics import estimate
 from .optimizer import rank
 from .research import plan, analyze
+from .twin import load_study
 from .engine import load_config, run
 from .telemetry import sensor_from_config
 from .safety import limits, check
@@ -36,6 +37,11 @@ def main(argv=None):
     a.add_argument("--min-gain", type=float, default=0.05)
     a.add_argument("--min-rate-ratio", type=float, default=0.90)
     a.add_argument("--tariff", type=float, default=900)
+    twin = commands.add_parser("simulate", help="Gemelo digital sintético offline")
+    twin.add_argument("json")
+    twin.add_argument("--scenarios", type=int, default=128)
+    twin.add_argument("--seed", type=int, default=2026)
+    twin.add_argument("--trace-step", type=int, default=60)
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -61,6 +67,8 @@ def main(argv=None):
         elif args.command == "analyze":
             result = analyze(args.csv, args.baseline, args.min_blocks, args.max_temp, args.max_watts,
                              args.min_gain, args.min_rate_ratio, args.tariff)
+        elif args.command == "simulate":
+            result = load_study(args.json, args.scenarios, args.seed, args.trace_step)
         elif args.command == "rank":
             result = rank(args.csv)
         else:
