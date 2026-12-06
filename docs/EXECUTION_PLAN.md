@@ -43,3 +43,5 @@ RC18: accounting review of declared covered intervals, see COST_STUDY.md. No min
 RC19 owner-requested financial foundation: review-only treasury CLI, preserving RC18 measurement and all existing gates. Exact-commit CI and independent review pending; no change to previous accepted artifacts or operational scope. See TREASURY_ENGINE.md.
 
 RC20 owner-requested financial development: read-only pool adapter, separate source-only HTTPS query, offline distributed analysis. Stacked on corrected RC19 until CI review; no hardware or financial operation approval.
+
+RC21 owner-requested financial development: offline wallet observation reconciliation against first payment page. Stacked on RC20; real wallet, independent and physical verification outstanding. No wallet credentials or live transfer functionality.

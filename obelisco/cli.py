@@ -84,6 +84,10 @@ def main(argv=None):
     query = commands.add_parser("pool-query", help="Consulta explícita de solo lectura; comparte dirección pública con MoneroOcean")
     query.add_argument("--treasury", required=True)
     query.add_argument("--confirm-share-address", action="store_true", required=True)
+    payment = commands.add_parser("payment-review", help="Conciliar observaciones locales de pagos XMR")
+    payment_group = payment.add_mutually_exclusive_group(required=True)
+    payment_group.add_argument("--input")
+    payment_group.add_argument("--example", action="store_true")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -149,6 +153,9 @@ def main(argv=None):
         elif args.command == "pool-query":
             from .pool_live import fetch
             result = fetch(args.treasury, args.confirm_share_address)
+        elif args.command == "payment-review":
+            from .payment_verification import load
+            result = load(args.input)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

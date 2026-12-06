@@ -114,3 +114,6 @@ Explicit local plan -> standard XMR address checksum -> declared destination int
 
 ## RC20 Mining Pool adapter
 Offline normalization of MoneroOcean stats, first payment page and declared policy -> existing reward engine. Source-only explicit fixed-host HTTPS GET, excluded from analytical distribution. No wallet balance, transfers or mining authorization.
+
+## RC21 Payment review
+Sanitized declared pool capture + independent operator wallet observation -> TXID and amount matching, declared confirmation/lock gates -> existing reward reconciliation. No wallet connection or cryptographic receipt verification; all on-chain, ownership and sync flags false.

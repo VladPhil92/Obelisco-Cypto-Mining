@@ -91,6 +91,10 @@ def main(argv=None):
     pool_group=pool.add_mutually_exclusive_group(required=True)
     pool_group.add_argument("--input",type=Path)
     pool_group.add_argument("--example",action="store_true")
+    payment=commands.add_parser("payment-review",help="Conciliar observaciones locales de pagos XMR")
+    payment_group=payment.add_mutually_exclusive_group(required=True)
+    payment_group.add_argument("--input",type=Path)
+    payment_group.add_argument("--example",action="store_true")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -136,6 +140,9 @@ def main(argv=None):
             result=load(args.input)
         elif args.command=="pool-report":
             from .pool_import import load
+            result=load(args.input)
+        elif args.command=="payment-review":
+            from .payment_verification import load
             result=load(args.input)
         elif args.command=="dashboard":
             from .dashboard import launch

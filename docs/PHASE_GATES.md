@@ -117,3 +117,5 @@ RC19 proposed: offline treasury foundation, address checksum vectors, declared d
 RC19 initial PR #10: native and wheel/PYZ verification failed because workflows still expected RC18; builds produced RC19. Updated workflow version/attestation archive expectations to RC19. Fresh CI required; no approval inferred.
 
 RC20 proposed atop RC19 correction: MoneroOcean offline adapter plus explicitly consented source-only GET. No live wallet evidence, CI pending; all prior gates open. See POOL_INTEGRATION.md.
+
+RC21 proposed: offline payment evidence comparison, exact amounts, confirmation/lock/double-spend states, no claims of verified funds. RC19 correction had 6/7 workflows successful at inspection, final quality pending; RC20 and RC21 CI pending. See PAYMENT_VERIFICATION.md.

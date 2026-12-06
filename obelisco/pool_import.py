@@ -103,7 +103,17 @@ def analyze(data):
         policy_report = {"pool_minimum_wallet_payout_xmr": xmr(minimum),
                          "pplns_fee_percent_reported": fee_percent(policy["pplns_fee"]),
                          "account_threshold_xmr": None, "other_fees_verified": False}
+    # Minimal reimportable evidence; a copied live response is always operator-declared.
+    capture = {"schema": 1, "source": normalized["source"], "wallet_scope": scope,
+               "wallet_fingerprint": fp, "observed_utc": observed,
+               "stats": {"amtDue": str(due), "amtPaid": str(paid), "txnCount": txn_count,
+                         "hash": hashrate, "validShares": valid, "invalidShares": invalid},
+               "payments": [{"amount": p["amount_atomic"], "txnHash": p["txid"], "ts": row["ts"]}
+                            for p, row in zip(records, rows)],
+               "policy": None if policy_report is None else {"coin_code": "XMR",
+                          "min_wallet_payout": str(minimum), "pplns_fee": policy_report["pplns_fee_percent_reported"]}}
     return {"schema": 1, "app_version": __version__, "provider": "moneroocean",
+            "evidence_capture": capture,
             "source": data["source"], "wallet_scope": scope, "wallet_fingerprint": fp,
             "observed_utc": observed, "pool_pending_xmr": xmr(due),
             "pool_cumulative_paid_reported_xmr": xmr(paid),

@@ -124,6 +124,10 @@ def smoke(bundle,gui):
         assert pool["pool_pending_xmr"]=="0.000250000000" and pool["wallet_balance_xmr"] is None
         assert pool["operational_authorization"] is False and not workspace.exists()
         run(exe,[*args,"pool-query"],root,2)
+        payment=json.loads(run(exe,[*args,"payment-review","--example"],root))
+        assert payment["eligible_observed_xmr"]=="0.000500000000" and payment["verified_on_chain"] is False
+        assert payment["wallet_balance_xmr"] is None and not workspace.exists()
+        run(exe,[*args,"payment-review"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
