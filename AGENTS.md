@@ -73,3 +73,5 @@ RC15 instrumentation: read-only bounded local inventory, known sensor channels w
 RC16 dashboard: manual single snapshot only, separate declared historical energy from current power, never fabricate readings or authorize operations. Keep no workspace writes, automatic monitoring, mining or new network endpoints. Test actual Tk and web behavior in packages.
 
 RC17 measurement evidence: accept only bounded chronological nonoverlapping whole-system intervals; explicit declared absolute errors, no gap extrapolation, no calibration/physical approval inferred. Separate temperature location and historical mean watts from instantaneous sensors. No mining, workloads, hardware controls or profitability claims.
+
+RC18 cost study: fixed declared effective tariff, bounded decimal monetary ranges, unknown costs/receipts null, no gap extrapolation or workload attribution, conservative arithmetic only. No mining, forecast, verified realized profit or operational authorization.

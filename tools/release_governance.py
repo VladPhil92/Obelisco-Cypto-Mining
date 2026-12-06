@@ -171,6 +171,8 @@ def verify(directory,version,commit=None,manifest_sha256=None):
         raise ValueError("Missing dashboard graphical acceptance evidence.")
     if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=17 and metrics.get("measurement_study_smoke_passed") is not True:
         raise ValueError("Missing measurement study acceptance evidence.")
+    if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=18 and metrics.get("cost_study_smoke_passed") is not True:
+        raise ValueError("Missing cost study acceptance evidence.")
     system=m.get("platform")
     arch=m.get("architecture")
     if system not in ("Windows","Linux") or not isinstance(arch,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",arch):

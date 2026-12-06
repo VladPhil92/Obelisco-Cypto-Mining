@@ -109,6 +109,12 @@ def smoke(bundle,gui):
         assert study["physical_energy_measured"] is False and study["operational_authorization"] is False
         assert not workspace.exists()
         run(exe,[*args,"measurement-study"],root,2)
+        cost=json.loads(run(exe,[*args,"cost-study","--example"],root))
+        assert cost["source"]=="synthetic" and cost["electricity_cost_cop"]=={"low":"9.54","nominal":"11.00","high":"12.54"}
+        assert cost["net_declared_balance_cop"]=={"low":"1.46","nominal":"6.00","high":"10.46"}
+        assert cost["realized_profit_verified"] is False and cost["operational_authorization"] is False
+        assert not workspace.exists()
+        run(exe,[*args,"cost-study"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
@@ -149,7 +155,7 @@ def smoke(bundle,gui):
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
         return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
-                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True,"dashboard_gui_smoke_passed":gui,"measurement_study_smoke_passed":True}
+                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True,"dashboard_gui_smoke_passed":gui,"measurement_study_smoke_passed":True,"cost_study_smoke_passed":True}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()

@@ -43,6 +43,12 @@ def smoke(prefix,root):
     assert study["physical_energy_measured"] is False and study["operational_authorization"] is False
     assert not workspace.exists()
     run([*args,"measurement-study"],root,2)
+    cost=json.loads(run([*args,"cost-study","--example"],root))
+    assert cost["source"]=="synthetic" and cost["electricity_cost_cop"]=={"low":"9.54","nominal":"11.00","high":"12.54"}
+    assert cost["net_declared_balance_cop"]=={"low":"1.46","nominal":"6.00","high":"10.46"}
+    assert cost["realized_profit_verified"] is False and cost["operational_authorization"] is False
+    assert not workspace.exists()
+    run([*args,"cost-study"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

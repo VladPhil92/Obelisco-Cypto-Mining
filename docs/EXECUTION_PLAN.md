@@ -37,3 +37,5 @@ RC14 local analytical subset passed on user-reported Windows equipment. RC15 tar
 RC15 automated acceptance passed 28/28. RC16 introduces explicit dashboard visualization only, see HARDWARE_DASHBOARD.md. Preserve RC14 local evidence and workspace; independent B and physical D/E gates remain open. New exact-commit CI pending.
 
 RC16 CI accepted 28/28. RC17 offline review of external energy intervals and declared errors (MEASUREMENT_STUDY.md). Physical D/E and independent B gates remain open. Preserve RC14 local acceptance; RC17 local execution after reviewed exact-commit delivery.
+
+RC18: accounting review of declared covered intervals, see COST_STUDY.md. No mining or extrapolated profitability. Next gate is exact-commit CI, independent review and separate local acceptance; no stable release authorized.

@@ -107,3 +107,5 @@ RC14 880a61f3c4fc9aac3dee8a27916e98249d481507: 28/28 CI jobs passed (47642287524
 RC15 6fe9704f2b4b487569168b2831e2a95255226a00: all 28 CI jobs successful (47645879707, 47645879584, 47645879532, 47645879588, 47645879595, 47645879596, 47645879630). RC16 read-only desktop dashboard and web hardware report presentation; CI pending. See HARDWARE_DASHBOARD.md. No physical validation.
 
 RC16 ceaa26273e32f9d9ce43658ed5ff7e999f858c54: 28/28 jobs passed in seven workflows (47646496898, 47646496833, 47646496863, 47646496860, 47646496844, 47646496884, 47646496802). RC17 offline measurement study and uncertainty envelope added; CI pending. No measured energy or calibration verified. See MEASUREMENT_STUDY.md.
+
+RC17 f211bdae04ee6d33eb40fa4f21a30a9ffcfa81b2: initial review 25/28 passed, three running, no failures (native run 47647301798 builds and attestations passed). RC18 offline declared cost study added; fresh CI pending. See COST_STUDY.md. No verified realized profit.

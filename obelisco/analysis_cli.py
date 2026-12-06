@@ -79,6 +79,10 @@ def main(argv=None):
     input_group=measurement.add_mutually_exclusive_group(required=True)
     input_group.add_argument("--input",type=Path)
     input_group.add_argument("--example",action="store_true")
+    cost=commands.add_parser("cost-study",help="Revisión contable de intervalos energéticos declarados")
+    cost_group=cost.add_mutually_exclusive_group(required=True)
+    cost_group.add_argument("--input",type=Path)
+    cost_group.add_argument("--example",action="store_true")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -115,6 +119,9 @@ def main(argv=None):
             result=report(args.measurement)
         elif args.command=="measurement-study":
             from .measurement_study import load
+            result=load(args.input)
+        elif args.command=="cost-study":
+            from .cost_study import load
             result=load(args.input)
         elif args.command=="dashboard":
             from .dashboard import launch
