@@ -53,3 +53,5 @@ RC9: use product-delivery skill. Keep delivery explicit and scoped to verified a
 RC10: use release-governance skill. Keep generated evidence separate from external approvals; verify native archive without execution before delivery. No license selection, signature, complete SBOM, independent review or public/operational authorization inferred from CI.
 
 RC11: use product-integration skill. Graphical delivery stays in reviewed checkout, rechecks each operation, explicitly confirms exact target, never launches binary or creates shortcuts/services. Record GUI CI separately from clean-machine, independent and legal/physical evidence.
+
+RC12: use runtime-acceptance skill. GUI delivery runs one explicit local I/O operation and returns results on Tk thread, no persistent workers. Measure trusted generated GUI-check process only; no inferred energy, physical, or commercial advantage. Keep independent and legal review gates open.

@@ -1,2 +1,4 @@
 -r requirements-dev.txt
 pyinstaller==6.22.3
+# Development-only native diagnostic sampling; not bundled in application.
+psutil==7.2.2

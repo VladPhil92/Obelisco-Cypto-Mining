@@ -4,6 +4,8 @@ Run from a trusted source checkout with Python/Tk. Never launches a package,
 creates a shortcut or service, downloads files, or requests elevation.
 """
 from pathlib import Path
+from queue import Queue, Empty
+from threading import Thread
 from obelisco import __version__
 from tools import delivery
 
@@ -36,7 +38,10 @@ def create_window():
         from tkinter import ttk, filedialog, messagebox
     except ImportError as exc:
         raise ValueError("Tkinter no disponible. Utiliza tools.delivery.") from exc
-    root=tk.Tk()
+    try:
+        root=tk.Tk()
+    except tk.TclError as exc:
+        raise ValueError("Entorno gráfico no disponible. Utiliza tools.delivery.") from exc
     root.title("OBELISCO | Entrega "+__version__)
     root.geometry("820x600")
     root.minsize(620,540)
@@ -61,24 +66,51 @@ def create_window():
     ttk.Label(panel,text="Verifica primero el archivo descargado y su procedencia. Extrae el paquete completo antes de usar esta herramienta. Usa una huella de inventario obtenida de una fuente confiable independiente.",
               wraplength=560,style="Hint.TLabel").pack(anchor="w",pady=(0,12))
     values={k:tk.StringVar(value="") for k in ("source","parent","inventory","digest")}
+    controls=[]
     for key,label in (("source","Carpeta extraída Obelisco"),("parent","Carpeta de programas existente, separada de tus datos"),
                       ("inventory","Archivo native-inventory.json"),("digest","SHA-256 del inventario, obtenido de fuente confiable")):
         ttk.Label(panel,text=label,wraplength=560).pack(anchor="w")
         row=ttk.Frame(panel)
         row.pack(fill="x",pady=(3,9))
-        ttk.Entry(row,textvariable=values[key]).pack(side="left",fill="x",expand=True)
+        entry=ttk.Entry(row,textvariable=values[key])
+        entry.pack(side="left",fill="x",expand=True)
+        controls.append(entry)
         if key!="digest":
             def browse(k=key):
                 choice=(filedialog.askopenfilename(parent=root,filetypes=[("JSON","*.json")])
                         if k=="inventory" else filedialog.askdirectory(parent=root,mustexist=True))
                 if choice:
                     values[k].set(choice)
-            ttk.Button(row,text="Elegir",command=browse).pack(side="left",padx=(8,0))
+            button=ttk.Button(row,text="Elegir",command=browse)
+            button.pack(side="left",padx=(8,0))
+            controls.append(button)
     status=tk.StringVar(value="Sin operaciones realizadas.")
     buttons=ttk.Frame(panel,name="actions")
     buttons.pack(fill="x",pady=(10,12))
-    controls=[]
+    worker=None
+    results=Queue(maxsize=1)
+    def close():
+        if worker is not None:
+            status.set("Operación en curso. Cierra cuando termine.")
+            return
+        root.destroy()
+    root.protocol("WM_DELETE_WINDOW",close)
+    def poll():
+        nonlocal worker
+        try:
+            message=results.get_nowait()
+        except Empty:
+            root.after(40,poll)
+            return
+        worker.join()
+        worker=None
+        status.set(message)
+        for control in controls:
+            control.state(["!disabled"])
     def action(name):
+        nonlocal worker
+        if worker is not None:
+            return
         snapshot={k:v.get() for k,v in values.items()}
         confirmed=False
         if name!="verify":
@@ -96,17 +128,26 @@ def create_window():
             if not confirmed:
                 status.set("Operación cancelada.")
                 return
-        for button in controls:
-            button.state(["disabled"])
+        for control in controls:
+            control.state(["disabled"])
         status.set("Comprobando archivos. No cierres la ventana durante la operación.")
-        root.update_idletasks()
+        def work():
+            # No Tk access from the worker; immutable local input snapshot.
+            try:
+                message=perform(name,snapshot["source"],snapshot["parent"],snapshot["inventory"],snapshot["digest"],confirmed)
+            except Exception as exc:
+                message="Operación no completada: "+str(exc)+". Revisa cualquier carpeta parcial antes de repetir."
+            results.put(message)
+        worker=Thread(target=work,daemon=False,name="obelisco-explicit-delivery")
         try:
-            status.set(perform(name,snapshot["source"],snapshot["parent"],snapshot["inventory"],snapshot["digest"],confirmed))
-        except (OSError,ValueError,TypeError,RuntimeError) as exc:
-            status.set("Operación no completada: "+str(exc)+". Revisa cualquier carpeta parcial antes de repetir.")
-        finally:
-            for button in controls:
-                button.state(["!disabled"])
+            worker.start()
+        except RuntimeError as exc:
+            worker=None
+            status.set("No se pudo iniciar la operación: "+str(exc))
+            for control in controls:
+                control.state(["!disabled"])
+            return
+        root.after(40,poll)
     for name,label in (("verify","Verificar"),("install","Instalar"),("remove","Eliminar")):
         button=ttk.Button(buttons,name=name,text=label,command=lambda n=name:action(n),
                           style="Primary.TButton" if name=="install" else "TButton")

@@ -24,7 +24,7 @@ jobs:
       - run: python -m ruff check tools obelisco/analysis_cli.py
       - run: python -m tools.build_analysis dist/analysis
       - name: Verify release files before execution
-        run: python -m tools.verify_release dist/analysis --version 1.0.0rc11 --source-commit ${{ github.sha }}
+        run: python -m tools.verify_release dist/analysis --version 1.0.0rc12 --source-commit ${{ github.sha }}
       - if: matrix.python == '3.10'
         run: python -m tools.smoke_distribution dist/analysis
       - if: matrix.python == '3.12'

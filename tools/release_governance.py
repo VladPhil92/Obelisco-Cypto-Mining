@@ -110,8 +110,18 @@ def verify(directory,version,commit=None,manifest_sha256=None):
             or any(m.get(key) is not True for key in
                 ("archive_roundtrip_passed","delivery_install_remove_passed","gui_smoke_passed"))):
         raise ValueError("Incomplete or unexpected native acceptance scope.")
-    if version=="1.0.0rc11" and m.get("delivery_gui_smoke_passed") is not True:
+    if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=11 and m.get("delivery_gui_smoke_passed") is not True:
         raise ValueError("Missing graphical delivery acceptance.")
+    if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=12:
+        metrics=m.get("smoke_metrics")
+        p=metrics.get("gui_runtime_profile") if isinstance(metrics,dict) else None
+        if (not isinstance(p,dict) or p.get("scope")!="native_gui_check_process_only"
+                or not isinstance(p.get("runs"),list) or len(p["runs"])!=3
+                or p.get("physical_energy_measured") is not False
+                or p.get("mining_performed") is not False
+                or type(p.get("median_wall_ms")) not in (int,float) or p["median_wall_ms"]<=0
+                or type(p.get("rss_sampled_runs")) is not int or not 0<=p["rss_sampled_runs"]<=3):
+            raise ValueError("Missing native runtime profile.")
     system=m.get("platform")
     arch=m.get("architecture")
     if system not in ("Windows","Linux") or not isinstance(arch,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",arch):

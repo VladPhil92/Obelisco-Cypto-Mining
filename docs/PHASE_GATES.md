@@ -81,3 +81,5 @@ RC8 8538e56d2e7cfed18e05a6fc9aacb163d2c4b261: all seven workflows successful (47
 RC9 b1e055350d75126815d4bbaf93d9dc2cf522f1ff: all seven workflows successful (47607769695, 47607769598, 47607769653, 47607769626, 47607769613, 47607769604, 47607769644). RC10 native governance metadata, exact delivery integrity verifier and pending review register. Current CI pending. See RELEASE_GOVERNANCE.md; no public authorization or legal/security/physical approval.
 
 RC10 26f49f21522d0b3136a5c552b055f2f8a3a4fb17: all seven workflows successful (47608994626, 47608994641, 47608994682, 47608994603, 47608994678, 47608994652, 47608994721). RC11 graphical developer-side delivery and actual bundle Tk acceptance; current CI pending. See PRODUCT_INTEGRATION.md. All external review gates remain pending.
+
+RC11 4a2efa5d304d5b29c7265845f18a73bd88167e0f: all seven workflows successful (47609366180, 47609366182, 47609366188, 47609366194, 47609366181, 47609366184, 47609366165). RC12 responsive graphical delivery and sampled native GUI diagnostic profile. Current CI pending. See RUNTIME_ACCEPTANCE.md. External review gates remain open.
