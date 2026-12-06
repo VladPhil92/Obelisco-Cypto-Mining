@@ -83,3 +83,5 @@ RC9 b1e055350d75126815d4bbaf93d9dc2cf522f1ff: all seven workflows successful (47
 RC10 26f49f21522d0b3136a5c552b055f2f8a3a4fb17: all seven workflows successful (47608994626, 47608994641, 47608994682, 47608994603, 47608994678, 47608994652, 47608994721). RC11 graphical developer-side delivery and actual bundle Tk acceptance; current CI pending. See PRODUCT_INTEGRATION.md. All external review gates remain pending.
 
 RC11 4a2efa5d304d5b29c7265845f18a73bd88167e0f: all seven workflows successful (47609366180, 47609366182, 47609366188, 47609366194, 47609366181, 47609366184, 47609366165). RC12 responsive graphical delivery and sampled native GUI diagnostic profile. Current CI pending. See RUNTIME_ACCEPTANCE.md. External review gates remain open.
+
+RC12 669c0c1490d61efa8a747140d34aaa2bf3e258cd: all seven workflows successful (47609842041, 47609842100, 47609842153, 47609842077, 47609842147, 47609842083, 47609842051). RC13 logical workspace backup and recovery, exact package regressions; latest CI pending. See WORKSPACE_RELIABILITY.md. External review gates remain open.

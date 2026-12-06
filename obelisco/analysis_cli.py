@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import platform
+import sqlite3
 import sys
 from importlib.resources import files
 from pathlib import Path
@@ -79,6 +80,13 @@ def main(argv=None):
     web.add_argument("--port",type=int,default=8765,help="Puerto local; 0 selecciona uno disponible")
     start=commands.add_parser("start",help="Inicializar ejemplos y abrir consola local en primer plano")
     start.add_argument("--port",type=int,default=8765)
+    backup=commands.add_parser("backup",help="Exportar copia lógica local a un archivo nuevo")
+    backup.add_argument("output",type=Path)
+    inspect=commands.add_parser("backup-check",help="Verificar copia sin restaurarla")
+    inspect.add_argument("input",type=Path)
+    restore=commands.add_parser("restore",help="Restaurar copia en un espacio de trabajo nuevo")
+    restore.add_argument("input",type=Path)
+    commands.add_parser("history-check",help="Verificar historial SQLite sin modificar informes")
     commands.add_parser("gui-check",help="Comprobar apertura gráfica sin inicializar datos")
     commands.add_parser("launcher",help="Centro gráfico de inicio local")
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
@@ -107,6 +115,16 @@ def main(argv=None):
                     raise ValueError("Recursos de interfaz incompletos o fuera de presupuesto.")
                 initialize(args.workspace)
             return serve(args.workspace,args.port)
+        elif args.command in ("backup","backup-check","restore","history-check"):
+            from . import workspace_backup as backup
+            if args.command=="backup":
+                result=backup.export(args.workspace,args.output)
+            elif args.command=="backup-check":
+                result=backup.inspect(args.input)
+            elif args.command=="restore":
+                result=backup.restore(args.input,args.workspace)
+            else:
+                result=backup.check(args.workspace)
         elif args.command=="gui-check":
             from .launcher import create_window
             root, selection = create_window(args.workspace)
@@ -125,6 +143,6 @@ def main(argv=None):
         # ASCII JSON is portable even when the terminal uses a legacy code page.
         print(json.dumps(result,ensure_ascii=True,allow_nan=False,indent=2))
         return 0
-    except (OSError,ValueError,TypeError,KeyError,RuntimeError) as exc:
+    except (OSError,ValueError,TypeError,KeyError,RuntimeError,sqlite3.Error) as exc:
         print("Error: "+str(exc),file=sys.stderr)
         return 2

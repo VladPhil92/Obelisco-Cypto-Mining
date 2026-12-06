@@ -58,6 +58,14 @@ def smoke(prefix,root):
         assert target.read_bytes()==b"preserved user example"
     finally:
         target.write_bytes(original)
+    backup=root/"workspace-backup.json"
+    recovered=root/"recovered workspace"
+    exported=json.loads(run([*args,"backup",backup],root))
+    assert exported["experiments"]==9
+    assert json.loads(run([*args,"backup-check",backup],root))["backup_sha256"]==exported["sha256"]
+    assert json.loads(run([*prefix,"--workspace",recovered,"restore",backup],root))["experiments"]==9
+    assert (recovered/"experiments"/"evidence_synthetic.json").read_bytes()==(workspace/"experiments"/"evidence_synthetic.json").read_bytes()
+    run([*prefix,"--workspace",recovered,"restore",backup],root,2)
     assert "launcher" in run([*prefix,"--help"],root)
     run([*args,"mine"],root,2)
     run([*args,"benchmark"],root,2)
