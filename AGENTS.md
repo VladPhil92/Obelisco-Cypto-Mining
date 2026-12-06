@@ -57,3 +57,5 @@ RC11: use product-integration skill. Graphical delivery stays in reviewed checko
 RC12: use runtime-acceptance skill. GUI delivery runs one explicit local I/O operation and returns results on Tk thread, no persistent workers. Measure trusted generated GUI-check process only; no inferred energy, physical, or commercial advantage. Keep independent and legal review gates open.
 
 RC13: use workspace-reliability skill. Explicit bounded logical backups, source history read-only, restore only into new workspace, no overwrite or arbitrary archive extraction. Preserve data, disclose backup exclusions and partial-write risks. No operational authorization.
+
+RC14: follow docs/EXECUTION_PLAN.md. Freeze feature expansion after CI acceptance; prioritize real analytical usability and independent acceptance evidence. Keep backup operations explicit, non-overwriting and local. No mining-enabled distribution or physical/commercial claims inferred from CI.

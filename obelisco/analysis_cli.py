@@ -87,6 +87,8 @@ def main(argv=None):
     restore=commands.add_parser("restore",help="Restaurar copia en un espacio de trabajo nuevo")
     restore.add_argument("input",type=Path)
     commands.add_parser("history-check",help="Verificar historial SQLite sin modificar informes")
+    commands.add_parser("workspace-center",help="Abrir centro gráfico de respaldo e historial")
+    commands.add_parser("workspace-gui-check",help="Comprobar apertura gráfica sin escribir datos")
     commands.add_parser("gui-check",help="Comprobar apertura gráfica sin inicializar datos")
     commands.add_parser("launcher",help="Centro gráfico de inicio local")
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
@@ -125,6 +127,17 @@ def main(argv=None):
                 result=backup.restore(args.input,args.workspace)
             else:
                 result=backup.check(args.workspace)
+        elif args.command=="workspace-center":
+            from .workspace_center import launch
+            return launch(args.workspace)
+        elif args.command=="workspace-gui-check":
+            from .workspace_center import create_window
+            root,_,_=create_window(args.workspace)
+            try:
+                root.update_idletasks()
+                result={"gui_available":True,"operational_authorization":False}
+            finally:
+                root.destroy()
         elif args.command=="gui-check":
             from .launcher import create_window
             root, selection = create_window(args.workspace)

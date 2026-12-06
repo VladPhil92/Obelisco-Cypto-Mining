@@ -32,7 +32,7 @@ jobs:
       - if: runner.os == 'Windows'
         run: python -m tools.build_native dist/native
       - name: Verify native delivery evidence
-        run: python -m tools.release_governance dist/native --version 1.0.0rc13 --source-commit ${{ github.sha }}
+        run: python -m tools.release_governance dist/native --version 1.0.0rc14 --source-commit ${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
           name: obelisco-native-internal-${{ matrix.os }}

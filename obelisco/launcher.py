@@ -17,8 +17,8 @@ def create_window(workspace):
     except tk.TclError as exc:
         raise ValueError("Entorno gráfico no disponible. Utiliza start.") from exc
     root.title("OBELISCO | Centro de inicio "+__version__)
-    root.geometry("700x520")
-    root.minsize(560,440)
+    root.geometry("700x580")
+    root.minsize(560,500)
     bg,surface,ink,accent,muted="#0B0D11","#151A21","#F1E8DA","#D5A45E","#B6B5B2"
     root.configure(background=bg)
     style=ttk.Style(root)
@@ -92,6 +92,13 @@ def create_window(workspace):
             status.set("Diagnóstico local completado.")
         except (OSError,ValueError,RuntimeError) as exc:
             messagebox.showerror("Diagnóstico",str(exc),parent=root)
+    def manage_workspace():
+        from .workspace_center import launch as manage
+        try:
+            manage(current(),root)
+        except (OSError,ValueError,RuntimeError) as exc:
+            messagebox.showerror("Espacio de trabajo",str(exc),parent=root)
+    ttk.Button(panel,name="workspace",text="Respaldo e historial",command=manage_workspace).pack(anchor="w",pady=(6,0))
     ttk.Button(panel,name="diagnose",text="Diagnóstico del equipo",command=diagnose).pack(anchor="w",pady=(8,4))
     result.pack(fill="both",expand=True)
     def open_desktop():

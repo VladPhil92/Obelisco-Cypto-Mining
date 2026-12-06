@@ -85,3 +85,5 @@ RC10 26f49f21522d0b3136a5c552b055f2f8a3a4fb17: all seven workflows successful (4
 RC11 4a2efa5d304d5b29c7265845f18a73bd88167e0f: all seven workflows successful (47609366180, 47609366182, 47609366188, 47609366194, 47609366181, 47609366184, 47609366165). RC12 responsive graphical delivery and sampled native GUI diagnostic profile. Current CI pending. See RUNTIME_ACCEPTANCE.md. External review gates remain open.
 
 RC12 669c0c1490d61efa8a747140d34aaa2bf3e258cd: all seven workflows successful (47609842041, 47609842100, 47609842153, 47609842077, 47609842147, 47609842083, 47609842051). RC13 logical workspace backup and recovery, exact package regressions; latest CI pending. See WORKSPACE_RELIABILITY.md. External review gates remain open.
+
+RC13 79d99b5cda2a462d4ed504ce6b74b9fb761af5a4: all seven workflows successful (47610426729, 47610426722, 47610426757, 47610426771, 47610426762, 47610426715, 47610426710). RC14 integrated workspace center and finite execution plan. Current CI pending. See EXECUTION_PLAN.md. External gates remain open.

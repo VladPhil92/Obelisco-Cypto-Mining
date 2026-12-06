@@ -104,6 +104,8 @@ def smoke(bundle,gui):
             profile_metrics=profile(exe,workspace,root)
             check=json.loads(run(exe,[*args,"gui-check"],root))
             assert check["gui_available"] and not check["operational_authorization"]
+            center=json.loads(run(exe,[*args,"workspace-gui-check"],root))
+            assert center["gui_available"] and not center["operational_authorization"]
             assert not workspace.exists()
         result=json.loads(run(exe,[*args,"first-run"],root))
         assert result["diagnostic"]["example_set_verified"]

@@ -1,0 +1,20 @@
+# Plan de ejecución y aceptación — cierre RC14
+
+Objetivo: pasar de CI a evidencia de un equipo real, sin añadir versiones por rutina. RC13 commit 79d99b5cda2a462d4ed504ce6b74b9fb761af5a4 superó los siete workflows (24 jobs); RC14 pendiente de validación. La aplicación distribuida es analítica, no incluye motor operativo. No se ha probado minería física ni demostrado rentabilidad.
+
+| Hito | Responsable | Evidencia de cierre |
+|---|---|---|
+| A. Congelar candidata RC14 | Desarrollo | 24/24 jobs del commit exacto, artefactos Windows/Linux, corrección de defectos críticos; sin más funciones de rutina |
+| B. Procedencia y revisión previa a uso | Propietario y revisor independiente | Revisión código y alertas CodeQL, procedencia autenticada e integridad del paquete; decisión documentada de uso interno, revisión licencias aplicables |
+| C. Primera ejecución analítica local | Propietario, equipo propio | Abrir paquete revisado en Windows o Linux sin privilegios; diagnóstico, doce módulos con ejemplos, historial y recuperación; registrar OS, CPU, RAM, versión y resultado. Confirmar también en equipo limpio sin Python |
+| D. Preparación de evaluación física | Revisor técnico y operador autorizado | Verificar seguridad de hardware, medición independiente de energía/temperatura y contención de procesos, protocolo predefinido y criterios de suspensión. Sin ejecución operativa en CI |
+| E. Evaluación independiente | Operador autorizado y revisor | Evidencia registrada de experimentos físicos, revisión de integridad y comparación de resultados con incertidumbre; no inferir ventajas ni rentabilidad a partir de simulaciones |
+| F. Decisión de distribución | Propietario y revisores | Informe de aceptación, licencia propia y terceros, SBOM, firma/procedencia, revisión seguridad, soporte y decisión explícita de alcance. Sin autorización automática |
+
+RC14 adds workspace-center and graphical diagnostic workspace-gui-check. The launcher opens a modal backup/history center. One explicit local worker per operation; GUI remains responsive, actions and close blocked while active. Existing backup scope and limits apply; the report export is exclusive, outside the source workspace, and validates logical history before export. No automatic sync, encryption or full disaster recovery. Installed-wheel widget smoke checks history, backup and restore; native executable checks opening and closing the center; five additional unit tests. Not full accessibility or clean-machine acceptance.
+
+## Primera prueba local (analítica)
+Use only a reviewed package with independently verified provenance, not just a matching checksum. Download exact approved GitHub Actions artifact (retention 14 days), preserve all files and verify from trusted checkout as described in RELEASE_GOVERNANCE.md. Extract into a separate program directory. Open the native launcher manually; choose a dedicated workspace, inspect hardware, run synthetic examples, check history, export and restore to a new folder. Never disable antivirus or grant administrator rights to bypass warnings. Report errors and stop on unexpected behavior. The portable app bundles Python; the verification utility in the reviewed checkout requires Python. Record evidence without sharing private reports, wallet secrets or personal data.
+
+## Evidence register
+Record exact commit, artifact digest, platform, test ID, date, expected and observed behavior, PASS/FAIL/NOT RUN, reviewer and redacted evidence reference. No self-approval based on CI alone. Physical evaluation and operational authorization are separate from analytical execution. Do not generate or deploy a mining-enabled package from the analysis allowlist. All external acceptance gates from RELEASE_GOVERNANCE.md remain open. Any critical finding returns to targeted remediation and revalidation, not a new feature phase.
