@@ -35,3 +35,6 @@ Estudio integrado sintético; sin autorización operativa. Secuencia vigente: 0.
 
 ## Estado v0.9.7
 Laboratorio de rendimiento offline con métricas reproducibles, separado del producto. CI describe su propio entorno; no acredita metas físicas. Próximas etapas: empaquetado v0.9.8, auditoría v0.9.9, validación física 1.0 RC.
+
+## Estado v0.9.8
+Distribución experimental exclusivamente analítica Wheel/PYZ, no instalador nativo. Python instalado es requisito; sin minería empaquetada. Datos locales separados y desinstalación conserva archivos. Auditoría, firma, licencia y validación física pendientes.

@@ -1,0 +1,68 @@
+"""Test portable and installed distributions outside the source checkout."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import venv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def run(args,cwd,expected=0):
+    process=subprocess.run([str(x) for x in args],cwd=cwd,capture_output=True,text=True,
+                           encoding="utf-8",env=dict(os.environ,PYTHONUTF8="1"),timeout=90)
+    if process.returncode!=expected:
+        raise RuntimeError(f"Unexpected exit {process.returncode}: {process.stdout}\n{process.stderr}")
+    return process.stdout
+
+def smoke(prefix,root):
+    workspace=root/"user data"
+    args=[*prefix,"--workspace",workspace]
+    result=json.loads(run([*args,"readiness"],root))
+    assert result["static_asset_budget_pass"]
+    assert not workspace.exists()
+    first=json.loads(run([*args,"init"],root))
+    assert len(first["created"])==7
+    second=json.loads(run([*args,"init"],root))
+    assert not second["created"] and len(second["preserved"])==7
+    result=json.loads(run([*args,"analyze","rewards"],root))
+    assert result["source"]=="synthetic"
+    assert result["operational_authorization"] is False
+    assert result["result"]["wallet_balance_xmr"] is None
+    for task in ("algorithms","plan","research","twin","bayes","predictive","economics","unified"):
+        report=json.loads(run([*args,"analyze",task],root))
+        assert report["operational_authorization"] is False
+    run([*args,"mine"],root,2)
+    run([*args,"benchmark"],root,2)
+    return workspace
+
+def main(output):
+    output=Path(output).resolve()
+    manifest=json.loads((output/"manifest.json").read_text(encoding="utf-8"))
+    for item in manifest["artifacts"]:
+        path=output/item["file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==item["sha256"]
+        assert path.stat().st_size==item["bytes"]
+    wheel=next(output.glob("*.whl"))
+    portable=next(output.glob("*.pyz"))
+    with TemporaryDirectory(prefix="obelisco-smoke-") as directory:
+        root=Path(directory)
+        portable_dir=root/"portable"
+        portable_dir.mkdir()
+        smoke([sys.executable,"-I",portable],portable_dir)
+        environment=root/"env"
+        venv.EnvBuilder(with_pip=True).create(environment)
+        python=environment/("Scripts/python.exe" if os.name=="nt" else "bin/python")
+        run([python,"-I","-m","pip","install","--no-index","--no-deps",wheel],root)
+        run([python,"-I","-m","pip","check"],root)
+        installed_dir=root/"installed"
+        installed_dir.mkdir()
+        workspace=smoke([python,"-I","-m","obelisco"],installed_dir)
+        run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco.engine') is None; assert importlib.util.find_spec('obelisco.backends') is None"],root)
+        run([python,"-I","-m","pip","uninstall","-y","obelisco-analysis"],root)
+        run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco') is None"],root)
+        assert (workspace/"experiments"/"reward_batches_synthetic.json").exists()
+    print("Distribution smoke checks passed (portable, wheel install, offline analyses, uninstall).")
+
+if __name__=="__main__":
+    main(sys.argv[1])

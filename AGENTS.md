@@ -25,3 +25,5 @@ Native prototype: read docs/NATIVE_SYSTEMS.md and rust-engineering skill. Test o
 Quality v0.9.6: use property-based-testing, browser-testing and static-quality-audit skills. Run dedicated quality CI and preserve existing unittest/native gates. Browser testing is loopback-only with disposable data. Never suppress failures or vulnerability findings to mark a phase complete. Development-only tooling is not a runtime dependency.
 
 Performance v0.9.7: use performance-profiling and memory-optimization skills. Profile only fixed offline analytical fixtures in CI. Separate timing and allocation runs; record output equivalence and environment. Do not treat process CPU or RSS as wall energy or mining efficiency. Avoid adding accelerators without measured need.
+
+Distribution v0.9.8: use cross-platform-build and sbom-integrity. Maintain analysis-only artifact allowlist; never bundle miner or operational modules. Verify isolated installation, uninstall and data preservation. No public release or signing claim without license/owner decision and evidence.

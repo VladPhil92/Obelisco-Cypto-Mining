@@ -71,6 +71,10 @@ Pruebas unitarias existentes + propiedades generativas + tipado estricto de vali
 
 Laboratorio de desarrollo separado -> fixtures offline -> tiempos CPU/pared, RSS y asignaciones Python -> comparación de hashes de informes -> métricas HTTP loopback y presupuesto estático. Sin minería ni nuevos requisitos del producto. Ver PERFORMANCE_ENGINEERING.md.
 
+## v0.9.8: Packaging & Distribution
+
+Allowlist de módulos analíticos -> Wheel/PYZ experimental -> manifest SHA-256/SBOM acotado -> pruebas aisladas de instalación y desinstalación -> artefactos CI. Sin motor operativo empaquetado. Ver DISTRIBUTION.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

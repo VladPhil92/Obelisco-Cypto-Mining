@@ -23,3 +23,6 @@ Hypothesis, pytest, mypy, Playwright and pip-audit configured in dedicated devel
 
 ## v0.9.7
 psutil 7.2.2 is configured as developer-only profiling dependency, with standard-library clocks/tracemalloc and fixed fixtures. NumPy/SciPy, native acceleration, packaging/signing and full audit remain gated by measured need and later phases.
+
+## v0.9.8
+Experimental analysis-only wheel and PYZ using existing setuptools/wheel and stdlib ZIP. No additional runtime dependencies or native executable. Explicit package scope, checksum manifest, limited SBOM, install/uninstall smoke gates and CI artifacts. Signing, license review, native installer and full inventory remain open.

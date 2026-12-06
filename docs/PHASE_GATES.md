@@ -21,8 +21,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.4 | Integrated synthetic advisory and numeric regression checks | Independent physical validation |
 | 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Actual native OS containment and integration review |
 | 0.9.6 | Property tests, scoped typing, Chromium E2E, dependency audit | Exact CI results, broader typing/accessibility, transitive lock and independent audit |
-| 0.9.7 | Fixed offline workload profiling, backend idle/status measurements, reproducibility tests | Latest CI logs, physical PC and browser overhead measurements, matched comparison and power meter |
-| 0.9.8 | Planned | Package build, install/uninstall, signature, license decision |
+| 0.9.7 | Fixed offline workload profiling, backend idle/status measurements, reproducibility tests | Physical PC and browser overhead measurements, matched comparison and power meter |
+| 0.9.8 | Analysis-only wheel/PYZ, artifact hashes, limited SBOM, isolated install/uninstall checks | Latest CI, packaged graphical checks, native installer, signature, license decision, full SBOM |
 | 0.9.9 | Planned | Independent security and reliability audit |
 | 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
 
@@ -51,3 +51,5 @@ Verified v0.9.5 Python run 47597575154: four jobs passed, 177 tests, 80% coverag
 v0.9.6: Python run 47598025954 and Rust run 47598025957 passed. Both Chromium jobs passed in quality run 47598025993; dependency audit identified five findings in pytest/setuptools/wheel. Update direct pins to reported fixed versions (pytest 9.0.3, setuptools 84.1.0, wheel 0.46.2), including build-system manifest. Audit and regressions must rerun; no advisory ignored.
 
 v0.9.7: added isolated psutil performance manifest, offline profiling on Windows/Linux, five regression tests and documented measurement limitations. Audit includes performance dependencies. Latest results pending.
+
+Verified v0.9.7 commit 7bbc4eee01e590170e8477386980cd6cfca53ff4: runs 47598340571–47598340574 all successful (15 jobs). Performance idle RSS after: Windows 30945280 bytes; Linux 30625792 bytes; idle CPU one-core 0.0% recorded / 0.0160758%; startup 37.457 / 5.382668 ms. CI only. v0.9.8 distribution evidence pending.
