@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from tools.release_governance import collect, verify, GATES
+from tools.release_governance import collect, verify, GATES, validate_inventory
 
 VERSION="1.0.0rc10"
 COMMIT="a"*40
@@ -78,3 +78,42 @@ class GovernanceTests(unittest.TestCase):
         (self.root/"unexpected").write_bytes(b"x")
         with self.assertRaises(ValueError):
             verify(self.root,VERSION)
+
+
+    def test_boolean_schema_rejected(self):
+        self.manifest["schema"]=True
+        self.rewrite()
+        with self.assertRaisesRegex(ValueError,"Unexpected native manifest"):
+            verify(self.root,VERSION)
+
+    def test_duplicate_inventory_casefold(self):
+        duplicate=dict(self.entries[0],path="obelisco.EXE")
+        with self.assertRaisesRegex(ValueError,"Duplicate inventory"):
+            validate_inventory([*self.entries,duplicate],"Windows")
+
+    def test_invalid_inventory_file_digest(self):
+        invalid=dict(self.entries[0],sha256="not a digest")
+        with self.assertRaisesRegex(ValueError,"Invalid inventory file"):
+            validate_inventory([invalid],"Linux")
+
+    def test_inventory_parent_escape(self):
+        invalid=dict(self.entries[0],path="../outside")
+        with self.assertRaisesRegex(ValueError,"Invalid inventory path"):
+            validate_inventory([invalid],"Linux")
+        with self.assertRaisesRegex(ValueError,"External inventory link"):
+            validate_inventory([{"path":"dir/link","type":"symlink","target":"../../outside"}],"Linux")
+
+    def test_internal_relative_link_allowed(self):
+        regular=validate_inventory([self.entries[0],
+            {"path":"dir/link","type":"symlink","target":"../Obelisco.exe"}],"Linux")
+        self.assertEqual(regular,self.entries)
+
+    def test_missing_workspace_evidence(self):
+        version="1.0.0rc14"
+        self.manifest.update(version=version,delivery_gui_smoke_passed=True,
+            smoke_metrics={"gui_runtime_profile":{"scope":"native_gui_check_process_only",
+                "runs":[{}, {}, {}],"physical_energy_measured":False,"mining_performed":False,
+                "median_wall_ms":1,"rss_sampled_runs":1}})
+        self.rewrite()
+        with self.assertRaisesRegex(ValueError,"Missing workspace acceptance"):
+            verify(self.root,version)

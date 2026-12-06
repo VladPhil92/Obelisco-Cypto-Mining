@@ -6,6 +6,7 @@ import importlib.metadata as metadata
 import json
 import os
 import platform
+import posixpath
 import re
 import stat
 import sys
@@ -87,6 +88,42 @@ def collect(entries,version):
             "public_release_authorized":False,"operational_authorization":False,
             "limitations":"Metadata and filenames are review leads, not license clearance, component SBOM, binary provenance, or proof of complete notices."}
 
+def validate_inventory(entries,system):
+    """Validate inventory structure, without extracting or executing the archive."""
+    if not isinstance(entries,list) or not 0<len(entries)<=20000:
+        raise ValueError("Unexpected inventory entries.")
+    seen=set()
+    regular=[]
+    for e in entries:
+        if not isinstance(e,dict) or e.get("type") not in ("file","symlink"):
+            raise ValueError("Unexpected inventory entry.")
+        name=e.get("path")
+        if (not isinstance(name,str) or not 1<=len(name)<=1024 or "\\" in name
+                or ":" in name or any(ord(c)<32 for c in name)
+                or any(part in ("",".","..") for part in name.split("/"))):
+            raise ValueError("Invalid inventory path.")
+        key=name.casefold() if system=="Windows" else name
+        if key in seen:
+            raise ValueError("Duplicate inventory path.")
+        seen.add(key)
+        if e["type"]=="file":
+            if (set(e)!={"path","type","bytes","sha256"} or type(e["bytes"]) is not int
+                    or not 0<=e["bytes"]<=MAX_ARCHIVE
+                    or not isinstance(e["sha256"],str) or not HEX.fullmatch(e["sha256"])):
+                raise ValueError("Invalid inventory file.")
+            regular.append(e)
+        else:
+            target=e.get("target")
+            if (system=="Windows" or set(e)!={"path","type","target"}
+                    or not isinstance(target,str) or not 1<=len(target)<=1024
+                    or "\\" in target or ":" in target or target.startswith("/")
+                    or any(ord(c)<32 for c in target)):
+                raise ValueError("Invalid inventory link.")
+            resolved=posixpath.normpath(posixpath.join(posixpath.dirname(name),target))
+            if resolved==".." or resolved.startswith("../"):
+                raise ValueError("External inventory link.")
+    return regular
+
 def verify(directory,version,commit=None,manifest_sha256=None):
     """Verify bytes only; never unpack or execute native artifacts."""
     if not isinstance(version,str) or not VERSION.fullmatch(version):
@@ -99,7 +136,7 @@ def verify(directory,version,commit=None,manifest_sha256=None):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Expected artifact directory.")
     m,mhash=read_metadata(root/"native-manifest.json")
-    if not isinstance(m,dict) or m.get("schema")!=1 or m.get("version")!=version:
+    if not isinstance(m,dict) or type(m.get("schema")) is not int or m["schema"]!=1 or m.get("version")!=version:
         raise ValueError("Unexpected native manifest.")
     if manifest_sha256 is not None and not hmac.compare_digest(mhash,manifest_sha256):
         raise ValueError("Manifest digest mismatch.")
@@ -122,6 +159,11 @@ def verify(directory,version,commit=None,manifest_sha256=None):
                 or type(p.get("median_wall_ms")) not in (int,float) or p["median_wall_ms"]<=0
                 or type(p.get("rss_sampled_runs")) is not int or not 0<=p["rss_sampled_runs"]<=3):
             raise ValueError("Missing native runtime profile.")
+    if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=13:
+        if (metrics.get("workspace_backup_roundtrip") is not True or metrics.get("workspace_preserved") is not True
+                or type(metrics.get("analytical_modules_checked")) is not int or metrics["analytical_modules_checked"]!=12
+                or metrics.get("gui_checked") is not True):
+            raise ValueError("Missing workspace acceptance evidence.")
     system=m.get("platform")
     arch=m.get("architecture")
     if system not in ("Windows","Linux") or not isinstance(arch,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",arch):
@@ -139,17 +181,15 @@ def verify(directory,version,commit=None,manifest_sha256=None):
     report,rhash=read_metadata(root/"release-governance.json")
     if ihash!=m.get("inventory_sha256") or rhash!=m.get("governance_sha256"):
         raise ValueError("Metadata integrity mismatch.")
-    if (not isinstance(inv,dict) or inv.get("schema")!=1
+    if (not isinstance(inv,dict) or type(inv.get("schema")) is not int or inv["schema"]!=1
             or inv.get("scope")!="generated_file_inventory_not_sbom" or not isinstance(inv.get("entries"),list)):
         raise ValueError("Unexpected inventory schema.")
     entries=inv["entries"]
-    if not 0<len(entries)<=20000 or any(not isinstance(e,dict) or e.get("type") not in ("file","symlink") for e in entries):
-        raise ValueError("Unexpected inventory entries.")
-    regular=[e for e in entries if e["type"]=="file"]
+    regular=validate_inventory(entries,system)
     if (any(type(e.get("bytes")) is not int or e["bytes"]<0 for e in regular)
             or len(regular)!=m.get("file_count") or sum(e["bytes"] for e in regular)!=m.get("uncompressed_file_bytes")):
         raise ValueError("Inventory totals mismatch.")
-    if (not isinstance(report,dict) or report.get("schema")!=1 or report.get("version")!=version
+    if (not isinstance(report,dict) or type(report.get("schema")) is not int or report["schema"]!=1 or report.get("version")!=version
             or report.get("scope")!="internal_analysis_candidate" or report.get("source_commit")!=m.get("source_commit")
             or report.get("bundle_file_count")!=len(regular)
             or report.get("review_gates")!={k:"pending" for k in GATES}

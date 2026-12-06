@@ -63,3 +63,5 @@ RC14: follow docs/EXECUTION_PLAN.md. Freeze feature expansion after CI acceptanc
 RC14 hito B: preserve exact-commit historical evidence, separate provenance permissions from build, attest only verified analysis artifacts from main; no PR signing, no executing artifacts in attestation job, no signing/public approval claims without logs and independent evidence.
 
 RC14 delivery verification: use docs/DELIVERY_VERIFICATION.md; reviewer-side trusted gh only, fixed repository/workflow/ref/commit, exact file integrity and all five verified attestations. Read-only verification job, no signing permissions, no executable launch or approval inferred.
+
+RC14 consolidation: preserve one canonical pin per dependency; do not merge conflicted dependency PRs. Enforce cumulative backup limits before allocating history payloads and validate exact history schema. Validate native inventory entry structure and required acceptance evidence. Record actual CI results; no independent audit inferred.

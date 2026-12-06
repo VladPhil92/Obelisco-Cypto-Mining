@@ -27,3 +27,5 @@ Hito A aprobado para el commit de compilación e5f60b5f547a500857b1fe03c5db3b444
 Hito B: trabajo de procedencia OIDC/Sigstore incorporado en workflow nativo, separado del build y limitado a main. Ver PROVENANCE_ACCEPTANCE.md. Nueva evidencia pendiente; no altera el historial de candidata congelada ni cierra revisión independiente.
 
 Hito B: verificador integral de entrega (DELIVERY_VERIFICATION.md), con dos trabajos de verificación de solo lectura después de atestación. Mantener congelada la funcionalidad y no confundir procedencia con aprobación independiente.
+
+Hito B: verificación integral anterior aprobada (28/28 en 650274e44cb5a7456002f74f992cf9ecea66bf63). Consolidación focalizada de código y dependencias registrada en CODE_CONSOLIDATION.md. Correcciones de límites y comprobaciones de entrega, no nueva expansión funcional. Nueva evidencia CI pendiente; revisión independiente y C–F pendientes.

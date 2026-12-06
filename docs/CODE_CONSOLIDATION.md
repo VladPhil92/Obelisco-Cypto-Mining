@@ -1,0 +1,11 @@
+# RC14 — Consolidación y revisión focalizada de código
+
+Baseline 650274e44cb5a7456002f74f992cf9ecea66bf63: all seven workflows completed successfully, 28/28 jobs including native build, attestation and read-only delivery verification on both platforms (47641277366; verify jobs 146056694348 and 146056694436). This is automated evidence, not independent approval.
+
+## Review findings and corrections
+- PR #9 rebased head a1eb1f63b164f68ea2741c8754208537669d17f4 contains duplicate incompatible hypothesis and mypy pins. The dependency-audit and packaging workflows failed with ResolutionImpossible (47641112526 and 47641112515). Main had one older Hypothesis pin; apply intended update exactly once with current Mypy preserved. Do not merge the malformed PR or claim it passed. Fresh combined regression is required.
+- Workspace backup: enforce combined remaining payload budget before loading SQLite history; enforce cumulative decoded size on each input; validate expected SQLite column types, primary key, nullability and absence of defaults, reject duplicate history IDs. Same backup schema and no new runtime dependency. This reduces unnecessary allocation in oversized cases, not a measured overall speedup.
+- Native verifier: reject non-integer schema markers, malformed inventory paths, duplicate paths (casefold Windows), invalid file digests/types/sizes and lexically external symlink targets. Require recorded backup roundtrip, workspace preservation, GUI smoke and all 12 analytical modules for RC13+. This is structural/integrity checking, not complete archive safety or component SBOM. Existing package-build and cryptographic checks remain.
+- Regression tests: 3 backup, 6 native governance, 1 provenance statement test. No network or physical workload in unit tests.
+
+Scope: targeted review of dependency declarations, backup data handling, distribution and provenance; not exhaustive independent audit of entire repository. Preserve prior approved artifacts and record new exact-commit evidence. No engine or mining changes. Current combined CI pending. Independent CodeQL alert review, licenses, clean-machine validation, native signing, physical evidence and internal-use approval remain unresolved. Do not use CI as commercial or operational authorization.

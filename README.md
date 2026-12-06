@@ -274,3 +274,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Verificación integral de entrega
 [DELIVERY_VERIFICATION.md](docs/DELIVERY_VERIFICATION.md): verificador local de integridad y atestaciones de los cinco archivos, con commit exacto y workflow fijo. No ejecuta el paquete. CI pendiente.
+
+### Consolidación de código RC14
+[CODE_CONSOLIDATION.md](docs/CODE_CONSOLIDATION.md): revisión focalizada de dependencias, límites de respaldo e inventario de distribución; revalidación pendiente. Sin expansión operativa.

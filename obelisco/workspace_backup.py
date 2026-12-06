@@ -63,7 +63,11 @@ def validate_row(row):
         raise ValueError("Metadatos inconsistentes.")
     return len(raw)
 
-def read_history(root):
+def read_history(root, payload_budget=None):
+    if payload_budget is None:
+        payload_budget=MAX_TOTAL
+    if type(payload_budget) is not int or not 0<=payload_budget<=MAX_TOTAL:
+        raise ValueError("Presupuesto de historial inválido.")
     folder=root/"results"
     path=folder/"history.sqlite3"
     if link(folder) or link(path):
@@ -90,12 +94,14 @@ def read_history(root):
         if objects!=[("table","reports")]:
             raise ValueError("Esquema de base de datos inesperado.")
         columns=db.execute("PRAGMA table_info(reports)").fetchall()
-        if [c[1] for c in columns]!=["id","created","task","source","digest","payload"]:
+        expected=[("id","TEXT",0,1)]+[(name,"TEXT",1,0) for name in
+                   ("created","task","source","digest","payload")]
+        if [(c[1],c[2].upper(),c[3],c[5]) for c in columns]!=expected or any(c[4] is not None for c in columns):
             raise ValueError("Columnas de historial inesperadas.")
         if db.execute("PRAGMA quick_check(1)").fetchone()!=("ok",):
             raise ValueError("SQLite detectó daños.")
         count,total=db.execute("SELECT count(*),coalesce(sum(length(CAST(payload AS BLOB))),0) FROM reports").fetchone()
-        if count>MAX_REPORTS or total>MAX_TOTAL:
+        if count>MAX_REPORTS or total>payload_budget:
             raise ValueError("Historial fuera de límites de copia.")
         oversized=db.execute("""SELECT count(*) FROM reports WHERE
             typeof(payload)!='text' OR length(CAST(payload AS BLOB))>? OR
@@ -107,9 +113,13 @@ def read_history(root):
         if oversized:
             raise ValueError("Registros de historial fuera de límites.")
         rows=[]
+        ids=set()
         for values in db.execute("SELECT id,created,task,source,digest,payload FROM reports ORDER BY id"):
             row=dict(zip(("id","created","task","source","digest","payload"),values))
             validate_row(row)
+            if row['id'] in ids:
+                raise ValueError("ID de historial duplicado.")
+            ids.add(row['id'])
             rows.append(row)
         return rows
 
@@ -138,6 +148,8 @@ def validate(data):
         if len(raw)>MAX_INPUT or digest(raw)!=entry["sha256"]:
             raise ValueError("Archivo experimental dañado.")
         total+=len(raw)
+        if total>MAX_TOTAL:
+            raise ValueError("Copia fuera de límites.")
         seen.add(entry["name"].casefold())
         decoded[entry["name"]]=raw
     if data["preferences"] is not None:
@@ -181,7 +193,7 @@ def collect(workspace):
         raise ValueError("No se admiten enlaces de preferencias.")
     preferences=validate_preferences(strict_json(read_bounded(pref,4096).decode("utf-8"))) if pref.exists() else None
     data={"schema":1,"app_version":__version__,"scope":"local_analysis_workspace",
-          "experiments":entries,"preferences":preferences,"history":read_history(root)}
+          "experiments":entries,"preferences":preferences,"history":read_history(root,MAX_TOTAL-total)}
     validate(data)
     return data
 

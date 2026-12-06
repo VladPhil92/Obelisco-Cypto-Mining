@@ -91,3 +91,12 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             provenance.verify_delivery(self.root,VERSION,"main",self.sha)
         self.runner.assert_not_called()
+
+
+    def test_wrong_predicate_and_digest_rejected(self):
+        for predicate,digest in (("https://example.invalid/predicate","a"*64),
+                                 (provenance.PREDICATE,"b"*64)):
+            result=[{"verificationResult":{"statement":{"predicateType":predicate,
+                "subject":[{"digest":{"sha256":digest}}]}}}]
+            with self.assertRaises(ValueError):
+                provenance.matched_subject(json.dumps(result).encode(),"a"*64)

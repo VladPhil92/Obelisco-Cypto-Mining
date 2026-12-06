@@ -97,3 +97,5 @@ RC14 documento dfbaac018b8ee58052b79a5c77197b1571b96a36: siete workflows aprobad
 Hito B follow-up: f9a4e9fbaaf73bdc35c575333692ef92ae068957 native builds 2/2 successful, attestation in progress at inspection (47640866422). Add reviewer verifier and read-only CI (28 jobs configured on main); latest evidence pending. Dependabot 6–9 passed on previous base; not merged. External gates remain open.
 
 During publication, main advanced through externally merged Dependabot PRs. The new change preserves the current workflow and development dependencies; the open PRs at reconciliation were #9. Both platform attestation jobs of run 47640866422 completed successfully. Fresh combined-commit CI is required; no independent review inferred.
+
+RC14 650274e44cb5a7456002f74f992cf9ecea66bf63: siete workflows aprobados, 28/28 jobs; native attestation and read-only verification succeeded (47641277366). Follow-up: CODE_CONSOLIDATION.md documents malformed PR #9, canonical dependency update and targeted backup/inventory corrections with ten tests. Combined CI pending.

@@ -3,6 +3,8 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from obelisco import workspace_backup
 from obelisco.history import History
 from obelisco.preferences import save,load
 from obelisco.workbench import execute
@@ -88,3 +90,25 @@ class BackupTests(unittest.TestCase):
         data["history"].append(data["history"][0])
         with self.assertRaises(ValueError):
             validate(data)
+
+
+    def test_history_rejects_missing_primary_key(self):
+        with sqlite3.connect(self.history.path) as db:
+            db.execute("ALTER TABLE reports RENAME TO original")
+            db.execute("CREATE TABLE reports AS SELECT * FROM original")
+            db.execute("DROP TABLE original")
+        with self.assertRaisesRegex(ValueError,"Columnas"):
+            check(self.workspace)
+
+    def test_combined_budget_before_history_load(self):
+        with self.assertRaisesRegex(ValueError,"Historial fuera de límites"):
+            workspace_backup.read_history(self.workspace,0)
+
+    def test_incremental_decoded_limit(self):
+        data=collect(self.workspace)
+        first=data["experiments"][0]
+        data["experiments"].append(dict(first,name="second.csv"))
+        data["history"]=None
+        with patch.object(workspace_backup,"MAX_TOTAL",len(b"a,b\n1,2\n")):
+            with self.assertRaisesRegex(ValueError,"Copia fuera de límites"):
+                validate(data)

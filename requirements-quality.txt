@@ -1,4 +1,4 @@
 -r requirements-dev.txt
 pytest==9.0.3
-hypothesis==6.138.2
+hypothesis==6.168.5
 mypy==2.4.1
