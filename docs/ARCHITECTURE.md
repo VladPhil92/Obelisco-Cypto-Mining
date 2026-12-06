@@ -138,3 +138,6 @@ Fixed paired protocol + declared observed windows -> scope, chronology, uncertai
 
 ## RC28 Financial evidence review
 Two separate raw input sections -> existing RC27 and RC22 validators -> bounded covered-window electricity unit costs / retrospective payout-cohort price and quantity thresholds. No cross-study production attribution, verified profit or execution.
+
+## RC30 — Analytical performance
+Predictive grid: reuse per-tau interval weights, same objective; Bayesian shared covariance factor and candidate solves; new history DB recent index with strict backup schema. No runtime dependencies or execution changes.

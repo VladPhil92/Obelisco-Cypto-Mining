@@ -97,3 +97,5 @@ RC27 acceptance preparation only: fixed counterbalanced 12 pairs, declared prere
 RC28 acceptance preparation only: separate RC27 covered-window unit electricity costs and RC22 payout-cohort thresholds; conservative decimal bounds, zero denominator unknown, no cross-study production attribution, pending rewards, projections, trading, realized profit or authorization. See FINANCIAL_VALIDATION.md.
 
 RC29 scope freeze and remediation: retain adverse complete valid comparison statistics and unit costs separately from failed targets; invalid/unsafe/incomplete evidence still suppresses aggregates. Validate wheel entry point and metadata, retain post-safety-concern blockers. No release, signature, license choice or independent approval inferred. See RC29_RELEASE_AUDIT.md.
+
+RC30 owner-requested performance remediation: preserve RC29 frozen build and analytical semantics, exact reference outputs, bounded temporary weights/shared GP factors, new-workspace-only history index and strict logical backup schema. No mining, new runtime dependency, or claimed physical speedup. See RC30_PERFORMANCE.md.

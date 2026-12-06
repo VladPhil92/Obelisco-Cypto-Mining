@@ -135,3 +135,5 @@ RC26 PR 8e51a9275768e7429a742a3130d7bd29bb5644c1: seven workflows successful (na
 RC27 PR e403782fda26344124ee8252ac9891294c8807d5: seven workflows successful (native 47655752102, CodeQL 47655752144); merged main eace8058c481c3f3142da618f20221a7c55099b6, post-merge evidence pending. RC26 main seven successful workflows including native 47655551616 and CodeQL 47655551624. RC28 proposed separate retrospective financial evidence review, no real measurements, payments or external gate closure. Fresh CI pending.
 
 RC29 scoped internal audit and remediation stacked on RC28 while its PR CI remained incomplete. See RC29_RELEASE_AUDIT.md. Fresh exact combined CI and all external gates pending. No stable release.
+
+RC29 merged main 031f967dc9289de23d44c7a752cf57ba3ee5c791 passed seven workflows, 28/28 jobs and both native delivery verification jobs; frozen record RC29_DELIVERY_EVIDENCE.md. RC30 owner-requested performance remediation on main 3c37f455, fresh CI and same-environment equivalence/timing pending; RC29 external gates unchanged.

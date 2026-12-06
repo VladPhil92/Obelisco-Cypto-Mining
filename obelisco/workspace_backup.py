@@ -13,7 +13,7 @@ from pathlib import Path
 from contextlib import closing
 from datetime import datetime
 from . import __version__
-from .history import History, MAX_REPORT, validate_report
+from .history import History, MAX_REPORT, RECENT_INDEX, validate_report
 from .preferences import validate as validate_preferences
 from .validation import read_bounded, strict_json
 
@@ -91,8 +91,16 @@ def read_history(root, payload_budget=None):
         if db.execute("PRAGMA user_version").fetchone()[0]!=1:
             raise ValueError("Versión de historial no compatible.")
         objects=db.execute("SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' LIMIT 3").fetchall()
-        if objects!=[("table","reports")]:
+        allowed={("table","reports"),("index",RECENT_INDEX)}
+        if len(objects)!=len(set(objects)) or ("table","reports") not in objects or not set(objects)<=allowed:
             raise ValueError("Esquema de base de datos inesperado.")
+        if ("index",RECENT_INDEX) in objects:
+            indexes=db.execute("PRAGMA index_list(reports)").fetchall()
+            known=[r for r in indexes if r[1]==RECENT_INDEX]
+            columns_index=db.execute("PRAGMA index_xinfo(reports_recent_idx)").fetchall()
+            key_columns=[(r[2],r[3],r[4]) for r in columns_index if r[5]]
+            if len(known)!=1 or tuple(known[0][2:])!=(0,"c",0) or key_columns!=[("created",1,"BINARY"),("id",1,"BINARY")]:
+                raise ValueError("Índice de historial inesperado.")
         columns=db.execute("PRAGMA table_info(reports)").fetchall()
         expected=[("id","TEXT",0,1)]+[(name,"TEXT",1,0) for name in
                    ("created","task","source","digest","payload")]
