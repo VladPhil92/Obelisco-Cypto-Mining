@@ -129,7 +129,7 @@ Requiere Tkinter y entorno gráfico; SQLite y los motores analíticos usan bibli
 
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete, ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, tres agentes especializados y tres skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, tres agentes especializados y tres skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 

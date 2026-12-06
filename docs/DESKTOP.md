@@ -22,3 +22,5 @@ Pinned build/dev tools are installed by CI on Windows/Linux (Python 3.10/3.12), 
 # Agents and skills
 
 AGENTS.md is the shared policy. GitHub agent profiles in .github/agents and skills in .github/skills are discoverable by compatible Copilot clients. They are not active workers or installed global applications; activation requires an eligible client/account and explicit invocation. No MCP secrets, API keys or paid services configured. Reference: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
+
+Python 3.10 requiere tomli para que Coverage lea pyproject.toml; la dependencia está fijada condicionalmente en requirements-dev.txt. Python 3.11+ usa tomllib de la biblioteca estándar.
