@@ -13,6 +13,7 @@ from obelisco.analysis_cli import initialize
 from obelisco.workspace_center import create_window as center_window
 from unittest.mock import patch
 import time
+import json
 with TemporaryDirectory() as d:
     workspace=Path(d)/'workspace'
     root,selection=create_window(workspace)
@@ -27,11 +28,12 @@ with TemporaryDirectory() as d:
         root.nametowidget('.panel.save').invoke()
         assert load(workspace)['initial_module']=='evidence'
         initialize(workspace)
-        key=History(workspace/'results'/'history.sqlite3').add(execute('plan'))
+        expected=execute('plan')
+        key=History(workspace/'results'/'history.sqlite3').add(expected)
         center,fields,status=center_window(workspace,root)
         try:
             center.update()
-            history=center.nametowidget('.panel.actions.history')
+            history=center.nametowidget('panel.actions.history')
             def wait():
                 end=time.monotonic()+30
                 while history.instate(['disabled']):
@@ -39,20 +41,37 @@ with TemporaryDirectory() as d:
                         raise TimeoutError('Workspace operation timeout')
                     center.update()
                     time.sleep(.02)
-                assert status.get()=='Operación completada.'
+                return status.get()
+            def passed():
+                assert wait()=='Operación completada.', center.nametowidget('panel.result').get('1.0','end')
             history.invoke()
-            wait()
-            assert key in center.nametowidget('.panel.reports')['values']
+            passed()
+            assert key in center.nametowidget('panel.reports')['values']
+            fields['key'].set(key)
+            fields['target'].set(str(Path(d)/'report.json'))
+            with patch('tkinter.messagebox.askyesno',return_value=False):
+                center.nametowidget('panel.actions.export').invoke()
+            assert status.get()=='Operación cancelada.' and not (Path(d)/'report.json').exists()
+            with patch('tkinter.messagebox.askyesno',return_value=True):
+                center.nametowidget('panel.actions.export').invoke()
+            passed()
+            assert json.loads((Path(d)/'report.json').read_text(encoding='utf-8'))==expected
             fields['target'].set(str(Path(d)/'backup.json'))
             with patch('tkinter.messagebox.askyesno',return_value=True):
-                center.nametowidget('.panel.actions.backup').invoke()
-            wait()
+                center.nametowidget('panel.actions.backup').invoke()
+            passed()
             fields['source'].set(str(Path(d)/'backup.json'))
+            center.nametowidget('panel.actions.inspect').invoke()
+            passed()
             fields['target'].set(str(Path(d)/'restored'))
             with patch('tkinter.messagebox.askyesno',return_value=True):
-                center.nametowidget('.panel.actions.restore').invoke()
-            wait()
-            assert History(Path(d)/'restored'/'results'/'history.sqlite3').get(key)==execute('plan')
+                center.nametowidget('panel.actions.restore').invoke()
+            passed()
+            assert History(Path(d)/'restored'/'results'/'history.sqlite3').get(key)==expected
+            with patch('tkinter.messagebox.askyesno',return_value=True):
+                center.nametowidget('panel.actions.restore').invoke()
+            assert wait().startswith('Operación no completada.')
+            assert History(Path(d)/'restored'/'results'/'history.sqlite3').get(key)==expected
         finally:
             center.destroy()
         root.nametowidget('.panel.open').invoke()

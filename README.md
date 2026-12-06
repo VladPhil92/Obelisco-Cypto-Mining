@@ -262,3 +262,6 @@ Comandos backup, backup-check, restore e history-check en los paquetes analític
 
 ## RC14 — Centro de respaldo e historial
 Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperación a carpeta nueva y exportación de informes. [Plan de ejecución y aceptación](docs/EXECUTION_PLAN.md). No confundir el laboratorio analítico autónomo con una distribución operativa de minería.
+
+### Aceptación local RC14
+[Registro de pruebas y requisitos previos](docs/LOCAL_ACCEPTANCE.md). El desarrollo funcional se mantiene congelado; únicamente correcciones y aceptación basada en evidencia.

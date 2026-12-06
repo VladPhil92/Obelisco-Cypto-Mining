@@ -18,3 +18,6 @@ Use only a reviewed package with independently verified provenance, not just a m
 
 ## Evidence register
 Record exact commit, artifact digest, platform, test ID, date, expected and observed behavior, PASS/FAIL/NOT RUN, reviewer and redacted evidence reference. No self-approval based on CI alone. Physical evaluation and operational authorization are separate from analytical execution. Do not generate or deploy a mining-enabled package from the analysis allowlist. All external acceptance gates from RELEASE_GOVERNANCE.md remain open. Any critical finding returns to targeted remediation and revalidation, not a new feature phase.
+
+## Seguimiento de aceptación RC14
+La revisión inicial obtuvo 22/24 trabajos aprobados; se corrigió el direccionamiento de widgets de la prueba Tk y se ampliaron las pruebas de entrega. Véase LOCAL_ACCEPTANCE.md para el registro manual y requisitos de revisión. La revisión del commit corregido aún requiere CI. No nueva versión funcional.

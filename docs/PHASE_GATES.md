@@ -87,3 +87,5 @@ RC11 4a2efa5d304d5b29c7265845f18a73bd88167e0f: all seven workflows successful (4
 RC12 669c0c1490d61efa8a747140d34aaa2bf3e258cd: all seven workflows successful (47609842041, 47609842100, 47609842153, 47609842077, 47609842147, 47609842083, 47609842051). RC13 logical workspace backup and recovery, exact package regressions; latest CI pending. See WORKSPACE_RELIABILITY.md. External review gates remain open.
 
 RC13 79d99b5cda2a462d4ed504ce6b74b9fb761af5a4: all seven workflows successful (47610426729, 47610426722, 47610426757, 47610426771, 47610426762, 47610426715, 47610426710). RC14 integrated workspace center and finite execution plan. Current CI pending. See EXECUTION_PLAN.md. External gates remain open.
+
+RC14 inicial 609a428d8846fd0831128d204942a5fa9027a5f4: 22/24 jobs, dos fallos de distribución Python 3.12 (run 47611092994, KeyError actions por ruta absoluta de widget Toplevel); corregida prueba con rutas relativas y ampliada aceptación. Revalidación pendiente. Registro manual LOCAL_ACCEPTANCE.md; revisión individual CodeQL y procedencia autenticada pendientes.
