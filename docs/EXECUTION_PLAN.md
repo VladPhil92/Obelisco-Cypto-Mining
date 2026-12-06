@@ -47,3 +47,5 @@ RC20 owner-requested financial development: read-only pool adapter, separate sou
 RC21 owner-requested financial development: offline wallet observation reconciliation against first payment page. Stacked on RC20; real wallet, independent and physical verification outstanding. No wallet credentials or live transfer functionality.
 
 RC22 owner-requested profitability study: align declared payout cohort and covered period, distinguish valuation and declared net conversion, no verified production/realized profit. Stacked on RC21; CodeQL expanded to all PR bases. Exact-commit CI and independent evidence pending.
+
+RC23 owner-requested exchange foundation: conditional offline route review with explicit fees, limits, time and network checks. No financial execution or custodial functionality. Stacked on RC22; CI and independent acceptance pending.

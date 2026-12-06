@@ -92,6 +92,10 @@ def main(argv=None):
     profit_group = profit.add_mutually_exclusive_group(required=True)
     profit_group.add_argument("--input")
     profit_group.add_argument("--example", action="store_true")
+    exchange = commands.add_parser("exchange-review", help="Revisar ruta declarada XMR a BTC/USDT")
+    exchange_group = exchange.add_mutually_exclusive_group(required=True)
+    exchange_group.add_argument("--input")
+    exchange_group.add_argument("--example", action="store_true")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -162,6 +166,9 @@ def main(argv=None):
             result = load(args.input)
         elif args.command == "profitability":
             from .profitability import load
+            result = load(args.input)
+        elif args.command == "exchange-review":
+            from .exchange_gateway import load
             result = load(args.input)
         elif args.command == "rank":
             result = rank(args.csv)

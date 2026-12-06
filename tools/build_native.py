@@ -133,6 +133,11 @@ def smoke(bundle,gui):
         assert profit["verified_profit_cop"] is None and profit["operational_authorization"] is False
         assert not workspace.exists()
         run(exe,[*args,"profitability"],root,2)
+        exchange=json.loads(run(exe,[*args,"exchange-review","--example"],root))
+        assert exchange["conditional_destination_credit"]["nominal"]=="14.000000"
+        assert exchange["funds_moved"] is False and exchange["operational_authorization"] is False
+        assert not workspace.exists()
+        run(exe,[*args,"exchange-review"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
