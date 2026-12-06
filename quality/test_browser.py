@@ -114,3 +114,20 @@ def test_brand_identity_and_local_image(page):
     assert page.evaluate("getComputedStyle(document.querySelector('section')).backgroundColor") == "rgb(21, 26, 33)"
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+def test_dashboard_market_provenance(page):
+    expect(page.locator("#dashboard")).to_be_visible()
+    expect(page.locator("#live-hashrate")).to_have_text("—")
+    page.locator('[data-open="market"]').click()
+    expect(page.locator("#lab")).to_be_visible()
+    page.get_by_role("button",name="Ejecutar análisis").click()
+    expect(page.locator("#status")).to_have_text("Informe guardado localmente.",timeout=45000)
+    expect(page.locator("#run")).to_be_enabled()
+    page.locator("#overview").click()
+    expect(page.locator("#dashboard")).to_be_visible()
+    expect(page.locator("#market-caption")).to_contain_text("synthetic")
+    expect(page.locator("#market-kpis")).to_contain_text("XMR/COP")
+    expect(page.locator("#market-chart svg")).to_be_visible()
+    expect(page.locator("#live-hashrate")).to_have_text("—")
+    page.set_viewport_size({"width":390,"height":844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")

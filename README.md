@@ -2,7 +2,7 @@
 
 ![Obelisco Crypto Mining — identidad dorada](obelisco/web_assets/brand-gold.webp)
 
-**v1.0.0rc2 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc3 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -193,6 +193,10 @@ Candidata exclusivamente analítica Wheel/PYZ: diagnóstico doctor de solo lectu
 ## Release Candidate 1.0.0rc2
 
 Verificación del contenido de cada paquete contra el checkout, hashes de recursos visuales y pruebas Chromium de Wheel/PYZ instalados, con capturas de evidencia de escritorio y móvil. Sin minería ni nueva dependencia de ejecución. [Criterios RC2](docs/RC2_ACCEPTANCE.md).
+
+## Obelisco Workspace — RC3 (analítica)
+
+Panel web funcional de tres columnas, identidad obsidiana/oro, indicadores físicos desconocidos hasta medición y gráficos derivados de informes locales. Nuevo módulo [mercado y red](docs/MARKET_NETWORK.md), XMR/BTC y COP/USD, con cierres importados, volatilidad y caída máxima. Sin conexión automática, señales u órdenes. [Workspace](docs/WORKSPACE.md).
 
 ## Desarrollo y agentes
 

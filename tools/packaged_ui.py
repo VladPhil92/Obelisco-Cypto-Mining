@@ -56,6 +56,9 @@ def check_browser(prefix, root, workspace, evidence, variant, logo_sha):
                     assert hashlib.sha256(logo_response.body()).hexdigest()==logo_sha
                     assert page.evaluate("getComputedStyle(document.body).backgroundColor")=="rgb(11, 13, 17)"
                     expect(page.locator("#modules button")).to_have_count(11)
+                    expect(page.locator("#dashboard")).to_be_visible()
+                    expect(page.locator("#live-hashrate")).to_have_text("—")
+                    page.screenshot(path=str(evidence/(variant+"-workspace.png")))
                     page.locator('button[data-task="rewards"]').click()
                     page.get_by_role("button",name="Ejecutar análisis").click()
                     expect(page.locator("#status")).to_have_text("Informe guardado localmente.",timeout=45000)

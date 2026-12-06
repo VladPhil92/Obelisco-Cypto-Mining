@@ -63,3 +63,5 @@ Verified v0.9.9: 20/22 CI jobs passed; JS CodeQL extraction failed (47599319385)
 1.0.0rc1: analysis-only candidate with read-only doctor and first-run initialization, exact package smoke tests, no physical or stable release authorization. CI pending. See RELEASE_CANDIDATE.md.
 
 Branded RC1 2ed488e1c86bcccdf9d00b88e711cbb4a1853246: all six workflows successful (47600708092, 47600708137, 47600707971, 47600707975, 47600708008, 47600708149). RC2: exact packaged source payload verification, asset SHA-256 and actual packaged Chromium checks configured. New CI pending; CodeQL alert review and independent/physical/legal gates remain open.
+
+RC2 corrected revision d6c6f5af99a5d0cbac8845cb583402653fdbdab6 passed all six workflows (22 jobs). RC3 workspace and offline market/network expansion added; latest CI pending. Physical validation not performed.

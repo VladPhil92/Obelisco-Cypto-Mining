@@ -35,3 +35,5 @@ RC1: use release-evidence and RELEASE_CANDIDATE.md. Audit resolved target and sc
 Visual identity: use brand-identity skill and brand/README.md for all interface and documentation changes. Preserve logo artwork and contrast, do not add external font/icon CDNs or fictional live mining indicators; check local asset budget and browser/desktop regressions.
 
 RC2: verify source-member equivalence, package UI evidence and static asset digests. Use actual installed/portable analysis-only artifacts and loopback-only browser tests. Do not treat screenshots or scans as physical validation, signatures or independent audit. See docs/RC2_ACCEPTANCE.md.
+
+Workspace: preserve official identity and explicit report provenance. Use market-data-integrity and blockchain-market-researcher for offline market research. No automated trading, custodial keys, or invented live indicators. No new external runtime dependencies.
