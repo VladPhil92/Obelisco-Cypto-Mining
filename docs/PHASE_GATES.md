@@ -18,7 +18,7 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Parent-crash containment, permissions, full audit |
 | 0.9.2 | State machine, persistent per-user marker, status and mock tests | Orphan containment, physical verification, audit |
 | 0.9.3 | Shared dashboard, offline batch reconciliation, dated COP valuation | Latest CI, actual UI, provider-specific adapter, real payment evidence |
-| 0.9.4 | Planned | Unified advisory decisions and independent verification |
+| 0.9.4 | Integrated synthetic advisory and numeric regression checks | Latest CI, independent physical validation |
 | 0.9.5 | Planned | Package build, install/uninstall, signature, license decision |
 | 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
 
@@ -35,3 +35,5 @@ CI regression: run 47595534402 on intermediate commit bed362d exposed that Pytho
 Verified v0.9.1 commit 96adaaf7095ea1726e67e09897a82921d62457d3, run 47595645108: four jobs successful; Ubuntu Python 3.10 log 138 tests, 74% coverage. Latest v0.9.2 evidence pending.
 
 Verified v0.9.2 commit 613ac410f4c8556b153cf9d6702d808aaa4641d8, run 47596138516: all four jobs successful. Windows Python 3.12: 151 tests, 79% aggregate coverage. v0.9.3 CI pending.
+
+Verified v0.9.3: commit ae5c6529d5f59b007949a48aadf29609e8a49f41, run 47596471966, four jobs successful, Ubuntu Python 3.12: 165 tests and 79% coverage. v0.9.4 evidence pending.

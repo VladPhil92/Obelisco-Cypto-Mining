@@ -14,8 +14,11 @@ def estimate(hashrate, watts, hours, tariff, network_hashrate, price, fee=0.02, 
     coins = hashrate / network_hashrate * (hours * 3600 / 120) * 30 * reward
     revenue = coins * price * (1 - fee)
     cost = energy * tariff
-    return {"monthly_kwh": energy, "expected_xmr_before_fees": coins,
+    result = {"monthly_kwh": energy, "expected_xmr_before_fees": coins,
             "monthly_revenue_after_fees_cop": revenue, "monthly_electricity_cop": cost,
             "monthly_margin_before_other_costs_cop": revenue - cost,
             "hashes_per_joule": hashrate / watts if watts > 0 else None,
             "break_even_tariff_cop_kwh": revenue / energy if energy > 0 else None}
+    if any(v is not None and not math.isfinite(v) for v in result.values()):
+        raise ValueError("Métrica económica fuera de rango.")
+    return result

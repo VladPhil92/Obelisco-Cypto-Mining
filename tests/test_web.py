@@ -44,7 +44,7 @@ class WebTests(unittest.TestCase):
     def test_status(self):
         code, _, body = self.request("GET", "/api/status")
         self.assertEqual(code, 200)
-        self.assertEqual(len(json.loads(body)["tasks"]), 9)
+        self.assertEqual(len(json.loads(body)["tasks"]), 10)
     def test_rewards_upload_history(self):
         payload=Path("experiments/reward_batches_synthetic.json").read_text(encoding="utf-8")
         code, _, body=self.request("POST","/api/run",{"task":"rewards","mode":"upload","content":payload})

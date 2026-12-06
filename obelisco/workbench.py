@@ -10,6 +10,7 @@ from .bayes import load_optimization
 from .predictive import load_evaluation
 from .portfolio import load_portfolio
 from .rewards import load_rewards
+from .unified import load_unified
 from . import __version__
 
 TASKS = {
@@ -22,6 +23,7 @@ TASKS = {
     "predictive": ("Inteligencia predictiva", "predictive_synthetic.json"),
     "economics": ("Comparación económica", "multi_algorithm_synthetic.json"),
     "rewards": ("Centro de recompensas", "reward_batches_synthetic.json"),
+    "unified": ("Inteligencia unificada", "unified_synthetic.json"),
 }
 MAX_INPUT = 2_000_000
 
@@ -48,7 +50,7 @@ def execute(task, path=None):
             snapshot.write_bytes(payload)
             loaders = {"research": analyze, "twin": load_study,
                        "bayes": load_optimization, "predictive": load_evaluation,
-                       "economics": load_portfolio, "rewards": load_rewards}
+                       "economics": load_portfolio, "rewards": load_rewards, "unified": load_unified}
             result = loaders[task](snapshot)
         source = result.get("source", "unknown")
     elif task == "hardware":
@@ -99,6 +101,10 @@ def summary(report):
             lines += [f"Valoración declarada: {v['cop_per_xmr']} COP/XMR | {v['as_of_utc']} | {v['source_label']}",
                       "No es cotización verificada ni ganancia realizada."]
         lines += ["No sumar pendientes y pagos ni informes históricos."]
+    elif task == "unified":
+        lines += [f"Decisión sintética: {r['decision']}",
+                  f"Perfil modelado: {r['modeled_preference_threads']}",
+                  "Sin autorización ni recomendación física."]
     return "\n".join(lines)
 
 def report_json(report):
