@@ -59,3 +59,5 @@ RC26 owner-requested physical acceptance preparation only: passive baseline revi
 RC27 owner-requested comparative experiment preparation: offline protocol and declared evidence review only (SUPERVISED_COMPARISON.md). Await verified delivery, local analytical acceptance, independent physical evidence and separate authorization before any future supervised experiment. No new operational functionality.
 
 RC28 owner-requested financial acceptance preparation: FINANCIAL_VALIDATION.md. Keep experimental electricity unit costs independent from payout-cohort break-even and declared surplus; independent evidence needed for actual production attribution and financial validation. No new operations or stable release. RC29 audit/remediation depends on external evidence.
+
+RC29 closes feature expansion, not acceptance. Resolve CI and remaining audit findings, verify exact main delivery and obtain independent review and local evidence. No automatic v1.0 or operational authorization. See RC29_RELEASE_AUDIT.md.

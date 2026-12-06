@@ -45,6 +45,18 @@ class FinancialValidationTests(unittest.TestCase):
         self.assertIsNone(r["arms"])
         self.assertIsNone(r["cost_reduction_pct"])
 
+    def test_adverse_result_not_hidden(self):
+        d=f.example()
+        for pair in d["comparison"]["pairs"]:
+            for row in pair["observations"]:
+                if row["arm"]=="candidate":
+                    row["wall_joules"]=7200
+        r=f.analyze(d)["experiment_electricity"]
+        self.assertTrue(r["target_failures"])
+        self.assertEqual(r["evidence_blockers"],[])
+        self.assertEqual(r["cost_reduction_pct"]["nominal"],"-20.00")
+        self.assertNotEqual(r["review_status"],"declared_criteria_met")
+
     def test_unknown_cost_or_coverage_blocks_break_even(self):
         d=f.example()
         d["payout_cohort"]["expenses"]["taxes_cop"]=None

@@ -1,5 +1,8 @@
 """Build an explicitly allowlisted analysis-only wheel and portable Python archive."""
 import hashlib
+import configparser
+from email import policy
+from email.parser import BytesParser
 import json
 import os
 import re
@@ -47,6 +50,30 @@ def stage(destination):
         '\n[tool.setuptools.package-data]\nobelisco = ["web_assets/*", "fixtures/*"]\n',encoding="utf-8")
     (destination/"__main__.py").write_bytes(b"from obelisco.analysis_cli import main\nraise SystemExit(main())\n")
 
+def verify_wheel_metadata(archive, prefix):
+    """Reject unexpected entry points, runtime dependencies and incompatible tags."""
+    parser=configparser.ConfigParser(interpolation=None,strict=True)
+    parser.optionxform=str
+    try:
+        parser.read_string(archive.read(prefix+"entry_points.txt").decode("utf-8"))
+    except (configparser.Error,UnicodeError) as exc:
+        raise ValueError("Invalid wheel entry points.") from exc
+    if (parser.defaults() or parser.sections()!=["console_scripts"]
+            or dict(parser["console_scripts"])!={"obelisco-console":"obelisco.analysis_cli:main"}):
+        raise ValueError("Unexpected wheel entry point.")
+    metadata=BytesParser(policy=policy.default).parsebytes(archive.read(prefix+"METADATA"))
+    wheel=BytesParser(policy=policy.default).parsebytes(archive.read(prefix+"WHEEL"))
+    if (metadata.defects or wheel.defects
+            or metadata.get_all("Name")!=["obelisco-analysis"]
+            or metadata.get_all("Version")!=[__version__]
+            or metadata.get_all("Requires-Python")!=[">=3.10"]
+            or metadata.get_all("Requires-Dist") is not None
+            or metadata.get_all("Provides-Extra") is not None
+            or wheel.get_all("Root-Is-Purelib")!=["true"]
+            or wheel.get_all("Tag")!=["py3-none-any"]):
+        raise ValueError("Unexpected wheel metadata or tags.")
+
+
 def verify_archive(path):
     path=Path(path)
     expected={"obelisco/"+m+".py" for m in MODULES}
@@ -74,6 +101,8 @@ def verify_archive(path):
             raise ValueError("Archive exceeds uncompressed budget.")
         if archive.testzip() is not None:
             raise ValueError("Invalid ZIP archive.")
+        if path.suffix==".whl":
+            verify_wheel_metadata(archive,prefix)
 
 def verify_source_members(path):
     """Compare the staged payload to this exact checkout, not just its names."""

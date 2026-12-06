@@ -44,8 +44,9 @@ def classification(value):
 def comparison_costs(data):
     result=comparison_review.analyze(data)
     output={"review_status":result["review_status"],"complete_pairs":result["complete_pairs"],
-            "blockers":result["blockers"],"arms":None,"cost_reduction_pct":None}
-    if result["review_status"]!="declared_criteria_met":
+            "blockers":result["blockers"],"evidence_blockers":result["evidence_blockers"],
+            "target_failures":result["target_failures"],"arms":None,"cost_reduction_pct":None}
+    if result["statistics"] is None:
         return output
     p=data["protocol"]
     e,h=decimal(p["relative_energy_error"]),decimal(p["relative_count_error"])

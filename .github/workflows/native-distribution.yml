@@ -32,7 +32,7 @@ jobs:
       - if: runner.os == 'Windows'
         run: python -m tools.build_native dist/native
       - name: Verify native delivery evidence
-        run: python -m tools.release_governance dist/native --version 1.0.0rc28 --source-commit ${{ github.sha }}
+        run: python -m tools.release_governance dist/native --version 1.0.0rc29 --source-commit ${{ github.sha }}
       - uses: actions/upload-artifact@v7
         with:
           name: obelisco-native-internal-${{ matrix.os }}
@@ -56,9 +56,9 @@ jobs:
       matrix:
         include:
           - artifact: obelisco-native-internal-windows-latest
-            archive: obelisco-analysis-1.0.0rc28-windows-amd64.zip
+            archive: obelisco-analysis-1.0.0rc29-windows-amd64.zip
           - artifact: obelisco-native-internal-ubuntu-24.04
-            archive: obelisco-analysis-1.0.0rc28-linux-x86_64.tar.gz
+            archive: obelisco-analysis-1.0.0rc29-linux-x86_64.tar.gz
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -137,4 +137,4 @@ jobs:
         run: |
           set -euo pipefail
           digest="$(sha256sum evidence/native-manifest.json | cut -d ' ' -f 1)"
-          python -m tools.verify_provenance evidence --version 1.0.0rc28 --source-commit "$GITHUB_SHA" --manifest-sha256 "$digest"
+          python -m tools.verify_provenance evidence --version 1.0.0rc29 --source-commit "$GITHUB_SHA" --manifest-sha256 "$digest"

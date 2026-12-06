@@ -16,3 +16,5 @@ Recompute RC22, retaining its distinct marked and conversion accounting/cash sur
 
 ## Acceptance
 Eleven unit tests plus synthetic portable, wheel and native smoke; fresh CI pending. Independent review, local acceptance, calibrated physical evidence, supervised experiment, independently reconciled payments and attributable costs, security/license and release gates remain open. RC29 is review and remediation, not automatic stable release.
+
+RC29 correction: retain unit electricity costs and reduction (including negative values) when an otherwise valid complete declared dataset misses performance targets. Evidence/safety blockers still suppress results; target failures are reported separately. No recommendation or authorization.

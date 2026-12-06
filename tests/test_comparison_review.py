@@ -76,6 +76,10 @@ class ComparisonReviewTests(unittest.TestCase):
         r=c.analyze(data)
         self.assertIn("P01:throughput_floor_not_met",r["blockers"])
         self.assertIn("P01:conservative_gain_target_not_met",r["blockers"])
+        self.assertEqual(r["evidence_blockers"],[])
+        self.assertIsNotNone(r["statistics"])
+        self.assertNotEqual(r["review_status"],"declared_criteria_met")
+        self.assertFalse(r["operational_authorization"])
 
     def test_repeated_evidence_reference(self):
         data=c.example()

@@ -95,3 +95,5 @@ RC26 acceptance tooling only: passive ordinary idle baseline, explicit three slo
 RC27 acceptance preparation only: fixed counterbalanced 12 pairs, declared preregistration digest and matched scope, retain safety stops and all missing trials; conservative H/J and H/s bounds, no aggregate when blocked. No workload, configuration application, mining or operational authorization. See SUPERVISED_COMPARISON.md.
 
 RC28 acceptance preparation only: separate RC27 covered-window unit electricity costs and RC22 payout-cohort thresholds; conservative decimal bounds, zero denominator unknown, no cross-study production attribution, pending rewards, projections, trading, realized profit or authorization. See FINANCIAL_VALIDATION.md.
+
+RC29 scope freeze and remediation: retain adverse complete valid comparison statistics and unit costs separately from failed targets; invalid/unsafe/incomplete evidence still suppresses aggregates. Validate wheel entry point and metadata, retain post-safety-concern blockers. No release, signature, license choice or independent approval inferred. See RC29_RELEASE_AUDIT.md.
