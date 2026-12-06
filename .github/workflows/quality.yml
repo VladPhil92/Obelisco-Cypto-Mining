@@ -72,7 +72,7 @@ jobs:
         run: |
           python -m venv /tmp/obelisco-audit-target
           /tmp/obelisco-audit-target/bin/python -m pip install --upgrade pip
-          /tmp/obelisco-audit-target/bin/python -m pip install -r requirements-browser.txt -r requirements-performance.txt
+          /tmp/obelisco-audit-target/bin/python -m pip install -r requirements-browser.txt -r requirements-performance.txt -r requirements-native-build.txt
           /tmp/obelisco-audit-target/bin/python -m pip check
           /tmp/obelisco-audit-target/bin/python -m pip freeze --all > target-versions.txt
           cat target-versions.txt

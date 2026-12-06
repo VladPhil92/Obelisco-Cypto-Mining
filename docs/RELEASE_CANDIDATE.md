@@ -33,3 +33,6 @@ Use the exact 1.0.0rc5 artifact after verification from a trusted checkout. See 
 
 ## RC6
 Graphical launcher and local preferences, verified analysis-only packages remain Wheel/PYZ. See DESKTOP_EXPERIENCE.md. No physical approval or stable release.
+
+## RC7
+Internal native onedir distribution configured on Windows/Linux; see NATIVE_DISTRIBUTION.md. Retain existing Wheel/PYZ and explicit analysis-only constraints. No native installer, signature or stable release authorization.

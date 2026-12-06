@@ -79,6 +79,7 @@ def main(argv=None):
     web.add_argument("--port",type=int,default=8765,help="Puerto local; 0 selecciona uno disponible")
     start=commands.add_parser("start",help="Inicializar ejemplos y abrir consola local en primer plano")
     start.add_argument("--port",type=int,default=8765)
+    commands.add_parser("gui-check",help="Comprobar apertura gráfica sin inicializar datos")
     commands.add_parser("launcher",help="Centro gráfico de inicio local")
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
     args=parser.parse_args(argv)
@@ -106,6 +107,15 @@ def main(argv=None):
                     raise ValueError("Recursos de interfaz incompletos o fuera de presupuesto.")
                 initialize(args.workspace)
             return serve(args.workspace,args.port)
+        elif args.command=="gui-check":
+            from .launcher import create_window
+            root, selection = create_window(args.workspace)
+            try:
+                root.update_idletasks()
+                result={"gui_available":True,"operational_authorization":False,
+                        "workspace_initialized":False,"mode":"local_analysis_only"}
+            finally:
+                root.destroy()
         elif args.command=="launcher":
             from .launcher import launch
             return launch(args.workspace)
