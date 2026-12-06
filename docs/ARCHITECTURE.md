@@ -141,3 +141,5 @@ Two separate raw input sections -> existing RC27 and RC22 validators -> bounded 
 
 ## RC30 — Analytical performance
 Predictive grid: reuse per-tau interval weights, same objective; Bayesian shared covariance factor and candidate solves; new history DB recent index with strict backup schema. No runtime dependencies or execution changes.
+
+Source-only security remediation: temporary miner configuration accepts only the literal public pool placeholder x; real pool credentials unsupported. No change to analysis-only distribution boundary or execution safeguards.

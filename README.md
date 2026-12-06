@@ -51,7 +51,7 @@ El benchmark usa el modo local 1M de XMRig, sin enviar resultados al servicio de
 
 ### 4. Minería real opcional
 
-Crea una wallet XMR con software oficial, elige un pool confiable compatible con Monero y TLS y consulta su dirección host:puerto, huella SHA-256 del certificado si está publicada y política de comisiones. Rellena los campos `pool`, `wallet` (solo dirección pública estándar), `tls_fingerprint` y `password` según el pool. La huella debe verificarse por un canal confiable. Nunca incluyas seed ni claves privadas.
+Crea una wallet XMR con software oficial, elige un pool confiable compatible con Monero y TLS y consulta su dirección host:puerto, huella SHA-256 del certificado si está publicada y política de comisiones. Rellena los campos `pool`, `wallet` (solo dirección pública estándar), `tls_fingerprint` según el pool. Solo se admiten pools que no requieren una credencial secreta y aceptan el marcador público `x`; el campo legado `password` debe omitirse o ser exactamente `x`. No se admiten contraseñas reales ni tokens en ningún campo. La huella debe verificarse por un canal confiable. Nunca incluyas seed ni claves privadas.
 
 ```sh
 python -m obelisco mine --config config.local.json --threads 2 --seconds 300 --confirm

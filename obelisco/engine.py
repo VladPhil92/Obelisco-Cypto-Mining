@@ -11,6 +11,13 @@ from .safety import check, limits, supervise, stop
 from .session import controlled_session
 
 
+def require_public_pool_placeholder(config):
+    # Legacy field accepted only as the public, non-secret protocol placeholder.
+    # Do not propagate the caller's value to a file, arguments or logs.
+    if config.get("password", "x") != "x":
+        raise ValueError("Solo se admite el marcador público x; los pools con credenciales no son compatibles.")
+
+
 def load_config(path):
     data = read_json(path, 65536)
     if not isinstance(data, dict):
@@ -19,6 +26,7 @@ def load_config(path):
                "tls_fingerprint", "password", "sensor", "safety", "baseline_wall_watts"}
     if set(data) - allowed:
         raise ValueError("Campos de configuración desconocidos.")
+    require_public_pool_placeholder(data)
     return data
 
 
@@ -44,6 +52,7 @@ def _digest(stream):
 
 
 def miner_config(config, threads, mining):
+    require_public_pool_placeholder(config)
     cores = os.cpu_count() or 1
     if type(threads) is not int or not 1 <= threads <= max(1, cores // 2):
         raise ValueError("Obelisco permite hasta la mitad de los hilos lógicos.")
@@ -60,11 +69,8 @@ def miner_config(config, threads, mining):
             raise ValueError("Dirección XMR estándar de mainnet requerida (validación de formato, no checksum).")
         if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", fingerprint):
             raise ValueError("Huella TLS SHA-256 verificada del pool requerida.")
-        password = config.get("password", "x")
-        if not isinstance(password, str) or len(password) > 128 or any(ord(c) < 32 for c in password):
-            raise ValueError("Password de pool inválido.")
         pools.append({"coin": "monero", "url": host, "user": wallet,
-                      "pass": password, "tls": True, "tls-fingerprint": fingerprint})
+                      "pass": "x", "tls": True, "tls-fingerprint": fingerprint})
     return {"autosave": False, "background": False, "watch": False,
             "http": {"enabled": False}, "randomx": {"rdmsr": False, "wrmsr": False},
             "cpu": {"enabled": True, "priority": 0, "yield": True, "huge-pages": False},
@@ -92,7 +98,13 @@ def run(config, threads, seconds, mining=False, confirm=False):
         log.record(0, initial, "preflight")
         with tempfile.TemporaryDirectory(prefix="obelisco-") as directory:
             path = Path(directory) / "xmrig.json"
-            path.write_text(json.dumps(settings), encoding="utf-8")
+            # Configuration contains only public routing data and the literal
+            # placeholder, never an operator-supplied pool credential.
+            # Exclusive creation; owner-only mode on POSIX. Windows ACLs
+            # follow the temporary directory; this is not a secure vault.
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(settings, stream)
             args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
             if not mining:
                 args.append("--bench=1M")
