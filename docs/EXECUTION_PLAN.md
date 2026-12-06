@@ -39,3 +39,5 @@ RC15 automated acceptance passed 28/28. RC16 introduces explicit dashboard visua
 RC16 CI accepted 28/28. RC17 offline review of external energy intervals and declared errors (MEASUREMENT_STUDY.md). Physical D/E and independent B gates remain open. Preserve RC14 local acceptance; RC17 local execution after reviewed exact-commit delivery.
 
 RC18: accounting review of declared covered intervals, see COST_STUDY.md. No mining or extrapolated profitability. Next gate is exact-commit CI, independent review and separate local acceptance; no stable release authorized.
+
+RC19 owner-requested financial foundation: review-only treasury CLI, preserving RC18 measurement and all existing gates. Exact-commit CI and independent review pending; no change to previous accepted artifacts or operational scope. See TREASURY_ENGINE.md.

@@ -75,3 +75,5 @@ RC16 dashboard: manual single snapshot only, separate declared historical energy
 RC17 measurement evidence: accept only bounded chronological nonoverlapping whole-system intervals; explicit declared absolute errors, no gap extrapolation, no calibration/physical approval inferred. Separate temperature location and historical mean watts from instantaneous sensors. No mining, workloads, hardware controls or profitability claims.
 
 RC18 cost study: fixed declared effective tariff, bounded decimal monetary ranges, unknown costs/receipts null, no gap extrapolation or workload attribution, conservative arithmetic only. No mining, forecast, verified realized profit or operational authorization.
+
+RC19 treasury: offline CLI review only, no private keys/credentials, default payout address, wallet ownership claims, transfers, or automatic provider connections. Validate original Keccak checksum against documented vectors; keep destination an intention and rewards/costs separate. No wallet configuration modification, no balance/profit inference, no mining in CI. See docs/TREASURY_ENGINE.md.
