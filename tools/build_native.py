@@ -146,6 +146,13 @@ def smoke(bundle,gui):
         financial=json.loads(run(exe,[*args,"financial-check"],root))
         assert financial["cases_passed"]==financial["cases_total"]==16 and financial["status"]=="PASS"
         assert not workspace.exists()
+        physical=json.loads(run(exe,[*args,"physical-review","--example"],root))
+        assert physical["review_status"]=="declared_protocol_complete" and physical["completed_intervals"]==3
+        assert physical["completed_interval_study"]["mean_wall_watts"]==30
+        assert physical["physical_energy_measured"] is False and physical["operational_authorization"] is False
+        template=json.loads(run(exe,[*args,"physical-template"],root))
+        assert all(r["measurement"] is None for r in template["observations"]) and not workspace.exists()
+        run(exe,[*args,"physical-review"],root,2)
         profile_metrics=None
         if gui:
             from tools.native_profile import profile

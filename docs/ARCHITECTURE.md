@@ -129,3 +129,6 @@ One local dossier -> validate RC19–23 inputs, reuse canonical nested observati
 
 ## RC25 Integrated acceptance
 Fixed synthetic financial regressions through RC24 dossier + existing local analytical acceptance in a new directory -> digest-linked receipts, explicit failures and external gates NOT_RUN. No mining, funds, network or new runtime dependencies.
+
+## RC26 Physical evidence review
+Fixed passive observation slots + declared meter/counter metadata -> conservative differences -> existing RC17 validator -> explicit incomplete/declaration status, no physical validation claims.

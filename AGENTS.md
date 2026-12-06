@@ -89,3 +89,5 @@ RC23 exchange gateway: offline conditional route checks only; no exchange API/cr
 RC24 treasury dashboard: recompute from one bounded local dossier, require exact provenance/scope/fingerprint/plan and repeated-input equality. Never sum snapshots or link independent periods/conversion budgets. Start blank; explicit synthetic demo, import, clear. No raw addresses, TXIDs, fingerprints, scope labels or provider payloads in projections; no persistence, background monitoring or network. Preserve brand and package allowlist. See TREASURY_DASHBOARD.md.
 
 RC25: freeze feature expansion; exact-commit CI, verified delivery, independent review and explicit new-directory synthetic acceptance only. Retain failures, never infer external gates or actual profit. No new operational modules or user-data overwrite. See INTEGRATED_ACCEPTANCE.md.
+
+RC26 acceptance tooling only: passive ordinary idle baseline, explicit three slots including failed/not-run, cumulative meter difference with conservative per-reading errors, no workload/control/mining. Evidence references are unverified; no physical/calibration/operational approval. See PHYSICAL_VALIDATION.md.

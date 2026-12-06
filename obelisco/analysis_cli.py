@@ -75,6 +75,11 @@ def main(argv=None):
     integrated=commands.add_parser("integrated-acceptance",help="Aceptación sintética integrada en directorio nuevo")
     integrated.add_argument("directory",type=Path)
     integrated.add_argument("--confirm",action="store_true",required=True)
+    physical=commands.add_parser("physical-review",help="Revisar evidencia pasiva de energía declarada")
+    physical_group=physical.add_mutually_exclusive_group(required=True)
+    physical_group.add_argument("--input",type=Path)
+    physical_group.add_argument("--example",action="store_true")
+    commands.add_parser("physical-template",help="Imprimir plantilla vacía de observaciones pasivas")
     commands.add_parser("financial-check",help="Comprobar integración financiera sintética sin escritura")
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
     instrument=commands.add_parser("instrumentation",help="Inventario y sensores de solo lectura; medición externa opcional")
@@ -142,6 +147,9 @@ def main(argv=None):
         if args.command=="local-acceptance":
             from .local_acceptance import run
             result=run(args.directory,args.confirm)
+        elif args.command in ("physical-review","physical-template"):
+            from . import physical_review
+            result=physical_review.template() if args.command=="physical-template" else physical_review.load(args.input)
         elif args.command in ("financial-check","integrated-acceptance"):
             from . import integrated_acceptance as acceptance_checks
             result=acceptance_checks.financial_check() if args.command=="financial-check" else acceptance_checks.run(args.directory,args.confirm)
