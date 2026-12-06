@@ -193,8 +193,12 @@ def analyze(data):
         results.append({"block":i,"planned_order":list(order(i)),"statuses":statuses,
                         "comparison":comparison,"issues":issues})
         projections.append({"block":i,**projected})
+    # Separate adverse performance outcomes from invalid or unsafe evidence.
+    target_reasons={"throughput_floor_not_met","conservative_gain_target_not_met"}
+    target_failures=[b for b in blockers if b.rsplit(":",1)[-1] in target_reasons]
+    evidence_blockers=[b for b in blockers if b.rsplit(":",1)[-1] not in target_reasons]
     stats=None
-    if not blockers:
+    if not evidence_blockers:
         review=evidence.evaluate({"schema":1,"source":data["source"],"study_id":"comparison-review",
             "protocol":{"planned_pairs":N,"window_seconds":window,"tariff_cop_kwh":tariff,
                         "relative_energy_error":e,"relative_count_error":h,"protocol_sha256":pd},"pairs":projections})
@@ -206,7 +210,8 @@ def analyze(data):
             "scope":"offline_preregistered_comparison_review","planned_pairs":N,
             "complete_pairs":sum(r["comparison"] is not None for r in results),
             "review_status":"declared_criteria_met" if not blockers else "incomplete_or_criteria_not_met",
-            "pairs":results,"blockers":blockers,"statistics":stats,
+            "pairs":results,"blockers":blockers,"evidence_blockers":evidence_blockers,
+            "target_failures":target_failures,"statistics":stats,
             "protocol_authenticated":False,"physical_hardware_validated":False,
             "independent_review_completed":False,"mining_performed":False,
             "hardware_recommendation":None,"operational_authorization":False,

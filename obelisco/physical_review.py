@@ -97,6 +97,7 @@ def analyze(data):
     results=[]
     previous=None
     previous_counter=None
+    safety_stop_seen=False
     for expected,row in zip(SLOTS,rows):
         exact(row,ROW)
         if row["id"]!=expected or row["status"] not in ("completed","aborted","not_run"):
@@ -107,6 +108,10 @@ def analyze(data):
             raise ValueError("Condiciones deben declararse true, false o null.")
         item=row["measurement"]
         issues=[]
+        if safety_stop_seen and row["status"]!="not_run":
+            issues.append("observation_after_safety_concern")
+        if row["status"]=="aborted" and row["reason"]=="safety_concern":
+            safety_stop_seen=True
         if row["status"]!="completed":
             if item is not None or row["reason"] not in REASONS:
                 raise ValueError("Registro no completado requiere motivo y ninguna medición.")

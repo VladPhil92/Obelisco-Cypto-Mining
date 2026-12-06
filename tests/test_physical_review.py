@@ -44,6 +44,14 @@ class PhysicalReviewTests(unittest.TestCase):
         self.assertEqual(r["completed_intervals"],2)
         self.assertIn("B02:observation_not_completed",r["blockers"])
 
+    def test_safety_concern_blocks_later_observations(self):
+        data=p.example()
+        data["observations"][0].update(status="aborted",reason="safety_concern",measurement=None)
+        r=p.analyze(data)
+        self.assertIn("B02:observation_after_safety_concern",r["blockers"])
+        self.assertIn("B03:observation_after_safety_concern",r["blockers"])
+        self.assertFalse(r["operational_authorization"])
+
     def test_no_missing_slot_or_reordering(self):
         data=p.example()
         data["observations"].pop()
