@@ -7,6 +7,7 @@ from .optimizer import rank
 from .research import plan, analyze
 from .twin import load_study
 from .bayes import load_optimization
+from .predictive import load_evaluation
 from .engine import load_config, run
 from .telemetry import sensor_from_config
 from .safety import limits, check
@@ -49,6 +50,12 @@ def main(argv=None):
     bayes.add_argument("--scenarios", type=int, default=128)
     bayes.add_argument("--seed", type=int, default=2026)
     bayes.add_argument("--random-repeats", type=int, default=8)
+    predictive = commands.add_parser("predict", help="Calibración y validación térmica offline")
+    predictive.add_argument("json")
+    predictive.add_argument("--alpha", type=float, default=.2)
+    predictive.add_argument("--max-rmse", type=float, default=3)
+    predictive.add_argument("--max-temp", type=float, default=75)
+    predictive.add_argument("--tariff", type=float, default=900)
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -78,6 +85,8 @@ def main(argv=None):
             result = load_study(args.json, args.scenarios, args.seed, args.trace_step)
         elif args.command == "optimize":
             result = load_optimization(args.json, args.budget, args.scenarios, args.seed, args.random_repeats)
+        elif args.command == "predict":
+            result = load_evaluation(args.json, args.alpha, args.max_rmse, args.max_temp, args.tariff)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

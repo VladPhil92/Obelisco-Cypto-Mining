@@ -23,6 +23,10 @@ JSON sintético -> respuesta térmica RC analítica -> integración de energía 
 
 Candidatos sintéticos -> diseño inicial común -> GP de objetivo y factibilidad -> adquisición CEI -> consulta al gemelo digital -> actualización -> comparación con búsqueda aleatoria y referencia exhaustiva. Sin ejecución ni aplicación automática de perfiles. Ver BAYESIAN_OPTIMIZATION.md.
 
+## v0.6: Predictive Intelligence
+
+Series por sesión -> ajuste RC en train -> calibración conformal por sesión -> test independiente vs persistencia -> bandas y alertas de residuos -> informe trazable. Entradas de carga conocidas, sin control de minería. Ver PREDICTIVE_INTELLIGENCE.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
@@ -40,7 +44,7 @@ Candidatos sintéticos -> diseño inicial común -> GP de objetivo y factibilida
 - v0.3: planificación y análisis de perfiles offline publicados. Captura sincronizada, ejecución automatizada y validación experimental real pendientes.
 - v0.4: gemelo digital sintético publicado; calibración física pendiente.
 - v0.5: búsqueda bayesiana discreta sintética publicada, comparación con búsqueda aleatoria y exhaustiva; validación independiente pendiente.
-- v0.6: modelado predictivo, calibración y validación independiente.
+- v0.6: identificación térmica RC y validación separada publicadas; integración física, pronóstico de potencia/hashrate y validación externa pendientes.
 - v0.7: abstracción de motores y algoritmos, con revisión de compatibilidad.
 - v0.8: interfaz de escritorio local e historial.
 - v0.9: auditoría de seguridad, fiabilidad, licencias y distribución.

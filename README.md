@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.5.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.6.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -96,12 +96,23 @@ python -m obelisco optimize experiments/bayes_synthetic.json --budget 6 --scenar
 
 La comparación completa evalúa todos los perfiles para calcular regret; cada estrategia tiene presupuesto independiente. Las probabilidades del modelo de factibilidad son heurísticas no calibradas. Ver [Bayesian Optimization](docs/BAYESIAN_OPTIMIZATION.md).
 
+## Inteligencia predictiva (v0.6, sin minar)
+
+Identificación de parámetros RC a partir de series temporales, predicción térmica libre con cargas conocidas, calibración de bandas por sesión, validación independiente contra persistencia y detección de residuos anómalos. Datos de entrenamiento, calibración y prueba separados.
+
+```sh
+python -m obelisco predict experiments/predictive_synthetic.json --alpha 0.2 --max-rmse 3
+```
+
+El ejemplo sintético verifica recuperación de parámetros conocidos, no rendimiento físico. Las bandas requieren sesiones independientes e intercambiables; no son garantías térmicas. Energía y hashrate se integran desde entradas, no se predicen. No modifica perfiles, ejecuta minería ni autoriza operación. Ver [Predictive Intelligence](docs/PREDICTIVE_INTELLIGENCE.md).
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/predictive.py`: ajuste térmico, calibración y validación independiente offline.
 - `obelisco/bayes.py`: búsqueda bayesiana discreta y comparación offline.
 - `obelisco/twin.py`: simulador térmico y energético sintético offline.
 - `obelisco/research.py`: planificación y análisis experimental pareado offline.
