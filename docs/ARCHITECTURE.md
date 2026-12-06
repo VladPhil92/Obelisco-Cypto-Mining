@@ -135,3 +135,6 @@ Fixed passive observation slots + declared meter/counter metadata -> conservativ
 
 ## RC27 Comparative evidence
 Fixed paired protocol + declared observed windows -> scope, chronology, uncertainty and retrospective constraints -> existing evidence statistics only when full declared criteria met. No execution, hardware recommendation or independent verification.
+
+## RC28 Financial evidence review
+Two separate raw input sections -> existing RC27 and RC22 validators -> bounded covered-window electricity unit costs / retrospective payout-cohort price and quantity thresholds. No cross-study production attribution, verified profit or execution.
