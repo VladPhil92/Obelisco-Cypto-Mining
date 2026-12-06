@@ -32,6 +32,10 @@ def smoke(prefix,root):
     assert not workspace.exists()
     assert not diagnostic["example_set_verified"]
     assert not diagnostic["physical_hardware_validated"]
+    instrument=json.loads(run([*args,"instrumentation"],root))
+    assert instrument["scope"]=="read_only_instrumentation" and instrument["external_meter"] is None
+    assert instrument["instrumentation"]["wall_power_watts"] is None
+    assert instrument["physical_energy_measured"] is False and not workspace.exists()
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

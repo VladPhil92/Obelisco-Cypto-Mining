@@ -2,7 +2,7 @@
 
 ![Obelisco Crypto Mining — identidad dorada](obelisco/web_assets/brand-gold.webp)
 
-**v1.0.0rc14 · Laboratorio local de minería CPU y eficiencia energética**
+**v1.0.0rc15 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -280,3 +280,6 @@ Acceso desde el lanzador o workspace-center; respaldo, verificación, recuperaci
 
 ### Aceptación analítica local RC14
 [Guía de comprobación local](docs/LOCAL_HARDWARE_ACCEPTANCE.md): comando local-acceptance, doce módulos con datos sintéticos, historial, respaldo y recuperación en carpeta nueva. Sin minería ni medición energética. Revisión previa del paquete y CI pendientes.
+
+## RC15 — Instrumentación de solo lectura
+`obelisco-console instrumentation` identifica adaptadores de pantalla, canales térmicos CPU compatibles en Linux y ausencia de potencia de pared. `--measurement` admite un registro histórico externo declarado, no verificado. [Documentación](docs/HARDWARE_INSTRUMENTATION.md). No inicia minería.

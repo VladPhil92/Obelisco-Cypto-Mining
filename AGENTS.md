@@ -67,3 +67,5 @@ RC14 delivery verification: use docs/DELIVERY_VERIFICATION.md; reviewer-side tru
 RC14 consolidation: preserve one canonical pin per dependency; do not merge conflicted dependency PRs. Enforce cumulative backup limits before allocating history payloads and validate exact history schema. Validate native inventory entry structure and required acceptance evidence. Record actual CI results; no independent audit inferred.
 
 RC14 local acceptance: only explicit synthetic analysis in a new directory, no overwrite, no mining/stress workloads. Record reported hardware and wall times separately from independent physical measurement; never claim local user acceptance from CI.
+
+RC15 instrumentation: read-only bounded local inventory, known sensor channels with source and scope, no inferred wall power or CPU junction temperature. Declared meter intervals separate from OS readings and independently verified evidence. No active mining, stress, privilege, persistent monitor, hardware control or physical/operational approval.

@@ -98,6 +98,10 @@ def smoke(bundle,gui):
         assert not workspace.exists()
         doctor=json.loads(run(exe,[*args,"doctor"],root))
         assert not doctor["physical_hardware_validated"] and not workspace.exists()
+        instrument=json.loads(run(exe,[*args,"instrumentation"],root))
+        assert instrument["scope"]=="read_only_instrumentation" and instrument["external_meter"] is None
+        assert instrument["instrumentation"]["wall_power_watts"] is None
+        assert instrument["physical_energy_measured"] is False and not workspace.exists()
         profile_metrics=None
         if gui:
             from tools.native_profile import profile
@@ -135,7 +139,7 @@ def smoke(bundle,gui):
         shutil.rmtree(local)
         assert (workspace/"experiments"/"evidence_synthetic.json").is_file()
         return {"readiness_process_wall_ms":readiness_ms,"analytical_modules_checked":12,
-                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True}
+                "gui_checked":gui,"workspace_preserved":True,"gui_runtime_profile":profile_metrics,"workspace_backup_roundtrip":True,"local_acceptance_smoke_passed":True,"instrumentation_smoke_passed":True}
 
 def pack(bundle,output):
     label="obelisco-analysis-"+__version__+"-"+platform.system().lower()+"-"+platform.machine().lower()

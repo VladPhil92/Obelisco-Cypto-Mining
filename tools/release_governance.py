@@ -164,6 +164,9 @@ def verify(directory,version,commit=None,manifest_sha256=None):
                 or type(metrics.get("analytical_modules_checked")) is not int or metrics["analytical_modules_checked"]!=12
                 or metrics.get("gui_checked") is not True):
             raise ValueError("Missing workspace acceptance evidence.")
+    if version.startswith("1.0.0rc") and int(version.split("rc")[1])>=15:
+        if metrics.get("instrumentation_smoke_passed") is not True or metrics.get("local_acceptance_smoke_passed") is not True:
+            raise ValueError("Missing instrumentation acceptance evidence.")
     system=m.get("platform")
     arch=m.get("architecture")
     if system not in ("Windows","Linux") or not isinstance(arch,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",arch):

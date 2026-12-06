@@ -101,3 +101,5 @@ During publication, main advanced through externally merged Dependabot PRs. The 
 RC14 650274e44cb5a7456002f74f992cf9ecea66bf63: siete workflows aprobados, 28/28 jobs; native attestation and read-only verification succeeded (47641277366). Follow-up: CODE_CONSOLIDATION.md documents malformed PR #9, canonical dependency update and targeted backup/inventory corrections with ten tests. Combined CI pending.
 
 RC14 e810e832c6a7fa5f260197f5afe80ae3cff03fea: all seven workflows successful (47641803249, 47641803279, 47641803229, 47641803269, 47641803265, 47641803273, 47641803298), 28/28 jobs. Local analytical acceptance tooling added in next revision, package and unit regressions pending. No physical acceptance.
+
+RC14 880a61f3c4fc9aac3dee8a27916e98249d481507: 28/28 CI jobs passed (47642287524 native incl. provenance). User-provided local acceptance: 12/12 modules, 9 fixtures, history and backup recovery passed, 658.08 ms; synthetic analytical evidence, not independent hardware validation. RC15 read-only instrumentation and external declared meter import published; CI pending. See HARDWARE_INSTRUMENTATION.md.

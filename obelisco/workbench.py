@@ -54,7 +54,9 @@ def execute(task, path=None):
             result = loaders[task](snapshot)
         source = result.get("source", "unknown")
     elif task == "hardware":
+        from .instrumentation import snapshot
         result, source = scan(), "local_diagnostic"
+        result["instrumentation"] = snapshot()
     elif task == "algorithms":
         result, source = catalog(), "static_registry"
     else:
@@ -70,6 +72,14 @@ def summary(report):
     if task == "hardware":
         lines += [f"CPU: {r['cpu']}", f"Hilos lógicos: {r['logical_cpus']}",
                   f"RAM GiB: {r['ram_gib'] if r['ram_gib'] is not None else 'desconocida'}"]
+        sensors=r.get("instrumentation")
+        if sensors:
+            lines += ["Adaptadores de pantalla detectados: "+str(len(sensors["display_adapters"])),
+                      *["Pantalla: "+d["label"] for d in sensors["display_adapters"]],
+                      "Canales térmicos CPU: "+str(len(sensors["cpu_temperature_channels"])),
+                      *[f"{s['driver']} {s['label'] or s['channel']}: {s['value_c']} °C (SO)"
+                        for s in sensors["cpu_temperature_channels"]],
+                      "Potencia de pared: no medida."]
     elif task == "algorithms":
         lines += [f"{a['coin']} | {a['id']} | {a['execution_status']}" for a in r["algorithms"]]
     elif task == "plan":

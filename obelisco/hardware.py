@@ -6,6 +6,9 @@ from pathlib import Path
 def scan():
     cores = os.cpu_count() or 1
     cpu = platform.processor() or platform.machine()
+    if platform.system() == "Windows":
+        from .instrumentation import windows_cpu_name
+        cpu = windows_cpu_name() or cpu
     try:
         for line in Path("/proc/cpuinfo").read_text().splitlines():
             if line.startswith("model name"):

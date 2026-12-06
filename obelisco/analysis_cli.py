@@ -73,6 +73,8 @@ def main(argv=None):
     acceptance.add_argument("directory",type=Path)
     acceptance.add_argument("--confirm",action="store_true",required=True)
     commands.add_parser("init",help="Copiar ejemplos sintéticos sin sobrescribir archivos existentes")
+    instrument=commands.add_parser("instrumentation",help="Inventario y sensores de solo lectura; medición externa opcional")
+    instrument.add_argument("--measurement",type=Path)
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
     commands.add_parser("first-run",help="Inicializar ejemplos y obtener diagnóstico local")
     commands.add_parser("readiness",help="Diagnóstico del paquete sin cambios en disco")
@@ -102,6 +104,9 @@ def main(argv=None):
             result=run(args.directory,args.confirm)
         elif args.command=="init":
             result=initialize(args.workspace)
+        elif args.command=="instrumentation":
+            from .instrumentation import report
+            result=report(args.measurement)
         elif args.command=="doctor":
             result=doctor(args.workspace)
         elif args.command=="first-run":
