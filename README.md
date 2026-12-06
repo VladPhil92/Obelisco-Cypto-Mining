@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.1 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.9.2 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -143,6 +143,10 @@ Diagnóstico de activos del paquete y conciliación de registros importados de X
 ## Control de calidad por fases (v0.9.1)
 
 Validación estricta de configuración, sensores, HTTP e historial; segunda comprobación térmica previa y regresiones. Ver [PHASE_GATES](docs/PHASE_GATES.md) para evidencia y requisitos de cierre. No equivale a auditoría integral.
+
+## Controlador de sesiones (v0.9.2)
+
+Máquina de estados, bloqueo persistente por usuario y registro de transiciones. Consulta sin carga: `python -m obelisco session-status`. Ver [Session Controller](docs/SESSION_CONTROLLER.md) y [Technology Roadmap](docs/TECHNOLOGY_ROADMAP.md). No se habilita minería desde la web.
 
 ## Desarrollo y agentes
 

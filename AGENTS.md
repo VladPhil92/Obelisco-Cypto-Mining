@@ -13,3 +13,5 @@ For frontend/backend and releases, read docs/WEB.md and docs/PRODUCT_PLAN.md, us
 Use reward-reconciliation for payout accounting. Never infer wallet balance from historic payments; never mark operator-imported events as verified on-chain.
 
 Before marking a phase complete consult docs/PHASE_GATES.md. Cite exact commit and CI evidence. Never infer completion from file count or passing tests alone; retain physical and independent review gates.
+
+Use native-lifecycle and dependency-governance skills; consult docs/TECHNOLOGY_ROADMAP.md. New dependency proposals must document purpose, license and cost; do not auto-merge Dependabot updates. No automatic marker removal or remote execution.

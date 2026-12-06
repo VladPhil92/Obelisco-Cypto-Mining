@@ -47,6 +47,10 @@ Diagnóstico de paquete y conciliación no custodial offline con cantidades ató
 
 Shared strict JSON/CSV readers with explicit byte, depth and row limits; validated session types and sensor values, second preflight, history schema and installed asset checks. Phase evidence and unresolved risks: PHASE_GATES.md. Not an independent audit.
 
+## v0.9.2: Session Controller
+
+Foreground CLI -> persistent exclusive marker -> final preflight -> state transitions -> existing supervisor -> confirmed exit. Uncertainty retains marker. See SESSION_CONTROLLER.md and TECHNOLOGY_ROADMAP.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

@@ -8,6 +8,7 @@ from pathlib import Path
 from .validation import read_json
 from .telemetry import sensor_from_config, SessionLog
 from .safety import check, limits, supervise, stop
+from .session import controlled_session
 
 
 def load_config(path):
@@ -95,12 +96,13 @@ def run(config, threads, seconds, mining=False, confirm=False):
             args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
             if not mining:
                 args.append("--bench=1M")
-            check(sensor.read(), limit, power_limit)
-            print(f"Sesión local visible. Registro: {log.path}. Ctrl+C para detener.", flush=True)
-            process = subprocess.Popen(args, cwd=directory, shell=False)
-            try:
-                return supervise(process, sensor, log, seconds, limit, interval, power_limit)
-            finally:
-                stop(process)
+            def preflight():
+                check(sensor.read(), limit, power_limit)
+            def launch():
+                print(f"Sesión local visible. Registro: {log.path}. Ctrl+C para detener.", flush=True)
+                return subprocess.Popen(args, cwd=directory, shell=False)
+            return controlled_session(log, preflight, launch,
+                                      lambda process: supervise(process, sensor, log, seconds, limit,
+                                                                interval, power_limit), stop)
     finally:
         log.close()

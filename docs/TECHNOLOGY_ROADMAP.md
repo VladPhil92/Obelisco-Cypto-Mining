@@ -1,0 +1,16 @@
+# Technology roadmap and dependency policy
+## Layered stack
+Python: retain research/economics/controller coordination. Rust: evaluate native foreground lifecycle, verified child containment and OS integration using harmless test executables first. C/C++: external XMRig/RandomX, no custom consensus change. Native JS/CSS/HTML and SQLite remain default; TypeScript checking optional at development time, not a shipped browser framework. Bash/PowerShell for packaging diagnostics. No cloud mining, remote execution, mandatory ML service or wallet custody.
+## Candidates (not installed)
+- pytest/Hypothesis: property-based tests for parser, numeric and state invariants; preserve unittest suite.
+- mypy or Pyright: incremental typing, especially data boundaries.
+- Playwright: browser-only local analysis E2E on Windows/Linux, keyboard accessibility, failure responses.
+- pip-audit, dependency review, Dependabot, CodeQL: supply-chain and static security checks, reviewed updates, no automatic merge.
+- psutil: optional read-only resource measurements; distinguish CPU/package telemetry and measured wall power.
+- NumPy/SciPy: optional research extra only if benchmark and numerical validation justify; do not force on base package.
+- Rust cargo fmt/clippy/test, cargo audit, proptest: when a native prototype exists. Use platform APIs documented by Microsoft/Linux; test with inert children, no mining in CI.
+- PyInstaller or native installer tool: compare size and startup, separate build environment, signed artifacts, SBOM, checksums, uninstall and rollback.
+## Gates
+Each dependency needs purpose, license, supported Python/OS, pinned resolved versions, reproducible install, review and measurements of size/CPU/RAM where relevant. Keep base runtime dependency-free until proven need; tools for testing/building are separate. No claim that adding languages produces better energy efficiency. No release without actual hardware and UI evidence, permissions and security review. Use official documentation, not unreviewed third-party executables.
+## Next sequence
+0.9.3 rewards dashboard; 0.9.4 unify advisory models; 0.9.5 package; 0.9.6 resource and native lifecycle feasibility; 1.0 RC independent physical validation. Introduce native code only after design review and test evidence. No production mining in CI.

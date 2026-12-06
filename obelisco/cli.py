@@ -67,6 +67,7 @@ def main(argv=None):
     web = commands.add_parser("web", help="Consola web local de investigación")
     web.add_argument("--workspace", default=".")
     web.add_argument("--port", type=int, default=8765)
+    commands.add_parser("session-status", help="Consultar bloqueo local sin minería")
     commands.add_parser("readiness", help="Diagnóstico local de preparación del paquete")
     rewards = commands.add_parser("rewards", help="Conciliar recompensas importadas sin custodia")
     rewards.add_argument("json")
@@ -111,6 +112,9 @@ def main(argv=None):
         elif args.command == "web":
             from .web import serve
             return serve(args.workspace, args.port)
+        elif args.command == "session-status":
+            from .session import session_status
+            result = session_status()
         elif args.command == "readiness":
             from .readiness import assess
             result = assess()
@@ -124,6 +128,6 @@ def main(argv=None):
                        mining=args.command == "mine", confirm=args.confirm)
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
         return 0
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
         print("Error: " + str(exc), file=sys.stderr)
         return 2

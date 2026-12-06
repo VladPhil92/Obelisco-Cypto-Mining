@@ -15,8 +15,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.7 | Registry, economics, dispatch | GPU/ASIC analysis only, real backend compatibility |
 | 0.8/0.8.1 | Tk/browser, SQLite, package | UI interactions, accessibility, measured overhead |
 | 0.9.0 | Noncustodial reconciliation | GUI ledger, real payment evidence, audit/signing |
-| 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Latest CI, parent-crash containment, permissions, full audit |
-| 0.9.2 | Planned | Local session state machine, mocked lifecycle and physical verification |
+| 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Parent-crash containment, permissions, full audit |
+| 0.9.2 | State machine, persistent per-user marker, status and mock tests | Latest CI, orphan containment, physical verification, audit |
 | 0.9.3 | Planned | Rewards dashboard and provider-specific read-only data |
 | 0.9.4 | Planned | Unified advisory decisions and independent verification |
 | 0.9.5 | Planned | Package build, install/uninstall, signature, license decision |
@@ -31,3 +31,5 @@ Reinforced strict JSON for config, sensor, HTTP envelopes and stored reports; st
 Additional v0.9.1 hardening: all five JSON research/reward loaders use common strict byte-bounded parsing; both CSV readers require exact unique headers, bounded rows and file size; CI verifies installed package resources in isolated Python mode. New test evidence pending for latest commit.
 
 CI regression: run 47595534402 on intermediate commit bed362d exposed that Python 3.12 Linux accepts nesting rejected by other interpreters. Added explicit 64-container depth limit before parsing and boundary/quoted-string tests. Recheck latest commit; do not classify the intermediate run as passing.
+
+Verified v0.9.1 commit 96adaaf7095ea1726e67e09897a82921d62457d3, run 47595645108: four jobs successful; Ubuntu Python 3.10 log 138 tests, 74% coverage. Latest v0.9.2 evidence pending.

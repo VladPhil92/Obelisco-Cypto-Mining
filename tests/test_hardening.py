@@ -11,6 +11,7 @@ from obelisco.safety import check, limits, stop
 from obelisco.telemetry import JsonSensor, Sample, SensorError, sensor_from_config
 from obelisco.history import History
 from obelisco.workbench import execute
+from obelisco.session import SessionLease
 
 class HardeningTests(unittest.TestCase):
     def test_strict_json(self):
@@ -84,8 +85,10 @@ class HardeningTests(unittest.TestCase):
     @patch("obelisco.engine.subprocess.Popen")
     def test_second_preflight_blocks_launch(self,popen,sensor,binary,log):
         sensor.return_value.read.side_effect=[Sample(50),Sample(80)]
-        with self.assertRaises(SensorError):
-            run({},1,30,confirm=True)
+        with tempfile.TemporaryDirectory() as d:
+            with patch("obelisco.session.SessionLease", return_value=SessionLease(Path(d)/"session.lock")):
+                with self.assertRaises(SensorError):
+                    run({},1,30,confirm=True)
         popen.assert_not_called()
         log.return_value.close.assert_called_once()
 
