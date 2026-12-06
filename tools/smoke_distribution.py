@@ -94,6 +94,13 @@ def smoke(prefix,root):
     blank=json.loads(run([*args,"comparison-template"],root))
     assert all(r["status"]=="not_run" for p in blank["pairs"] for r in p["observations"]) and not workspace.exists()
     run([*args,"comparison-review"],root,2)
+    financial_review=json.loads(run([*args,"financial-validation","--example"],root))
+    assert financial_review["experiment_electricity"]["cost_reduction_pct"]["nominal"]=="20.00"
+    assert financial_review["payout_cohort_accounting"]["break_even_price_cop_per_xmr"]["nominal"]=="20000.00"
+    assert financial_review["verified_profit_cop"] is None and financial_review["operational_authorization"] is False
+    blank=json.loads(run([*args,"financial-template"],root))
+    assert blank["comparison"] is None and blank["payout_cohort"] is None and not workspace.exists()
+    run([*args,"financial-validation"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

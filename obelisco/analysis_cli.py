@@ -75,6 +75,11 @@ def main(argv=None):
     integrated=commands.add_parser("integrated-acceptance",help="Aceptación sintética integrada en directorio nuevo")
     integrated.add_argument("directory",type=Path)
     integrated.add_argument("--confirm",action="store_true",required=True)
+    financial_validation=commands.add_parser("financial-validation",help="Revisar evidencia económica declarada")
+    financial_group=financial_validation.add_mutually_exclusive_group(required=True)
+    financial_group.add_argument("--input",type=Path)
+    financial_group.add_argument("--example",action="store_true")
+    commands.add_parser("financial-template",help="Imprimir plantilla financiera vacía")
     comparison=commands.add_parser("comparison-review",help="Revisar evidencia comparativa declarada")
     comparison_group=comparison.add_mutually_exclusive_group(required=True)
     comparison_group.add_argument("--input",type=Path)
@@ -152,6 +157,9 @@ def main(argv=None):
         if args.command=="local-acceptance":
             from .local_acceptance import run
             result=run(args.directory,args.confirm)
+        elif args.command in ("financial-validation","financial-template"):
+            from . import financial_validation
+            result=financial_validation.template() if args.command=="financial-template" else financial_validation.load(args.input)
         elif args.command in ("comparison-review","comparison-template"):
             from . import comparison_review
             result=comparison_review.template() if args.command=="comparison-template" else comparison_review.load(args.input)

@@ -93,3 +93,5 @@ RC25: freeze feature expansion; exact-commit CI, verified delivery, independent 
 RC26 acceptance tooling only: passive ordinary idle baseline, explicit three slots including failed/not-run, cumulative meter difference with conservative per-reading errors, no workload/control/mining. Evidence references are unverified; no physical/calibration/operational approval. See PHYSICAL_VALIDATION.md.
 
 RC27 acceptance preparation only: fixed counterbalanced 12 pairs, declared preregistration digest and matched scope, retain safety stops and all missing trials; conservative H/J and H/s bounds, no aggregate when blocked. No workload, configuration application, mining or operational authorization. See SUPERVISED_COMPARISON.md.
+
+RC28 acceptance preparation only: separate RC27 covered-window unit electricity costs and RC22 payout-cohort thresholds; conservative decimal bounds, zero denominator unknown, no cross-study production attribution, pending rewards, projections, trading, realized profit or authorization. See FINANCIAL_VALIDATION.md.
