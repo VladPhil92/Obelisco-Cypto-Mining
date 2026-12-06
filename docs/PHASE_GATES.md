@@ -79,3 +79,5 @@ RC7 c8f942a0467f4ef1ea484004b2b69fcbe50b7824: six workflows passed, native distr
 RC8 8538e56d2e7cfed18e05a6fc9aacb163d2c4b261: all seven workflows successful (47607335352, 47607335379, 47607335389, 47607335449, 47607335395, 47607335407, 47607335448). RC9 explicit per-user delivery and actual artifact installation/removal CI; latest validation pending. See PRODUCT_DELIVERY.md. Native installer, legal/signing, independent and physical gates remain open.
 
 RC9 b1e055350d75126815d4bbaf93d9dc2cf522f1ff: all seven workflows successful (47607769695, 47607769598, 47607769653, 47607769626, 47607769613, 47607769604, 47607769644). RC10 native governance metadata, exact delivery integrity verifier and pending review register. Current CI pending. See RELEASE_GOVERNANCE.md; no public authorization or legal/security/physical approval.
+
+RC10 26f49f21522d0b3136a5c552b055f2f8a3a4fb17: all seven workflows successful (47608994626, 47608994641, 47608994682, 47608994603, 47608994678, 47608994652, 47608994721). RC11 graphical developer-side delivery and actual bundle Tk acceptance; current CI pending. See PRODUCT_INTEGRATION.md. All external review gates remain pending.

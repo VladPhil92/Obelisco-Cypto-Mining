@@ -51,3 +51,5 @@ RC8: use final-acceptance and docs/FINAL_ACCEPTANCE.md. Require actual generated
 RC9: use product-delivery skill. Keep delivery explicit and scoped to verified analysis program files in new versioned folders. No startup hooks, privileged installation, arbitrary recursive deletion or mining. Distinguish developer-side utility from native GUI installer.
 
 RC10: use release-governance skill. Keep generated evidence separate from external approvals; verify native archive without execution before delivery. No license selection, signature, complete SBOM, independent review or public/operational authorization inferred from CI.
+
+RC11: use product-integration skill. Graphical delivery stays in reviewed checkout, rechecks each operation, explicitly confirms exact target, never launches binary or creates shortcuts/services. Record GUI CI separately from clean-machine, independent and legal/physical evidence.

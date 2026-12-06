@@ -42,3 +42,6 @@ Native archive roundtrip and exact inventory gates, see FINAL_ACCEPTANCE.md. Ana
 
 ## RC9 / RC10
 RC9 verified per-user delivery passed CI. RC10 adds generated review leads and a read-only native release verifier. See PRODUCT_DELIVERY.md and RELEASE_GOVERNANCE.md. External approval gates remain pending.
+
+## RC11
+Graphical delivery assistant in reviewed source checkout, with explicit confirmation and actual package CI. See PRODUCT_INTEGRATION.md. No public release or signed installer.

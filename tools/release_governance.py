@@ -110,6 +110,8 @@ def verify(directory,version,commit=None,manifest_sha256=None):
             or any(m.get(key) is not True for key in
                 ("archive_roundtrip_passed","delivery_install_remove_passed","gui_smoke_passed"))):
         raise ValueError("Incomplete or unexpected native acceptance scope.")
+    if version=="1.0.0rc11" and m.get("delivery_gui_smoke_passed") is not True:
+        raise ValueError("Missing graphical delivery acceptance.")
     system=m.get("platform")
     arch=m.get("architecture")
     if system not in ("Windows","Linux") or not isinstance(arch,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",arch):

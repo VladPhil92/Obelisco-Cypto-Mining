@@ -13,3 +13,5 @@ Choose an existing user-owned programs directory separate from all workspace/dat
 CI tests the actual extracted native artifact through this install/remove flow and the existing relocated executable smoke, with separate synthetic user data preserved. Six inert unit tests. Current RC9 evidence pending. The inventory is not a full software/license SBOM. Original icon, shortcut, MSI/deb/GUI installer, clean-machine test, license decision, signing and independent audit remain open. Physical mining and energy/economic validation not performed.
 
 RC9 passed all 24 CI jobs. RC10 adds verification of native archive and metadata before extraction; see RELEASE_GOVERNANCE.md. This does not replace independent provenance verification or the extracted tree verification.
+
+RC11 optional graphical interface for this developer-side utility: python -m tools.delivery_gui. See PRODUCT_INTEGRATION.md. Existing CLI remains supported. No new operational capability.

@@ -230,7 +230,7 @@ def build(output,gui=True):
             "Delete the extracted program folder to remove it. User workspace stays separate.\n"
             "Verify the archive SHA-256 from a trusted source before extraction or execution.\n"
             "Checksums are not signatures. Internal testing only; license review pending.\n"
-            "Optional controlled per-user delivery: reviewed tools/delivery.py in the source checkout.\n",
+            "Optional controlled per-user delivery: reviewed tools/delivery.py or tools/delivery_gui.py in the source checkout.\n",
             encoding="utf-8")
         archive=pack(bundle,output)
         entries=inventory(bundle)
@@ -249,6 +249,10 @@ def build(output,gui=True):
         removal=remove(parent,__version__,verified)
         assert removal["program_files_removed"] and not removal["directory_remaining"]
         assert (user_data/"example.txt").read_bytes()==b"preserved"
+        if gui:
+            from tools.delivery_gui_smoke import check
+            check(restored,parent,inventory_path,digest(inventory_path))
+            assert (user_data/"example.txt").read_bytes()==b"preserved"
     governance_path=output/"release-governance.json"
     governance_path.write_text(json.dumps(collect(entries,__version__),indent=2)+"\n",encoding="utf-8")
     manifest={"schema":1,"version":__version__,"platform":platform.system(),
@@ -256,7 +260,8 @@ def build(output,gui=True):
               "source_commit":os.environ.get("GITHUB_SHA"),
               "archive":archive.name,"bytes":archive.stat().st_size,"sha256":digest(archive),
               "mode":"local_analysis_only","signed":False,"gui_smoke_passed":gui,
-              "archive_roundtrip_passed":True,"delivery_install_remove_passed":True,"inventory_sha256":digest(inventory_path),
+              "archive_roundtrip_passed":True,"delivery_install_remove_passed":True,
+              "delivery_gui_smoke_passed":gui,"inventory_sha256":digest(inventory_path),
               "governance_sha256":digest(governance_path),
               "file_count":sum(e["type"]=="file" for e in entries),
               "uncompressed_file_bytes":sum(e.get("bytes",0) for e in entries),
