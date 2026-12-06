@@ -67,6 +67,10 @@ Standalone Rust -> fixed inert child -> cooperative EOF/deadline -> observed exi
 
 Pruebas unitarias existentes + propiedades generativas + tipado estricto de validación + navegador Chromium local + auditoría de dependencias. Herramientas exclusivas de CI/desarrollo. Ver QUALITY_ENGINEERING.md.
 
+## v0.9.7: Performance Engineering
+
+Laboratorio de desarrollo separado -> fixtures offline -> tiempos CPU/pared, RSS y asignaciones Python -> comparación de hashes de informes -> métricas HTTP loopback y presupuesto estático. Sin minería ni nuevos requisitos del producto. Ver PERFORMANCE_ENGINEERING.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

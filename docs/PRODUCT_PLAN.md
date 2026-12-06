@@ -32,3 +32,6 @@ Centro de recompensas compartido, conciliación de exportaciones manuales y valo
 
 ## Estado v0.9.4
 Estudio integrado sintético; sin autorización operativa. Secuencia vigente: 0.9.5 núcleo nativo experimental, 0.9.6 calidad avanzada, 0.9.7 rendimiento, 0.9.8 empaquetado, 0.9.9 auditoría, 1.0 RC validación física. Consultar PHASE_GATES.md.
+
+## Estado v0.9.7
+Laboratorio de rendimiento offline con métricas reproducibles, separado del producto. CI describe su propio entorno; no acredita metas físicas. Próximas etapas: empaquetado v0.9.8, auditoría v0.9.9, validación física 1.0 RC.

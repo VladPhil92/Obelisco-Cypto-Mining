@@ -21,7 +21,7 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.4 | Integrated synthetic advisory and numeric regression checks | Independent physical validation |
 | 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Actual native OS containment and integration review |
 | 0.9.6 | Property tests, scoped typing, Chromium E2E, dependency audit | Exact CI results, broader typing/accessibility, transitive lock and independent audit |
-| 0.9.7 | Planned | Resource and performance measurements |
+| 0.9.7 | Fixed offline workload profiling, backend idle/status measurements, reproducibility tests | Latest CI logs, physical PC and browser overhead measurements, matched comparison and power meter |
 | 0.9.8 | Planned | Package build, install/uninstall, signature, license decision |
 | 0.9.9 | Planned | Independent security and reliability audit |
 | 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
@@ -49,3 +49,5 @@ Verified v0.9.4 commit ebc5b26cc3e6e93f9e6c4c54028c0f028e894f29, run 47597024218
 Verified v0.9.5 Python run 47597575154: four jobs passed, 177 tests, 80% coverage. Native run 47597575137 failed Rustfmt before compilation on both platforms. Formatting corrected in 5e974a257660dee2949b236924bb297e1d1265db; native run 47597749188 and Python run 47597749220 both completed successfully. Combined PR merge run 47597435297 passed. v0.9.6 quality jobs pending.
 
 v0.9.6: Python run 47598025954 and Rust run 47598025957 passed. Both Chromium jobs passed in quality run 47598025993; dependency audit identified five findings in pytest/setuptools/wheel. Update direct pins to reported fixed versions (pytest 9.0.3, setuptools 84.1.0, wheel 0.46.2), including build-system manifest. Audit and regressions must rerun; no advisory ignored.
+
+v0.9.7: added isolated psutil performance manifest, offline profiling on Windows/Linux, five regression tests and documented measurement limitations. Audit includes performance dependencies. Latest results pending.

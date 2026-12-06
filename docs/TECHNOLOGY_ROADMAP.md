@@ -20,3 +20,6 @@ Rust/Cargo, Rustfmt and Clippy configured for standalone inert lifecycle tests i
 
 ## v0.9.6
 Hypothesis, pytest, mypy, Playwright and pip-audit configured in dedicated development manifests and CI. No new runtime dependencies; CodeQL, psutil, scientific accelerators, full locking and installer tooling remain gated by their respective phases.
+
+## v0.9.7
+psutil 7.2.2 is configured as developer-only profiling dependency, with standard-library clocks/tracemalloc and fixed fixtures. NumPy/SciPy, native acceleration, packaging/signing and full audit remain gated by measured need and later phases.
