@@ -9,3 +9,11 @@ class ReadinessTests(unittest.TestCase):
         self.assertFalse(r["operational_authorization"])
         self.assertFalse(r["physical_hardware_validated"])
         self.assertFalse(r["wallet_custody"])
+
+    def test_asset_digests(self):
+        import hashlib
+        from importlib.resources import files
+        r=assess()
+        for name,digest in r["web_assets_sha256"].items():
+            data=files("obelisco").joinpath("web_assets").joinpath(name).read_bytes()
+            self.assertEqual(digest,hashlib.sha256(data).hexdigest())

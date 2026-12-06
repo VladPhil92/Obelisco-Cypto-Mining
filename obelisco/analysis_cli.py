@@ -76,7 +76,7 @@ def main(argv=None):
     analysis.add_argument("task",choices=list(TASKS))
     analysis.add_argument("--input",type=Path)
     web=commands.add_parser("web",help="Abrir servidor local de análisis; Ctrl+C para detener")
-    web.add_argument("--port",type=int,default=8765)
+    web.add_argument("--port",type=int,default=8765,help="Puerto local; 0 selecciona uno disponible")
     commands.add_parser("desktop",help="Abrir laboratorio Tkinter, si está disponible")
     args=parser.parse_args(argv)
     try:

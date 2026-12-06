@@ -74,6 +74,19 @@ def verify_archive(path):
         if archive.testzip() is not None:
             raise ValueError("Invalid ZIP archive.")
 
+def verify_source_members(path):
+    """Compare the staged payload to this exact checkout, not just its names."""
+    expected={"obelisco/"+m+".py":(ROOT/"obelisco"/(m+".py")).read_bytes() for m in MODULES}
+    expected.update({"obelisco/web_assets/"+name:(ROOT/"obelisco"/"web_assets"/name).read_bytes() for name in ASSETS})
+    expected.update({"obelisco/fixtures/"+v[1]:(ROOT/"experiments"/v[1]).read_bytes() for v in TASKS.values() if v[1]})
+    expected["obelisco/__main__.py"]=b"from .analysis_cli import main\nraise SystemExit(main())\n"
+    if Path(path).suffix==".pyz":
+        expected["__main__.py"]=b"from obelisco.analysis_cli import main\nraise SystemExit(main())\n"
+    with zipfile.ZipFile(path) as archive:
+        for name,data in expected.items():
+            if archive.read(name)!=data:
+                raise ValueError("Archive payload does not match checkout: "+name)
+
 def build(output):
     output=Path(output).resolve()
     output.mkdir(parents=True,exist_ok=True)
@@ -98,6 +111,7 @@ def build(output):
         raise ValueError("Expected one wheel and one portable archive.")
     for path in artifacts:
         verify_archive(path)
+        verify_source_members(path)
     # Scope: application and declared Python distribution dependencies only.
     bom={"bomFormat":"CycloneDX","specVersion":"1.5","version":1,
          "metadata":{"component":{"type":"application","name":"obelisco-analysis","version":__version__,"bom-ref":"obelisco-analysis"}},

@@ -33,4 +33,4 @@ Lineal, retícula de 24 px, trazos de 1,5–2 px, extremos redondeados; tamaños
 - Dorado optimizado SHA-256: 6b00d55d30011e3097b5ce4f8f5ed2d32bbf98179bc3394f77775284fd013368
 - Monocromático optimizado SHA-256: e2fad686c9a215578b0f4e491d41e2689990278c76458fc412a0543e215301c7
 
-Solo el dorado optimizado se sirve y empaqueta en la interfaz web. La referencia monocromática permanece en el repositorio para documentación. El escritorio Tk adopta la paleta y tipografía, no carga WebP de forma nativa. No se modifican motores analíticos ni requisitos de seguridad. Pruebas de navegador y empaquetado pendientes de la ejecución del commit.
+Solo el dorado optimizado se sirve y empaqueta en la interfaz web. La referencia monocromática permanece en el repositorio para documentación. El escritorio Tk adopta la paleta y tipografía, no carga WebP de forma nativa. No se modifican motores analíticos ni requisitos de seguridad. La revisión de marca RC1 superó los workflows de navegador y empaquetado. RC2 añade pruebas gráficas desde los paquetes y comparación de huellas de recursos.

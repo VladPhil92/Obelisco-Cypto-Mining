@@ -61,3 +61,5 @@ Verified v0.9.8 corrected commit d4ba48e9c1f8f4c39caadaf4a1cc7d3653db05ef: all 1
 Verified v0.9.9: 20/22 CI jobs passed; JS CodeQL extraction failed (47599319385) and 3.10 dependency audit found 44 advisories in scanner transitive filelock 4.1.0 (47599319386). Python CodeQL completed but alerts API inaccessible. Remediation: isolate scanner on Python 3.12 with filelock 4.3.0 and audit scanner plus exact resolved target inventories separately. Improve source layout of condensed JS without changing logic; extraction cause not confirmed. Require new CI, no suppressed findings.
 
 1.0.0rc1: analysis-only candidate with read-only doctor and first-run initialization, exact package smoke tests, no physical or stable release authorization. CI pending. See RELEASE_CANDIDATE.md.
+
+Branded RC1 2ed488e1c86bcccdf9d00b88e711cbb4a1853246: all six workflows successful (47600708092, 47600708137, 47600707971, 47600707975, 47600708008, 47600708149). RC2: exact packaged source payload verification, asset SHA-256 and actual packaged Chromium checks configured. New CI pending; CodeQL alert review and independent/physical/legal gates remain open.

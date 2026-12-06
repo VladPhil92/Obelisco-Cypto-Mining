@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   package:
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +23,23 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m ruff check tools obelisco/analysis_cli.py
       - run: python -m tools.build_analysis dist/analysis
-      - run: python -m tools.smoke_distribution dist/analysis
+      - if: matrix.python == '3.10'
+        run: python -m tools.smoke_distribution dist/analysis
+      - if: matrix.python == '3.12'
+        run: python -m pip install -r requirements-browser.txt
+      - if: matrix.python == '3.12' && runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: matrix.python == '3.12' && runner.os == 'Windows'
+        run: python -m playwright install chromium
+      - if: matrix.python == '3.12'
+        run: python -m tools.smoke_distribution dist/analysis dist/ui-evidence
+      - if: matrix.python == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: obelisco-ui-evidence-${{ matrix.os }}
+          path: dist/ui-evidence/*.png
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: obelisco-analysis-${{ matrix.os }}-py${{ matrix.python }}

@@ -21,3 +21,6 @@ doctor is read-only: package assets, local hardware metadata and presence/equali
 | Legal/security | License, signature, full inventory, independent audit and native containment | Pending |
 
 Synthetic reports and CI time do not establish physical efficiency. No operational authorization from doctor or first-run. Experimental source-code engine not included in candidate. Previous audit remediation documented in SECURITY_AUDIT.md and PHASE_GATES.md. No suppressed findings.
+
+## RC2
+See RC2_ACCEPTANCE.md for packaged browser tests, source-content verification and remaining gates. RC1 branded revision passed all workflows. Current candidate version 1.0.0rc2; replace RC1 filename in example commands with the exact verified RC2 artifact name.

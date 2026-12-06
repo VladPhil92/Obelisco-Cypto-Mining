@@ -176,8 +176,8 @@ class Handler(BaseHTTPRequestHandler):
             return execute(task, path)
 
 def serve(workspace=".", port=8765):
-    if type(port) is not int or not 1024 <= port <= 65535:
-        raise ValueError("Puerto local entre 1024 y 65535 requerido.")
+    if type(port) is not int or (port != 0 and not 1024 <= port <= 65535):
+        raise ValueError("Puerto local 0 (automático) o entre 1024 y 65535 requerido.")
     with LocalServer(workspace, port) as server:
         print("Obelisco Research Web: " + server.origin + " | Ctrl+C para cerrar.", flush=True)
         try:

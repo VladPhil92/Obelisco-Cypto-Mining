@@ -7,7 +7,7 @@ import sys
 import venv
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from tools.build_analysis import verify_archive
+from tools.build_analysis import verify_archive, verify_source_members, ROOT
 from obelisco import __version__
 
 def run(args,cwd,expected=0):
@@ -61,7 +61,7 @@ def smoke(prefix,root):
     run([*args,"benchmark"],root,2)
     return workspace
 
-def main(output):
+def main(output, evidence=None):
     output=Path(output).resolve()
     manifest=json.loads((output/"manifest.json").read_text(encoding="utf-8"))
     expected={"obelisco-analysis-"+__version__+".pyz",
@@ -77,13 +77,19 @@ def main(output):
         assert path.stat().st_size==item["bytes"]
         if path.suffix in (".pyz",".whl"):
             verify_archive(path)
+            verify_source_members(path)
     wheel=next(output.glob("*.whl"))
     portable=next(output.glob("*.pyz"))
     with TemporaryDirectory(prefix="obelisco-smoke-") as directory:
         root=Path(directory)
         portable_dir=root/"portable"
         portable_dir.mkdir()
-        smoke([sys.executable,"-I",portable],portable_dir)
+        portable_prefix=[sys.executable,"-I",portable]
+        portable_workspace=smoke(portable_prefix,portable_dir)
+        if evidence is not None:
+            from tools.packaged_ui import check_browser
+            logo_sha=hashlib.sha256((ROOT/"obelisco/web_assets/brand-gold.webp").read_bytes()).hexdigest()
+            check_browser(portable_prefix,portable_dir,portable_workspace,evidence,"portable",logo_sha)
         environment=root/"env"
         venv.EnvBuilder(with_pip=True).create(environment)
         python=environment/("Scripts/python.exe" if os.name=="nt" else "bin/python")
@@ -91,7 +97,10 @@ def main(output):
         run([python,"-I","-m","pip","check"],root)
         installed_dir=root/"installed"
         installed_dir.mkdir()
-        workspace=smoke([python,"-I","-m","obelisco"],installed_dir)
+        wheel_prefix=[python,"-I","-m","obelisco"]
+        workspace=smoke(wheel_prefix,installed_dir)
+        if evidence is not None:
+            check_browser(wheel_prefix,installed_dir,workspace,evidence,"wheel",logo_sha)
         run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco.engine') is None; assert importlib.util.find_spec('obelisco.backends') is None"],root)
         run([python,"-I","-m","pip","uninstall","-y","obelisco-analysis"],root)
         run([python,"-I","-c","import importlib.util; assert importlib.util.find_spec('obelisco') is None"],root)
@@ -99,4 +108,6 @@ def main(output):
     print("Distribution smoke checks passed (portable, wheel install, offline analyses, uninstall).")
 
 if __name__=="__main__":
-    main(sys.argv[1])
+    if len(sys.argv) not in (2,3):
+        raise SystemExit("Usage: python -m tools.smoke_distribution OUTPUT [UI_EVIDENCE_DIR]")
+    main(sys.argv[1],sys.argv[2] if len(sys.argv)==3 else None)

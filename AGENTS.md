@@ -33,3 +33,5 @@ Security v0.9.9: use codeql-review and adversarial-regression. Consult docs/SECU
 RC1: use release-evidence and RELEASE_CANDIDATE.md. Audit resolved target and scanner separately. Doctor read-only; first-run preserves existing files. No operational modules in distributed artifacts and no stable release until gates satisfied.
 
 Visual identity: use brand-identity skill and brand/README.md for all interface and documentation changes. Preserve logo artwork and contrast, do not add external font/icon CDNs or fictional live mining indicators; check local asset budget and browser/desktop regressions.
+
+RC2: verify source-member equivalence, package UI evidence and static asset digests. Use actual installed/portable analysis-only artifacts and loopback-only browser tests. Do not treat screenshots or scans as physical validation, signatures or independent audit. See docs/RC2_ACCEPTANCE.md.
