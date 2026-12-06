@@ -30,8 +30,8 @@ def triple(data):
 
 def render(values):
     """Outward rounding preserves a conservative monetary envelope."""
-    return {k:format(v.quantize(CENT,rounding=r),"f") for k,v,r in zip(
-        ("low","nominal","high"),values,(ROUND_FLOOR,ROUND_HALF_UP,ROUND_CEILING))}
+    rounded=(v.quantize(CENT,rounding=r) for v,r in zip(values,(ROUND_FLOOR,ROUND_HALF_UP,ROUND_CEILING)))
+    return {k:format(abs(v) if v.is_zero() else v,"f") for k,v in zip(("low","nominal","high"),rounded)}
 
 def example():
     return {"schema":1,"currency":"COP","measurement":measurement_study.example(),
@@ -48,7 +48,8 @@ def analyze(data):
     other=None if data["other_costs_cop"] is None else triple(data["other_costs_cop"])
     receipts=None if data["gross_receipts_cop"] is None else triple(data["gross_receipts_cop"])
     with localcontext() as ctx:
-        ctx.prec=80
+        # Preserve even subnormal finite float representations when summing.
+        ctx.prec=800
         # Recompute from validated input rather than rounded binary-float sums.
         energy=[Decimal(0),Decimal(0),Decimal(0)]
         for row in data["measurement"]["intervals"]:

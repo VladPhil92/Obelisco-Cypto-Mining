@@ -109,3 +109,5 @@ RC15 6fe9704f2b4b487569168b2831e2a95255226a00: all 28 CI jobs successful (476458
 RC16 ceaa26273e32f9d9ce43658ed5ff7e999f858c54: 28/28 jobs passed in seven workflows (47646496898, 47646496833, 47646496863, 47646496860, 47646496844, 47646496884, 47646496802). RC17 offline measurement study and uncertainty envelope added; CI pending. No measured energy or calibration verified. See MEASUREMENT_STUDY.md.
 
 RC17 f211bdae04ee6d33eb40fa4f21a30a9ffcfa81b2: initial review 25/28 passed, three running, no failures (native run 47647301798 builds and attestations passed). RC18 offline declared cost study added; fresh CI pending. See COST_STUDY.md. No verified realized profit.
+
+RC17 final inspection: all seven workflows completed successfully, 28/28 jobs. RC18 follow-up fixes the documented input example, adds extreme finite decimal precision and normalizes rounded zero, with two additional tests. Current combined commit CI pending.

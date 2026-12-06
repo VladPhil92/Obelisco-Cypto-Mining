@@ -76,3 +76,15 @@ class CostStudyTests(unittest.TestCase):
         with self.assertRaises(SystemExit) as error:
             main(["cost-study"])
         self.assertEqual(error.exception.code,2)
+
+    def test_tiny_error_preserves_outward_rounding(self):
+        d=cost.example()
+        d["measurement"]["intervals"]=d["measurement"]["intervals"][:1]
+        d["measurement"]["intervals"][0]["energy_error_wh"]=5e-324
+        d["tariff_cop_per_kwh"]={"low":"1000","nominal":"1000","high":"1000"}
+        self.assertEqual(cost.analyze(d)["electricity_cost_cop"],{"low":"4.99","nominal":"5.00","high":"5.01"})
+
+    def test_documented_example_valid(self):
+        text=(Path(__file__).resolve().parents[1]/"docs"/"COST_STUDY.md").read_text(encoding="utf-8")
+        example=next(line.strip() for line in text.splitlines() if line.startswith('    {"schema":1'))
+        self.assertEqual(cost.analyze(json.loads(example))["electricity_cost_cop"]["nominal"],"5.00")
