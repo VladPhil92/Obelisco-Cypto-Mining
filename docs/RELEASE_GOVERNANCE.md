@@ -26,4 +26,5 @@ The generated report deliberately cannot mark these gates approved or authorize 
 
 RC14 hito B: attestation de procedencia de compilación y verificación GitHub CLI configuradas para cinco archivos de cada candidato en main. Ver PROVENANCE_ACCEPTANCE.md. El manifiesto conserva signed=false (sin firma nativa del ejecutable) y no autoriza publicación. La verificación de procedencia es adicional al verificador local.
 
+RC30 signing readiness: see RC30_SIGNING_READINESS.md. Separate reviewer-only signature screening, no certificate/provisioning, no signed archive builder, no change to existing unsigned schema. Require independently trusted publisher and exact new artifact evidence; frozen RC30 remains unsigned.
 Owner private-use scope: public distribution and commercial signing gates deferred, not passed. For immediate private evaluation follow PERSONAL_ACCEPTANCE.md; retain exact provenance, applicable internal-use terms, independent review and OS protections. No signed or public release authorized.

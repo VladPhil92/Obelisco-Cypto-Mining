@@ -100,4 +100,5 @@ RC29 scope freeze and remediation: retain adverse complete valid comparison stat
 
 RC30 owner-requested performance remediation: preserve RC29 frozen build and analytical semantics, exact reference outputs, bounded temporary weights/shared GP factors, new-workspace-only history index and strict logical backup schema. No mining, new runtime dependency, or claimed physical speedup. See RC30_PERFORMANCE.md.
 
+RC30 signing readiness: preserve frozen unsigned evidence, no signing credentials, no trust-root installation or protection bypass. Reviewer-only Windows signature screening; exact independent certificate and binary digests; no publication/operational authorization. Real signing requires owner approval and new provenance/inventory.
 Owner scope clarification: personal use only, no commercial release or paid certificate prerequisite. Defer commercial gates, preserve applicable internal-use terms, independent source/security review and exact provenance, OS protections, local explicit consent and physical safeguards. Developer-only personal_preflight is read-only, redacted and never authorizes execution. See PERSONAL_ACCEPTANCE.md.
