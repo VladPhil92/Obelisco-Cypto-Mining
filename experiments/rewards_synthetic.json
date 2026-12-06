@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "coin": "XMR",
+  "pool_snapshots": [
+    {
+      "pool_label": "Example pool",
+      "as_of_utc": "2026-01-01T00:00:00Z",
+      "pending_atomic": "1000000000"
+    },
+    {
+      "pool_label": "Example pool",
+      "as_of_utc": "2026-01-02T00:00:00Z",
+      "pending_atomic": "2000000000"
+    }
+  ],
+  "payments": [
+    {
+      "txid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_utc": "2026-01-01T10:00:00Z",
+      "amount_atomic": "5000000000",
+      "status": "wallet_observed_by_operator"
+    },
+    {
+      "txid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "observed_utc": "2026-01-02T10:00:00Z",
+      "amount_atomic": "4000000000",
+      "status": "pool_reported"
+    }
+  ]
+}

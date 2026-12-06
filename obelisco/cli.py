@@ -67,6 +67,9 @@ def main(argv=None):
     web = commands.add_parser("web", help="Consola web local de investigación")
     web.add_argument("--workspace", default=".")
     web.add_argument("--port", type=int, default=8765)
+    commands.add_parser("readiness", help="Diagnóstico local de preparación del paquete")
+    rewards = commands.add_parser("rewards", help="Conciliar recompensas importadas sin custodia")
+    rewards.add_argument("json")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -108,6 +111,12 @@ def main(argv=None):
         elif args.command == "web":
             from .web import serve
             return serve(args.workspace, args.port)
+        elif args.command == "readiness":
+            from .readiness import assess
+            result = assess()
+        elif args.command == "rewards":
+            from .rewards import load_rewards
+            result = load_rewards(args.json)
         elif args.command == "rank":
             result = rank(args.csv)
         else:

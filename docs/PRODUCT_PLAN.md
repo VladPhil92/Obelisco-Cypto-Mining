@@ -23,3 +23,6 @@ Referencias: https://www.getmonero.org/resources/user-guides/mine-to-pool.html y
 
 ## Criterios de decisión
 Pruebas unitarias/HTTP sin minería en CI. Pruebas de compatibilidad Windows/Linux, integridad de paquete, UI manual, latencia y recursos medidos. No inferir ganancia real de simulaciones. No instalar agentes globales o servicios sin autorización. Responsable de investigación verifica metodología, calidad verifica CI, seguridad verifica límites, UX comprueba interfaz y producto valida aceptación. Revisión humana antes de versión estable.
+
+## Estado v0.9.0
+Conciliación offline inicial y diagnóstico de activos publicados mediante CLI. No es aún ledger integrado al dashboard ni consulta de pool. La auditoría integral y los hitos de instalación permanecen abiertos.

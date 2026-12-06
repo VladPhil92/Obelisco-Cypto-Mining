@@ -39,6 +39,10 @@ Tkinter -> despachador analítico estático -> motores offline -> informes JSON 
 
 HTML/CSS/JS -> HTTP loopback con token -> workbench offline -> SQLite. Sin endpoints de minería. Ver WEB.md y PRODUCT_PLAN.md.
 
+## v0.9: Security Readiness (initial)
+
+Diagnóstico de paquete y conciliación no custodial offline con cantidades atómicas, snapshots y deduplicación. No acceso a wallets ni pagos. Ver SECURITY_READINESS.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
@@ -59,7 +63,7 @@ HTML/CSS/JS -> HTTP loopback con token -> workbench offline -> SQLite. Sin endpo
 - v0.6: identificación térmica RC y validación separada publicadas; integración física, pronóstico de potencia/hashrate y validación externa pendientes.
 - v0.7: catálogo, despacho estático y comparación económica publicados; adaptadores GPU/ASIC y validación física pendientes.
 - v0.8: laboratorio gráfico local, historial, empaquetado y herramientas publicados; pruebas gráficas reales pendientes.
-- v0.9: auditoría de seguridad, fiabilidad, licencias y distribución.
+- v0.9: primera puerta de preparación y conciliación offline publicada; auditoría, licencias, distribución firmada y hardware aún pendientes.
 - v1.0: validación experimental integral sobre hardware autorizado; ninguna promesa de rentabilidad.
 
 ## Limitaciones
