@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "environment": {
+    "ambient_c": 27,
+    "initial_c": 35,
+    "resistance_k_per_w": 0.65,
+    "capacitance_j_per_k": 200
+  },
+  "limits": {
+    "max_temp_c": 75,
+    "max_wall_watts": 150,
+    "seconds": 1800
+  },
+  "tariff_cop_kwh": 900,
+  "profiles": [
+    {
+      "threads": 1,
+      "hashrate_hs": 1269,
+      "wall_watts": 34,
+      "cpu_heat_watts": 17
+    },
+    {
+      "threads": 2,
+      "hashrate_hs": 2308,
+      "wall_watts": 41,
+      "cpu_heat_watts": 22
+    },
+    {
+      "threads": 3,
+      "hashrate_hs": 3158,
+      "wall_watts": 49,
+      "cpu_heat_watts": 27
+    },
+    {
+      "threads": 4,
+      "hashrate_hs": 3855,
+      "wall_watts": 57,
+      "cpu_heat_watts": 32
+    },
+    {
+      "threads": 5,
+      "hashrate_hs": 4425,
+      "wall_watts": 66,
+      "cpu_heat_watts": 37
+    },
+    {
+      "threads": 6,
+      "hashrate_hs": 4892,
+      "wall_watts": 75,
+      "cpu_heat_watts": 42
+    },
+    {
+      "threads": 7,
+      "hashrate_hs": 5274,
+      "wall_watts": 85,
+      "cpu_heat_watts": 47
+    },
+    {
+      "threads": 8,
+      "hashrate_hs": 5587,
+      "wall_watts": 95,
+      "cpu_heat_watts": 52
+    },
+    {
+      "threads": 9,
+      "hashrate_hs": 5843,
+      "wall_watts": 106,
+      "cpu_heat_watts": 57
+    },
+    {
+      "threads": 10,
+      "hashrate_hs": 6053,
+      "wall_watts": 118,
+      "cpu_heat_watts": 62
+    },
+    {
+      "threads": 11,
+      "hashrate_hs": 6224,
+      "wall_watts": 130,
+      "cpu_heat_watts": 67
+    },
+    {
+      "threads": 12,
+      "hashrate_hs": 6365,
+      "wall_watts": 143,
+      "cpu_heat_watts": 72
+    },
+    {
+      "threads": 13,
+      "hashrate_hs": 6480,
+      "wall_watts": 157,
+      "cpu_heat_watts": 77
+    },
+    {
+      "threads": 14,
+      "hashrate_hs": 6574,
+      "wall_watts": 171,
+      "cpu_heat_watts": 82
+    },
+    {
+      "threads": 15,
+      "hashrate_hs": 6651,
+      "wall_watts": 186,
+      "cpu_heat_watts": 87
+    },
+    {
+      "threads": 16,
+      "hashrate_hs": 6715,
+      "wall_watts": 201,
+      "cpu_heat_watts": 92
+    }
+  ],
+  "sensitivity": {
+    "ambient_delta_c": 4,
+    "resistance_fraction": 0.15,
+    "capacitance_fraction": 0.2,
+    "wall_power_fraction": 0.1,
+    "heat_fraction": 0.1,
+    "hashrate_fraction": 0.05
+  }
+}

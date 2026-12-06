@@ -19,6 +19,10 @@ Plan aleatorizado -> mediciones importadas -> validación de pares -> restriccio
 
 JSON sintético -> respuesta térmica RC analítica -> integración de energía y hashes modelados -> sensibilidad pareada y caso adverso -> filtro de restricciones -> frontera de Pareto -> informe trazable. Sin acceso a hardware ni motor de minería. Ver DIGITAL_TWIN.md.
 
+## v0.5: Bayesian Optimization
+
+Candidatos sintéticos -> diseño inicial común -> GP de objetivo y factibilidad -> adquisición CEI -> consulta al gemelo digital -> actualización -> comparación con búsqueda aleatoria y referencia exhaustiva. Sin ejecución ni aplicación automática de perfiles. Ver BAYESIAN_OPTIMIZATION.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
@@ -35,7 +39,7 @@ JSON sintético -> respuesta térmica RC analítica -> integración de energía 
 - v0.2: código de telemetría, exportación CSV y parada térmica publicado; validación en hardware pendiente. Criterio: fallo de sensor detiene sesión; medición real contrastada.
 - v0.3: planificación y análisis de perfiles offline publicados. Captura sincronizada, ejecución automatizada y validación experimental real pendientes.
 - v0.4: gemelo digital sintético publicado; calibración física pendiente.
-- v0.5: optimización bayesiana offline con restricciones y comparación con búsqueda simple.
+- v0.5: búsqueda bayesiana discreta sintética publicada, comparación con búsqueda aleatoria y exhaustiva; validación independiente pendiente.
 - v0.6: modelado predictivo, calibración y validación independiente.
 - v0.7: abstracción de motores y algoritmos, con revisión de compatibilidad.
 - v0.8: interfaz de escritorio local e historial.

@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.4.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.5.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -86,12 +86,23 @@ python -m obelisco simulate experiments/twin_synthetic.json --scenarios 128 --se
 
 Los resultados son exclusivamente hipotéticos; la fracción de escenarios detenidos no es una probabilidad de fallo real. La simulación nunca autoriza ni configura minería. Ver [Digital Twin](docs/DIGITAL_TWIN.md) para ecuaciones, supuestos y requisitos de calibración.
 
+## Optimización bayesiana (v0.5, sin minar)
+
+Procesos gaussianos con kernel RBF, adquisición por mejora esperada bajo restricciones, comparación con búsqueda aleatoria y referencia exhaustiva. El espacio de candidatos y el oráculo son sintéticos; no aplica perfiles ni ejecuta minería.
+
+```sh
+python -m obelisco optimize experiments/bayes_synthetic.json --budget 6 --scenarios 128 --seed 2026 --random-repeats 8
+```
+
+La comparación completa evalúa todos los perfiles para calcular regret; cada estrategia tiene presupuesto independiente. Las probabilidades del modelo de factibilidad son heurísticas no calibradas. Ver [Bayesian Optimization](docs/BAYESIAN_OPTIMIZATION.md).
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/bayes.py`: búsqueda bayesiana discreta y comparación offline.
 - `obelisco/twin.py`: simulador térmico y energético sintético offline.
 - `obelisco/research.py`: planificación y análisis experimental pareado offline.
 - `obelisco/optimizer.py`: comparación de mediciones experimentales.

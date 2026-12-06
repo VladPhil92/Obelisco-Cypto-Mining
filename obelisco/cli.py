@@ -6,6 +6,7 @@ from .economics import estimate
 from .optimizer import rank
 from .research import plan, analyze
 from .twin import load_study
+from .bayes import load_optimization
 from .engine import load_config, run
 from .telemetry import sensor_from_config
 from .safety import limits, check
@@ -42,6 +43,12 @@ def main(argv=None):
     twin.add_argument("--scenarios", type=int, default=128)
     twin.add_argument("--seed", type=int, default=2026)
     twin.add_argument("--trace-step", type=int, default=60)
+    bayes = commands.add_parser("optimize", help="Optimización bayesiana sintética offline")
+    bayes.add_argument("json")
+    bayes.add_argument("--budget", type=int, default=6)
+    bayes.add_argument("--scenarios", type=int, default=128)
+    bayes.add_argument("--seed", type=int, default=2026)
+    bayes.add_argument("--random-repeats", type=int, default=8)
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -69,6 +76,8 @@ def main(argv=None):
                              args.min_gain, args.min_rate_ratio, args.tariff)
         elif args.command == "simulate":
             result = load_study(args.json, args.scenarios, args.seed, args.trace_step)
+        elif args.command == "optimize":
+            result = load_optimization(args.json, args.budget, args.scenarios, args.seed, args.random_repeats)
         elif args.command == "rank":
             result = rank(args.csv)
         else:
