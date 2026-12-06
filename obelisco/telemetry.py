@@ -1,12 +1,12 @@
 """Local sensor adapters and session CSV; never launches an exporter."""
 import csv
-import json
 import math
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
+from .validation import read_json
 
 CPU_DRIVERS = {"coretemp", "k10temp", "zenpower", "cpu_thermal"}
 
@@ -16,7 +16,7 @@ class SensorError(ValueError):
 def finite(value, low, high, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SensorError(f"{label}: valor numérico requerido.")
-    if not math.isfinite(value) or not low <= value <= high:
+    if not low <= value <= high or not math.isfinite(value):
         raise SensorError(f"{label}: valor inválido.")
     return float(value)
 
@@ -55,12 +55,14 @@ class JsonSensor:
         self.previous_timestamp = None
     def read(self):
         try:
-            with self.path.open(encoding="utf-8") as f:
-                data = json.loads(f.read(8193))
+            data = read_json(self.path, 8192)
             if not isinstance(data, dict):
                 raise SensorError("JSON de sensor inválido.")
+            if set(data) - {"timestamp", "temperature_c", "wall_watts"}:
+                raise SensorError("Campos de sensor desconocidos.")
             stamp = finite(data.get("timestamp"), 0, 1e12, "Timestamp Unix")
-            age = self.clock() - stamp
+            now = finite(self.clock(), 0, 1e12, "Reloj del sensor")
+            age = now - stamp
             if age < -1 or age > self.max_age:
                 raise SensorError("Lectura térmica vencida o adelantada.")
             if self.previous_timestamp is not None and stamp < self.previous_timestamp:
@@ -78,9 +80,9 @@ def sensor_from_config(config):
     source = config.get("sensor", {"type": "linux"})
     if not isinstance(source, dict):
         raise SensorError("Configuración de sensor inválida.")
-    if source.get("type", "linux") == "linux":
+    if source.get("type", "linux") == "linux" and set(source) <= {"type"}:
         return LinuxSensor()
-    if source.get("type") == "json" and isinstance(source.get("path"), str) and source["path"]:
+    if source.get("type") == "json" and set(source) <= {"type", "path", "max_age_seconds"} and isinstance(source.get("path"), str) and source["path"]:
         return JsonSensor(source["path"], source.get("max_age_seconds", 5))
     raise SensorError("Configura sensor linux o JSON local confiable.")
 

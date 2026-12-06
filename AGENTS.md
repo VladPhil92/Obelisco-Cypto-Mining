@@ -11,3 +11,5 @@ Do not claim passing tests without logs. Report outstanding hardware validation,
 For frontend/backend and releases, read docs/WEB.md and docs/PRODUCT_PLAN.md, use local-console and release-readiness skills. No browser mining endpoints, no private wallet keys, distinguish estimates from payments. Verify CI logs and retain Python 3.10 compatibility.
 
 Use reward-reconciliation for payout accounting. Never infer wallet balance from historic payments; never mark operator-imported events as verified on-chain.
+
+Before marking a phase complete consult docs/PHASE_GATES.md. Cite exact commit and CI evidence. Never infer completion from file count or passing tests alone; retain physical and independent review gates.

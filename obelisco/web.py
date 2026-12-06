@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from . import __version__
 from .history import History
+from .validation import strict_json
 from .workbench import TASKS, MAX_INPUT, execute, summary
 
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
@@ -131,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
                 body = self.rfile.read(length)
                 if len(body) != length:
                     raise ValueError("Cuerpo incompleto.")
-                report = self.run_analysis(json.loads(body.decode("utf-8")))
+                report = self.run_analysis(strict_json(body.decode("utf-8")))
                 key = self.server.history.add(report)
                 response = {"id": key, "report": report, "summary": summary(report)}
             except (ValueError, TypeError, KeyError, OverflowError, RecursionError):

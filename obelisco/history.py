@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from .workbench import TASKS
+from .validation import strict_json
 
 MAX_REPORT = 8_000_000
 
@@ -66,4 +67,9 @@ class History:
         raw = payload.encode("utf-8")
         if len(raw) > MAX_REPORT or hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError("Informe dañado o modificado.")
-        return json.loads(payload)
+        report = strict_json(payload)
+        if (not isinstance(report, dict) or report.get("task") not in TASKS
+                or report.get("operational_authorization") is not False
+                or not isinstance(report.get("source"), str) or not isinstance(report.get("result"), dict)):
+            raise ValueError("Esquema de informe no válido.")
+        return report

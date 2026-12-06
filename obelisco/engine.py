@@ -5,14 +5,19 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from .validation import read_json
 from .telemetry import sensor_from_config, SessionLog
 from .safety import check, limits, supervise, stop
 
 
 def load_config(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    data = read_json(path, 65536)
     if not isinstance(data, dict):
         raise ValueError("La configuración debe ser un objeto JSON.")
+    allowed = {"algorithm", "backend", "device", "binary", "sha256", "pool", "wallet",
+               "tls_fingerprint", "password", "sensor", "safety", "baseline_wall_watts"}
+    if set(data) - allowed:
+        raise ValueError("Campos de configuración desconocidos.")
     return data
 
 
@@ -39,7 +44,7 @@ def _digest(stream):
 
 def miner_config(config, threads, mining):
     cores = os.cpu_count() or 1
-    if not 1 <= threads <= max(1, cores // 2):
+    if type(threads) is not int or not 1 <= threads <= max(1, cores // 2):
         raise ValueError("Obelisco permite hasta la mitad de los hilos lógicos.")
     pools = []
     if mining:
@@ -70,8 +75,10 @@ def run(config, threads, seconds, mining=False, confirm=False):
         raise ValueError("Motor directo limitado a RandomX/XMRig CPU.")
     if confirm is not True:
         raise ValueError("Se requiere --confirm para ejecutar una carga CPU local autorizada.")
-    if not 10 <= seconds <= 1800:
+    if type(seconds) is not int or not 10 <= seconds <= 1800:
         raise ValueError("Duración permitida: 10 a 1800 segundos.")
+    if type(mining) is not bool:
+        raise ValueError("Modo de sesión inválido.")
     settings = miner_config(config, threads, mining)
     binary = checked_binary(config)
     limit, interval, power_limit = limits(config)
@@ -88,6 +95,7 @@ def run(config, threads, seconds, mining=False, confirm=False):
             args = [binary, "--config=" + str(path), "--threads=" + str(threads)]
             if not mining:
                 args.append("--bench=1M")
+            check(sensor.read(), limit, power_limit)
             print(f"Sesión local visible. Registro: {log.path}. Ctrl+C para detener.", flush=True)
             process = subprocess.Popen(args, cwd=directory, shell=False)
             try:

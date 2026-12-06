@@ -1,0 +1,29 @@
+# Obelisco — matriz de aceptación y cierre por fase
+
+Implemented = code published; software verified = exact CI commit passed; experimental validation = independent measured data; complete = all gates including physical, UI, legal and distribution evidence where applicable. Never label a phase 100% solely from CI.
+
+Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 47595082972, success in Windows/Linux Python 3.10/3.12. Windows 3.12 log: 121 tests, 71% aggregate branch-enabled coverage. Applies to that commit.
+
+| Phase | Software delivered | Remaining acceptance |
+|---|---|---|
+| 0.1 | CLI/economics/XMRig adapter | Real local execution, accepted shares, bounded stop |
+| 0.2 | Sensors, safety and CSV | Physical mapping/accuracy, wall meter, device failure tests |
+| 0.3 | Offline paired analysis | Synchronized counters and independent paired confirmation |
+| 0.4 | RC digital twin | Physical calibration and held-out loads |
+| 0.5 | Discrete GP comparison | Independent synthetic suite and measured evaluation |
+| 0.6 | RC identification and bands | Independent hardware datasets, drift evaluation |
+| 0.7 | Registry, economics, dispatch | GPU/ASIC analysis only, real backend compatibility |
+| 0.8/0.8.1 | Tk/browser, SQLite, package | UI interactions, accessibility, measured overhead |
+| 0.9.0 | Noncustodial reconciliation | GUI ledger, real payment evidence, audit/signing |
+| 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Latest CI, other data loaders, parent-crash containment, permissions, full audit |
+| 0.9.2 | Planned | Local session state machine, mocked lifecycle and physical verification |
+| 0.9.3 | Planned | Rewards dashboard and provider-specific read-only data |
+| 0.9.4 | Planned | Unified advisory decisions and independent verification |
+| 0.9.5 | Planned | Package build, install/uninstall, signature, license decision |
+| 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
+
+## Gate protocol
+Run lint, all regression tests, dependency checks and installed-package smoke tests for supported platforms. Record exact commit and actual logs. Add tests for critical uncovered failure branches. Run actual UI and resource checks. Separate synthetic and measured inputs. No mining in CI. Keep financial and operational claims blocked until evidence. Obtain owner license decision and independent review before stable release.
+
+## v0.9.1 review
+Reinforced strict JSON for config, sensor, HTTP envelopes and stored reports; strict session parameter types, finite supervisor measurements, second preflight, schema checks, termination race. Remaining risks include local filesystem races, executable substitution between check and start, parent-process crash, cross-process exclusion, CSV and additional research loader hardening. The loopback boundary does not protect against a compromised local account. No complete audit claimed.
