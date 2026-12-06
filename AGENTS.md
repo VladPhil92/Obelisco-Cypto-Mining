@@ -104,3 +104,5 @@ RC30 signing readiness: preserve frozen unsigned evidence, no signing credential
 Owner scope clarification: personal use only, no commercial release or paid certificate prerequisite. Defer commercial gates, preserve applicable internal-use terms, independent source/security review and exact provenance, OS protections, local explicit consent and physical safeguards. Developer-only personal_preflight is read-only, redacted and never authorizes execution. See PERSONAL_ACCEPTANCE.md.
 
 Personal LHM diagnostic: bounded read-only CSV inspection, explicit offset, sensor ID/label matching, strict freshness/continuity, no raw operator logs, no engine adapter/export, power scope separated, no mining or physical approval. Fix duplicate CI run key; verify exact CI.
+
+Personal rotation review: bounded passive multi-file snapshot, conservative duplicate peaks/minimum memory, retain gaps and stale flags. No live sensor, exporter or runtime guard; no raw owner data, no workload authorization. Applicable independent review and physical safeguards unchanged.
