@@ -15,7 +15,7 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.7 | Registry, economics, dispatch | GPU/ASIC analysis only, real backend compatibility |
 | 0.8/0.8.1 | Tk/browser, SQLite, package | UI interactions, accessibility, measured overhead |
 | 0.9.0 | Noncustodial reconciliation | GUI ledger, real payment evidence, audit/signing |
-| 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Latest CI, other data loaders, parent-crash containment, permissions, full audit |
+| 0.9.1 | Strict configuration/HTTP/sensor JSON, preflight, history schema | Latest CI, parent-crash containment, permissions, full audit |
 | 0.9.2 | Planned | Local session state machine, mocked lifecycle and physical verification |
 | 0.9.3 | Planned | Rewards dashboard and provider-specific read-only data |
 | 0.9.4 | Planned | Unified advisory decisions and independent verification |
@@ -26,4 +26,6 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 Run lint, all regression tests, dependency checks and installed-package smoke tests for supported platforms. Record exact commit and actual logs. Add tests for critical uncovered failure branches. Run actual UI and resource checks. Separate synthetic and measured inputs. No mining in CI. Keep financial and operational claims blocked until evidence. Obtain owner license decision and independent review before stable release.
 
 ## v0.9.1 review
-Reinforced strict JSON for config, sensor, HTTP envelopes and stored reports; strict session parameter types, finite supervisor measurements, second preflight, schema checks, termination race. Remaining risks include local filesystem races, executable substitution between check and start, parent-process crash, cross-process exclusion, CSV and additional research loader hardening. The loopback boundary does not protect against a compromised local account. No complete audit claimed.
+Reinforced strict JSON for config, sensor, HTTP envelopes and stored reports; strict session parameter types, finite supervisor measurements, second preflight, schema checks, termination race. Remaining risks include local filesystem races, executable substitution between check and start, parent-process crash, cross-process exclusion, external sensor accuracy and independent audit. The loopback boundary does not protect against a compromised local account. No complete audit claimed.
+
+Additional v0.9.1 hardening: all five JSON research/reward loaders use common strict byte-bounded parsing; both CSV readers require exact unique headers, bounded rows and file size; CI verifies installed package resources in isolated Python mode. New test evidence pending for latest commit.

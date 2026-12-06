@@ -3,7 +3,7 @@
 No process launch, mining, network, or application of profiles.
 Energy measurements are wall-meter integrals over matched windows.
 """
-import csv
+from .validation import csv_rows
 import math
 import random
 import statistics
@@ -45,38 +45,32 @@ def plan(max_threads, blocks=6, seconds=120, seed=2026):
 def read_trials(path):
     rows = []
     seen = set()
-    with open(path, encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if not reader.fieldnames or not set(FIELDS).issubset(reader.fieldnames):
-            raise ValueError("CSV incompleto; consultar docs/RESEARCH.md.")
-        for raw in reader:
-            if len(rows) >= 2000:
-                raise ValueError("Máximo 2000 ensayos por análisis.")
-            block = integer(raw["block"], "block", 1, 1000)
-            threads = integer(raw["threads"], "threads", 1, 64)
-            key = (block, threads)
-            if key in seen:
-                raise ValueError("Ensayo duplicado por bloque y perfil.")
-            seen.add(key)
-            if raw["status"] not in {"ok", "safety_stop", "failed"}:
-                raise ValueError("Estado desconocido.")
-            if raw["source"] not in {"measured", "synthetic"}:
-                raise ValueError("Origen de medición desconocido.")
-            row = {"block": block, "threads": threads, "status": raw["status"], "source": raw["source"]}
-            if raw["status"] == "ok":
-                row["seconds"] = positive(raw["seconds"], "seconds")
-                row["hashes"] = integer(raw["hashes"], "hashes", 1, 10**15)
-                row["joules"] = positive(raw["wall_joules"], "wall_joules")
-                temp = float(raw["peak_temp_c"])
-                if not math.isfinite(temp) or not -10 <= temp <= 125:
-                    raise ValueError("Temperatura inválida.")
-                row["peak"] = temp
-                row["rate"] = row["hashes"] / row["seconds"]
-                row["watts"] = row["joules"] / row["seconds"]
-                row["efficiency"] = row["hashes"] / row["joules"]
-                if not all(math.isfinite(row[k]) and row[k] > 0 for k in ("rate", "watts", "efficiency")):
-                    raise ValueError("Métrica derivada fuera de rango.")
-            rows.append(row)
+    for raw in csv_rows(path, FIELDS):
+        block = integer(raw["block"], "block", 1, 1000)
+        threads = integer(raw["threads"], "threads", 1, 64)
+        key = (block, threads)
+        if key in seen:
+            raise ValueError("Ensayo duplicado por bloque y perfil.")
+        seen.add(key)
+        if raw["status"] not in {"ok", "safety_stop", "failed"}:
+            raise ValueError("Estado desconocido.")
+        if raw["source"] not in {"measured", "synthetic"}:
+            raise ValueError("Origen de medición desconocido.")
+        row = {"block": block, "threads": threads, "status": raw["status"], "source": raw["source"]}
+        if raw["status"] == "ok":
+            row["seconds"] = positive(raw["seconds"], "seconds")
+            row["hashes"] = integer(raw["hashes"], "hashes", 1, 10**15)
+            row["joules"] = positive(raw["wall_joules"], "wall_joules")
+            temp = float(raw["peak_temp_c"])
+            if not math.isfinite(temp) or not -10 <= temp <= 125:
+                raise ValueError("Temperatura inválida.")
+            row["peak"] = temp
+            row["rate"] = row["hashes"] / row["seconds"]
+            row["watts"] = row["joules"] / row["seconds"]
+            row["efficiency"] = row["hashes"] / row["joules"]
+            if not all(math.isfinite(row[k]) and row[k] > 0 for k in ("rate", "watts", "efficiency")):
+                raise ValueError("Métrica derivada fuera de rango.")
+        rows.append(row)
     if not rows or len({r["source"] for r in rows}) != 1:
         raise ValueError("Datos vacíos o mezcla de mediciones reales y sintéticas.")
     return rows

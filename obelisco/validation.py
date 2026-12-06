@@ -1,4 +1,6 @@
 """Bounded strict JSON for local configuration and data."""
+import csv
+import io
 import json
 import math
 import os
@@ -34,7 +36,7 @@ def strict_json(text):
     except (RecursionError, UnicodeError, OverflowError) as exc:
         raise ValueError("JSON inválido o demasiado complejo.") from exc
 
-def read_json(path, max_bytes):
+def read_bounded(path, max_bytes):
     path = Path(path).expanduser()
     if not path.is_file():
         raise ValueError("Se requiere archivo regular.")
@@ -45,4 +47,23 @@ def read_json(path, max_bytes):
         raw = stream.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise ValueError("Archivo demasiado grande.")
-    return strict_json(raw.decode("utf-8"))
+    return raw
+
+
+def read_json(path, max_bytes):
+    return strict_json(read_bounded(path, max_bytes).decode("utf-8"))
+
+def csv_rows(path, fields, max_rows=2000, max_bytes=2_000_000):
+    text = read_bounded(path, max_bytes).decode("utf-8")
+    try:
+        reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+        if reader.fieldnames is None or len(reader.fieldnames) != len(fields) or set(reader.fieldnames) != set(fields):
+            raise ValueError("Cabecera CSV inválida o duplicada.")
+        for index, row in enumerate(reader):
+            if index >= max_rows:
+                raise ValueError("Demasiadas filas CSV.")
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError("Número de columnas CSV inválido.")
+            yield row
+    except csv.Error as exc:
+        raise ValueError("CSV inválido.") from exc

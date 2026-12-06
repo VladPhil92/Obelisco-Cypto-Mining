@@ -5,7 +5,7 @@ No live prices, execution, automatic switching or investment recommendation.
 """
 import hashlib
 import json
-from pathlib import Path
+from .validation import read_json
 from .algorithms import lookup, compatibility
 from .twin import number, exact_keys
 
@@ -98,8 +98,4 @@ def evaluate(data):
             "limitations": "Comparación hipotética de alternativas mutuamente excluyentes; no sumar equipos. Hashes de algoritmos distintos no son comparables. Precios, red, recompensa y datos declarados no verificados. Sin ingresos garantizados ni selección operativa."}
 
 def load_portfolio(path):
-    with Path(path).open(encoding="utf-8") as f:
-        content = f.read(262145)
-    if len(content) > 262144:
-        raise ValueError("Archivo demasiado grande.")
-    return evaluate(json.loads(content))
+    return evaluate(read_json(path, 262144))

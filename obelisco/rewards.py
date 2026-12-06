@@ -8,7 +8,7 @@ import json
 import re
 from datetime import datetime
 from decimal import Decimal
-from pathlib import Path
+from .validation import read_json
 
 MAX_ATOMIC = 10**20
 ATOMIC_PER_XMR = 10**12
@@ -81,8 +81,4 @@ def reconcile(data):
             "limitations":"Importación declarada por el operador, no consulta de pool o wallet. Pendientes no se suman con pagos; pagos históricos no son saldo actual. No custodia ni mueve fondos."}
 
 def load_rewards(path):
-    with Path(path).open(encoding="utf-8") as stream:
-        body=stream.read(500001)
-    if len(body)>500000:
-        raise ValueError("Archivo demasiado grande.")
-    return reconcile(json.loads(body))
+    return reconcile(read_json(path, 500000))

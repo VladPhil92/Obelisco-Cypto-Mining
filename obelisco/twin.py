@@ -5,7 +5,7 @@ import math
 import random
 import statistics
 from dataclasses import dataclass, asdict
-from pathlib import Path
+from .validation import read_json
 
 MODEL_VERSION = "rc1-v1"
 
@@ -198,8 +198,4 @@ def study(data, scenarios=128, seed=2026, trace_step=60):
             "limitations": "Modelo RC no calibrado; tasas y potencias hipotéticas constantes. Fracciones de parada dependen de escenarios artificiales, no son probabilidades físicas. No autoriza minería."}
 
 def load_study(path, scenarios=128, seed=2026, trace_step=60):
-    with Path(path).open(encoding="utf-8") as stream:
-        content = stream.read(65537)
-    if len(content) > 65536:
-        raise ValueError("Configuración demasiado grande.")
-    return study(json.loads(content), scenarios, seed, trace_step)
+    return study(read_json(path, 65536), scenarios, seed, trace_step)

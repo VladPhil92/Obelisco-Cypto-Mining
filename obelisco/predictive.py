@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 import statistics
-from pathlib import Path
+from .validation import read_json
 from .twin import number, integer, exact_keys
 
 VERSION = "rc-identification-v1"
@@ -196,8 +196,4 @@ def evaluate(data, alpha=.2, max_rmse=3.0, max_temp=75.0, tariff=900.0):
 
 
 def load_evaluation(path, alpha=.2, max_rmse=3.0, max_temp=75.0, tariff=900.0):
-    with Path(path).open(encoding="utf-8") as stream:
-        content = stream.read(1500001)
-    if len(content) > 1500000:
-        raise ValueError("Dataset demasiado grande.")
-    return evaluate(json.loads(content), alpha, max_rmse, max_temp, tariff)
+    return evaluate(read_json(path, 1500000), alpha, max_rmse, max_temp, tariff)

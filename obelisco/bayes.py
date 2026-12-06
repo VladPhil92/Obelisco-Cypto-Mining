@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 import random
-from pathlib import Path
+from .validation import read_json
 from statistics import NormalDist
 
 from .twin import integer, number, parse, study
@@ -200,8 +200,4 @@ def optimize(data, budget=6, scenarios=128, seed=2026, random_repeats=8):
 
 
 def load_optimization(path, budget=6, scenarios=128, seed=2026, random_repeats=8):
-    with Path(path).open(encoding="utf-8") as stream:
-        content = stream.read(65537)
-    if len(content) > 65536:
-        raise ValueError("Configuración demasiado grande.")
-    return optimize(json.loads(content), budget, scenarios, seed, random_repeats)
+    return optimize(read_json(path, 65536), budget, scenarios, seed, random_repeats)
