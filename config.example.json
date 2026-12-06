@@ -1,4 +1,7 @@
 {
+  "algorithm": "randomx",
+  "backend": "xmrig",
+  "device": "cpu",
   "binary": "C:/path/to/xmrig.exe",
   "sha256": "",
   "pool": "",

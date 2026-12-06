@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "currency": "COP",
+  "hours_per_day": 12,
+  "days": 30,
+  "tariff_cop_kwh": 900,
+  "scenarios": [
+    {
+      "id": "base",
+      "price_factor": 1,
+      "network_factor": 1,
+      "tariff_factor": 1
+    },
+    {
+      "id": "adverse",
+      "price_factor": 0.7,
+      "network_factor": 1.3,
+      "tariff_factor": 1.2
+    },
+    {
+      "id": "favorable",
+      "price_factor": 1.2,
+      "network_factor": 0.9,
+      "tariff_factor": 0.9
+    }
+  ],
+  "candidates": [
+    {
+      "id": "cpu-rx",
+      "algorithm": "randomx",
+      "coin": "XMR",
+      "device": "cpu",
+      "memory_gib": 16,
+      "os": "Windows",
+      "architecture": "AMD64",
+      "gpu_required_gib": null,
+      "hashrate_hs": 5000,
+      "network_hashrate_hs": 5000000000,
+      "block_seconds": 120,
+      "reward_coin": 0.6,
+      "price_cop": 800000,
+      "wall_watts": 65,
+      "fee_fraction": 0.02,
+      "accepted_fraction": 0.99,
+      "availability_fraction": 0.95,
+      "other_cost_cop": 0
+    },
+    {
+      "id": "gpu-kp",
+      "algorithm": "kawpow",
+      "coin": "RVN",
+      "device": "gpu",
+      "memory_gib": 8,
+      "os": "Windows",
+      "architecture": "AMD64",
+      "gpu_required_gib": 6,
+      "hashrate_hs": 20000000,
+      "network_hashrate_hs": 5000000000000,
+      "block_seconds": 60,
+      "reward_coin": 1250,
+      "price_cop": 80,
+      "wall_watts": 160,
+      "fee_fraction": 0.02,
+      "accepted_fraction": 0.99,
+      "availability_fraction": 0.95,
+      "other_cost_cop": 0
+    },
+    {
+      "id": "gpu-ergo",
+      "algorithm": "autolykos2",
+      "coin": "ERG",
+      "device": "gpu",
+      "memory_gib": 8,
+      "os": "Windows",
+      "architecture": "AMD64",
+      "gpu_required_gib": 5,
+      "hashrate_hs": 90000000,
+      "network_hashrate_hs": 20000000000000,
+      "block_seconds": 120,
+      "reward_coin": 12,
+      "price_cop": 5000,
+      "wall_watts": 110,
+      "fee_fraction": 0.02,
+      "accepted_fraction": 0.99,
+      "availability_fraction": 0.95,
+      "other_cost_cop": 0
+    },
+    {
+      "id": "asic-btc",
+      "algorithm": "sha256d",
+      "coin": "BTC",
+      "device": "asic",
+      "memory_gib": null,
+      "os": "Windows",
+      "architecture": "AMD64",
+      "gpu_required_gib": null,
+      "hashrate_hs": 100000000000000,
+      "network_hashrate_hs": 900000000000000000000,
+      "block_seconds": 600,
+      "reward_coin": 3.125,
+      "price_cop": 350000000,
+      "wall_watts": 3000,
+      "fee_fraction": 0.02,
+      "accepted_fraction": 0.99,
+      "availability_fraction": 0.95,
+      "other_cost_cop": 0
+    }
+  ]
+}

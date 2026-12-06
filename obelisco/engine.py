@@ -66,7 +66,9 @@ def miner_config(config, threads, mining):
 
 
 def run(config, threads, seconds, mining=False, confirm=False):
-    if not confirm:
+    if config.get("algorithm", "randomx") != "randomx" or config.get("backend", "xmrig") != "xmrig" or config.get("device", "cpu") != "cpu":
+        raise ValueError("Motor directo limitado a RandomX/XMRig CPU.")
+    if confirm is not True:
         raise ValueError("Se requiere --confirm para ejecutar una carga CPU local autorizada.")
     if not 10 <= seconds <= 1800:
         raise ValueError("Duración permitida: 10 a 1800 segundos.")

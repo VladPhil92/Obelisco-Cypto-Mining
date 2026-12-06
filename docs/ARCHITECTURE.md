@@ -27,6 +27,10 @@ Candidatos sintéticos -> diseño inicial común -> GP de objetivo y factibilida
 
 Series por sesión -> ajuste RC en train -> calibración conformal por sesión -> test independiente vs persistencia -> bandas y alertas de residuos -> informe trazable. Entradas de carga conocidas, sin control de minería. Ver PREDICTIVE_INTELLIGENCE.md.
 
+## v0.7: Multi-Algorithm Architecture
+
+Registro estático -> compatibilidad preliminar -> escenarios económicos normalizados en COP y kWh -> reporte sin autorización operativa. Despacho explícito separado, único backend RandomX/XMRig CPU. Ver MULTI_ALGORITHM.md.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.
@@ -45,7 +49,7 @@ Series por sesión -> ajuste RC en train -> calibración conformal por sesión -
 - v0.4: gemelo digital sintético publicado; calibración física pendiente.
 - v0.5: búsqueda bayesiana discreta sintética publicada, comparación con búsqueda aleatoria y exhaustiva; validación independiente pendiente.
 - v0.6: identificación térmica RC y validación separada publicadas; integración física, pronóstico de potencia/hashrate y validación externa pendientes.
-- v0.7: abstracción de motores y algoritmos, con revisión de compatibilidad.
+- v0.7: catálogo, despacho estático y comparación económica publicados; adaptadores GPU/ASIC y validación física pendientes.
 - v0.8: interfaz de escritorio local e historial.
 - v0.9: auditoría de seguridad, fiabilidad, licencias y distribución.
 - v1.0: validación experimental integral sobre hardware autorizado; ninguna promesa de rentabilidad.

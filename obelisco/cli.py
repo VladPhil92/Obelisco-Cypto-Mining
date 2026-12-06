@@ -8,7 +8,10 @@ from .research import plan, analyze
 from .twin import load_study
 from .bayes import load_optimization
 from .predictive import load_evaluation
-from .engine import load_config, run
+from .engine import load_config
+from .backends import dispatch
+from .algorithms import catalog
+from .portfolio import load_portfolio
 from .telemetry import sensor_from_config
 from .safety import limits, check
 
@@ -56,6 +59,9 @@ def main(argv=None):
     predictive.add_argument("--max-rmse", type=float, default=3)
     predictive.add_argument("--max-temp", type=float, default=75)
     predictive.add_argument("--tariff", type=float, default=900)
+    commands.add_parser("algorithms", help="Registro de algoritmos y alcance")
+    portfolio = commands.add_parser("compare", help="Comparar escenarios económicos offline")
+    portfolio.add_argument("json")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -87,10 +93,14 @@ def main(argv=None):
             result = load_optimization(args.json, args.budget, args.scenarios, args.seed, args.random_repeats)
         elif args.command == "predict":
             result = load_evaluation(args.json, args.alpha, args.max_rmse, args.max_temp, args.tariff)
+        elif args.command == "algorithms":
+            result = catalog()
+        elif args.command == "compare":
+            result = load_portfolio(args.json)
         elif args.command == "rank":
             result = rank(args.csv)
         else:
-            return run(load_config(args.config), args.threads, args.seconds,
+            return dispatch(load_config(args.config), args.threads, args.seconds,
                        mining=args.command == "mine", confirm=args.confirm)
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
         return 0

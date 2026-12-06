@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.6.0 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.7.0 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -106,12 +106,26 @@ python -m obelisco predict experiments/predictive_synthetic.json --alpha 0.2 --m
 
 El ejemplo sintético verifica recuperación de parámetros conocidos, no rendimiento físico. Las bandas requieren sesiones independientes e intercambiables; no son garantías térmicas. Energía y hashrate se integran desde entradas, no se predicen. No modifica perfiles, ejecuta minería ni autoriza operación. Ver [Predictive Intelligence](docs/PREDICTIVE_INTELLIGENCE.md).
 
+## Arquitectura multi-algoritmo (v0.7, sin minar)
+
+Registro de RandomX, KawPoW, Autolykos v2 y SHA-256d; compatibilidad preliminar y comparación de costos, energía y margen en COP bajo escenarios declarados.
+
+```sh
+python -m obelisco algorithms
+python -m obelisco compare experiments/multi_algorithm_synthetic.json
+```
+
+Solo RandomX/XMRig CPU dispone del adaptador de ejecución experimental. Los otros algoritmos son de análisis exclusivamente; no hay motores GPU/ASIC instalados. No comparar H/s de algoritmos distintos. Los datos económicos de ejemplo son sintéticos, no actuales. Ver [Multi-Algorithm Architecture](docs/MULTI_ALGORITHM.md).
+
 ## Estructura
 
 - `obelisco/cli.py`: comandos y consentimiento explícito.
 - `obelisco/hardware.py`: diagnóstico local, sin datos de identificación personal.
 - `obelisco/economics.py`: modelo de energía, ingresos y margen.
 - `obelisco/engine.py`: integración acotada de XMRig.
+- `obelisco/algorithms.py`: registro y filtro preliminar de compatibilidad.
+- `obelisco/backends.py`: despacho explícito de adaptadores permitidos.
+- `obelisco/portfolio.py`: comparación económica de escenarios offline.
 - `obelisco/predictive.py`: ajuste térmico, calibración y validación independiente offline.
 - `obelisco/bayes.py`: búsqueda bayesiana discreta y comparación offline.
 - `obelisco/twin.py`: simulador térmico y energético sintético offline.
