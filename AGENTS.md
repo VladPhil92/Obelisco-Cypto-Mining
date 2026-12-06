@@ -59,3 +59,5 @@ RC12: use runtime-acceptance skill. GUI delivery runs one explicit local I/O ope
 RC13: use workspace-reliability skill. Explicit bounded logical backups, source history read-only, restore only into new workspace, no overwrite or arbitrary archive extraction. Preserve data, disclose backup exclusions and partial-write risks. No operational authorization.
 
 RC14: follow docs/EXECUTION_PLAN.md. Freeze feature expansion after CI acceptance; prioritize real analytical usability and independent acceptance evidence. Keep backup operations explicit, non-overwriting and local. No mining-enabled distribution or physical/commercial claims inferred from CI.
+
+RC14 hito B: preserve exact-commit historical evidence, separate provenance permissions from build, attest only verified analysis artifacts from main; no PR signing, no executing artifacts in attestation job, no signing/public approval claims without logs and independent evidence.
