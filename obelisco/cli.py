@@ -77,6 +77,21 @@ def main(argv=None):
     treasury_group = treasury.add_mutually_exclusive_group(required=True)
     treasury_group.add_argument("--input")
     treasury_group.add_argument("--example", action="store_true")
+    pool = commands.add_parser("pool-report", help="Normalizar captura local de MoneroOcean")
+    pool_group = pool.add_mutually_exclusive_group(required=True)
+    pool_group.add_argument("--input")
+    pool_group.add_argument("--example", action="store_true")
+    query = commands.add_parser("pool-query", help="Consulta explícita de solo lectura; comparte dirección pública con MoneroOcean")
+    query.add_argument("--treasury", required=True)
+    query.add_argument("--confirm-share-address", action="store_true", required=True)
+    payment = commands.add_parser("payment-review", help="Conciliar observaciones locales de pagos XMR")
+    payment_group = payment.add_mutually_exclusive_group(required=True)
+    payment_group.add_argument("--input")
+    payment_group.add_argument("--example", action="store_true")
+    profit = commands.add_parser("profitability", help="Revisión contable de cohorte de pagos XMR")
+    profit_group = profit.add_mutually_exclusive_group(required=True)
+    profit_group.add_argument("--input")
+    profit_group.add_argument("--example", action="store_true")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
         p.add_argument("--config", required=True)
@@ -135,6 +150,18 @@ def main(argv=None):
             result = load_rewards(args.json)
         elif args.command == "treasury":
             from .treasury import load
+            result = load(args.input)
+        elif args.command == "pool-report":
+            from .pool_import import load
+            result = load(args.input)
+        elif args.command == "pool-query":
+            from .pool_live import fetch
+            result = fetch(args.treasury, args.confirm_share_address)
+        elif args.command == "payment-review":
+            from .payment_verification import load
+            result = load(args.input)
+        elif args.command == "profitability":
+            from .profitability import load
             result = load(args.input)
         elif args.command == "rank":
             result = rank(args.csv)

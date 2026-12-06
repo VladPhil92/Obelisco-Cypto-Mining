@@ -15,10 +15,10 @@ from obelisco.workbench import TASKS
 
 ROOT=Path(__file__).resolve().parents[1]
 MODULES=("__init__","analysis_cli","algorithms","bayes","cost_study","dashboard","desktop","economics","evidence","hardware",
-         "history","instrumentation","launcher","local_acceptance","market","measurement_study","optimizer","portfolio","preferences","predictive","readiness","research",
+         "history","instrumentation","launcher","local_acceptance","market","measurement_study","optimizer","payment_verification","pool_import","portfolio","preferences","predictive","profitability","readiness","research",
          "reward_batches","rewards","treasury","twin","unified","validation","web","workbench","workspace_backup","workspace_center")
 ASSETS=("app.js","index.html","style.css","brand-gold.webp")
-FORBIDDEN={"engine.py","backends.py","session.py","safety.py","telemetry.py","cli.py"}
+FORBIDDEN={"engine.py","backends.py","session.py","safety.py","telemetry.py","cli.py","pool_live.py"}
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()

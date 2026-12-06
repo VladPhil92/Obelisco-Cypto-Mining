@@ -111,3 +111,12 @@ Analysis-only package -> doctor read-only -> first-run explicit initialization -
 
 ## RC19 Treasury foundation
 Explicit local plan -> standard XMR address checksum -> declared destination intent -> separate existing reward and cost reports -> noncustodial JSON review. No wallet RPC, credentials, transfers, operational package or verified profit. See TREASURY_ENGINE.md.
+
+## RC20 Mining Pool adapter
+Offline normalization of MoneroOcean stats, first payment page and declared policy -> existing reward engine. Source-only explicit fixed-host HTTPS GET, excluded from analytical distribution. No wallet balance, transfers or mining authorization.
+
+## RC21 Payment review
+Sanitized declared pool capture + independent operator wallet observation -> TXID and amount matching, declared confirmation/lock gates -> existing reward reconciliation. No wallet connection or cryptographic receipt verification; all on-chain, ownership and sync flags false.
+
+## RC22 Profitability review
+RC21 declared evidence -> payout cohort by pool timestamp -> RC18 period energy and declared expenses -> conditional mark-to-price and full-cohort declared conversion surplus -> optional simple period capital ratio. No verified production attribution or realized profit.

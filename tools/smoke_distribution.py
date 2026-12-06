@@ -54,6 +54,19 @@ def smoke(prefix,root):
     assert treasury["funds_moved"] is False and treasury["operational_authorization"] is False
     assert not workspace.exists()
     run([*args,"treasury"],root,2)
+    pool=json.loads(run([*args,"pool-report","--example"],root))
+    assert pool["pool_pending_xmr"]=="0.000250000000" and pool["wallet_balance_xmr"] is None
+    assert pool["operational_authorization"] is False and not workspace.exists()
+    run([*args,"pool-query"],root,2)
+    payment=json.loads(run([*args,"payment-review","--example"],root))
+    assert payment["eligible_observed_xmr"]=="0.000500000000" and payment["verified_on_chain"] is False
+    assert payment["wallet_balance_xmr"] is None and not workspace.exists()
+    run([*args,"payment-review"],root,2)
+    profit=json.loads(run([*args,"profitability","--example"],root))
+    assert profit["declared_marked_cohort_surplus_cop"]["nominal"]=="490.00"
+    assert profit["verified_profit_cop"] is None and profit["operational_authorization"] is False
+    assert not workspace.exists()
+    run([*args,"profitability"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

@@ -77,3 +77,9 @@ RC17 measurement evidence: accept only bounded chronological nonoverlapping whol
 RC18 cost study: fixed declared effective tariff, bounded decimal monetary ranges, unknown costs/receipts null, no gap extrapolation or workload attribution, conservative arithmetic only. No mining, forecast, verified realized profit or operational authorization.
 
 RC19 treasury: offline CLI review only, no private keys/credentials, default payout address, wallet ownership claims, transfers, or automatic provider connections. Validate original Keccak checksum against documented vectors; keep destination an intention and rewards/costs separate. No wallet configuration modification, no balance/profit inference, no mining in CI. See docs/TREASURY_ENGINE.md.
+
+RC20 pool adapter: keep packages offline, source-only explicit fixed-host HTTPS GET with separate address disclosure consent, no polling or credentials, bounded input, mocked network in tests. Never equate cumulative pool payments or first page with wallet balance. No payout policy inferred or changed. See POOL_INTEGRATION.md.
+
+RC21 payment review: strict normalized public financial fields only, no wallet RPC/network/private keys or raw exports. Match declared scope, fingerprint and time; exact atomic units, TXID uniqueness, explicit eligibility and unresolved states. Never infer chain verification, wallet sync/ownership, completeness, spendable balance or profit. Suppress aggregate/reward reconciliation on inconsistent pool capture. See PAYMENT_VERIFICATION.md.
+
+RC22 profitability: distinguish payout cohort from production and whole-account cash flow. Require nominal full measurement coverage, supported first-page coverage, declared scopes, eligible records and known expenses before surplus; no pending rewards, conversion/price verification, annualization or trading. No double-count fees or infer true profit. CodeQL covers stacked PRs too. See PROFITABILITY_ENGINE.md.
