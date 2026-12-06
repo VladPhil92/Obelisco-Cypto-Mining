@@ -103,6 +103,12 @@ def main(argv=None):
     exchange_group=exchange.add_mutually_exclusive_group(required=True)
     exchange_group.add_argument("--input",type=Path)
     exchange_group.add_argument("--example",action="store_true")
+    summary=commands.add_parser("treasury-summary",help="Revisar expediente financiero local integrado")
+    summary_group=summary.add_mutually_exclusive_group(required=True)
+    summary_group.add_argument("--input",type=Path)
+    summary_group.add_argument("--example",action="store_true")
+    commands.add_parser("treasury-dashboard",help="Abrir panel gráfico de tesorería")
+    commands.add_parser("treasury-dashboard-check",help="Comprobar demostración y limpieza del panel")
     commands.add_parser("dashboard",help="Panel gráfico de instrumentación de solo lectura")
     commands.add_parser("dashboard-check",help="Comprobar panel gráfico y consulta local")
     commands.add_parser("doctor",help="Diagnóstico de solo lectura")
@@ -158,6 +164,15 @@ def main(argv=None):
         elif args.command=="exchange-review":
             from .exchange_gateway import load
             result=load(args.input)
+        elif args.command=="treasury-summary":
+            from .treasury_dashboard import load
+            result=load(args.input)
+        elif args.command=="treasury-dashboard":
+            from .treasury_gui import launch
+            return launch()
+        elif args.command=="treasury-dashboard-check":
+            from .treasury_gui import gui_check
+            result=gui_check()
         elif args.command=="dashboard":
             from .dashboard import launch
             return launch()

@@ -72,6 +72,11 @@ def smoke(prefix,root):
     assert exchange["funds_moved"] is False and exchange["operational_authorization"] is False
     assert not workspace.exists()
     run([*args,"exchange-review"],root,2)
+    summary=json.loads(run([*args,"treasury-summary","--example"],root))
+    assert summary["profitability"]["declared_marked_cohort_surplus_cop"]["nominal"]=="490.00"
+    assert summary["wallet_balance_xmr"] is None and summary["verified_profit_cop"] is None
+    assert summary["operational_authorization"] is False and not workspace.exists()
+    run([*args,"treasury-summary"],root,2)
     first_run=json.loads(run([*args,"first-run"],root))
     assert first_run["diagnostic"]["example_set_verified"]
     assert first_run["operational_authorization"] is False

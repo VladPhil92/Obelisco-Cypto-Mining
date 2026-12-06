@@ -12,6 +12,8 @@ from obelisco.history import History
 from obelisco.analysis_cli import initialize
 from obelisco.workspace_center import create_window as center_window
 from obelisco.dashboard import create_window as dashboard_window
+from obelisco.treasury_gui import create_window as treasury_window
+from obelisco.treasury_dashboard import example as treasury_example
 from unittest.mock import patch
 import time
 import json
@@ -56,6 +58,38 @@ with TemporaryDirectory() as d:
             assert values['power'].get()=='No disponible'
         finally:
             dashboard.destroy()
+        with patch('obelisco.treasury_gui.launch') as open_treasury:
+            root.nametowidget('.panel.treasury').invoke()
+            open_treasury.assert_called_once_with(root)
+        treasury,trees,tstatus=treasury_window(root)
+        try:
+            treasury.update()
+            assert tstatus.get().startswith('SIN DATOS')
+            treasury.nametowidget('panel.actions.example').invoke()
+            assert tstatus.get().startswith('DEMOSTRACIÓN')
+            dossier=Path(d)/'treasury-dashboard.local.json'
+            dossier.write_text(json.dumps(treasury_example()),encoding='utf-8')
+            original=dossier.read_bytes()
+            with patch('tkinter.filedialog.askopenfilename',return_value=str(dossier)):
+                treasury.nametowidget('panel.actions.import').invoke()
+            assert tstatus.get().startswith('DEMOSTRACIÓN')
+            assert dossier.read_bytes()==original
+            rows=[trees['Economía'].item(i,'values') for i in trees['Economía'].get_children()]
+            assert any(row[0]=='Excedente valorado' and row[1].startswith('490.00 COP') for row in rows)
+            with patch('tkinter.filedialog.askopenfilename',return_value=''):
+                treasury.nametowidget('panel.actions.import').invoke()
+            assert tstatus.get().startswith('DEMOSTRACIÓN')
+            dossier.write_text('{}',encoding='utf-8')
+            with patch('tkinter.filedialog.askopenfilename',return_value=str(dossier)):
+                treasury.nametowidget('panel.actions.import').invoke()
+            assert tstatus.get().startswith('IMPORTACIÓN RECHAZADA')
+            assert len(trees['Economía'].get_children())==1
+            treasury.nametowidget('panel.actions.example').invoke()
+            treasury.nametowidget('panel.actions.clear').invoke()
+            assert tstatus.get().startswith('SIN DATOS')
+            assert not workspace.exists()
+        finally:
+            treasury.destroy()
         root.nametowidget('.panel.module').set(TASKS['evidence'][0])
         root.nametowidget('.panel.save').invoke()
         assert load(workspace)['initial_module']=='evidence'
