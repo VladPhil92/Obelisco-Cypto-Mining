@@ -53,3 +53,5 @@ RC23 owner-requested exchange foundation: conditional offline route review with 
 RC24 owner-requested dashboard completes the proposed analytical treasury sequence. Exact-commit CI, artifact provenance, independent review and separate local analytical acceptance are next. Do not add operational financial/mining capabilities or stable release solely because synthetic tests pass. See TREASURY_DASHBOARD.md.
 
 RC25 owner-requested integrated acceptance and scope freeze: see INTEGRATED_ACCEPTANCE.md. Confirm exact main CI and provenance, then independent review and local synthetic/manual acceptance; D–F remain NOT_RUN. No operational/financial expansion or stable release without separate approvals.
+
+RC26 owner-requested physical acceptance preparation only: passive baseline review and empty template (PHYSICAL_VALIDATION.md). Independent review and RC25 local acceptance before actual observations. No added workload, operations, release authorization or physical evidence inferred.

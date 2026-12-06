@@ -102,6 +102,11 @@ def main(argv=None):
     summary_group.add_argument("--example", action="store_true")
     commands.add_parser("treasury-dashboard", help="Abrir panel gráfico de tesorería")
     commands.add_parser("treasury-dashboard-check", help="Comprobar demostración y limpieza del panel")
+    physical = commands.add_parser("physical-review", help="Revisar evidencia pasiva de energía declarada")
+    physical_group = physical.add_mutually_exclusive_group(required=True)
+    physical_group.add_argument("--input")
+    physical_group.add_argument("--example", action="store_true")
+    commands.add_parser("physical-template", help="Imprimir plantilla vacía de observaciones pasivas")
     commands.add_parser("financial-check",help="Comprobar integración financiera sintética sin escritura")
     for name in ("benchmark", "mine"):
         p = commands.add_parser(name)
@@ -186,6 +191,9 @@ def main(argv=None):
         elif args.command == "treasury-dashboard-check":
             from .treasury_gui import gui_check
             result = gui_check()
+        elif args.command in ("physical-review", "physical-template"):
+            from . import physical_review
+            result = physical_review.template() if args.command == "physical-template" else physical_review.load(args.input)
         elif args.command == "financial-check":
             from .integrated_acceptance import financial_check
             result = financial_check()
