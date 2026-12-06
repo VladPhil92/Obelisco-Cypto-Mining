@@ -7,6 +7,8 @@ import sys
 import venv
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from tools.build_analysis import verify_archive
+from obelisco import __version__
 
 def run(args,cwd,expected=0):
     process=subprocess.run([str(args[0]),"-X","utf8",*[str(x) for x in args[1:]]],
@@ -43,10 +45,19 @@ def smoke(prefix,root):
 def main(output):
     output=Path(output).resolve()
     manifest=json.loads((output/"manifest.json").read_text(encoding="utf-8"))
+    expected={"obelisco-analysis-"+__version__+".pyz",
+              "obelisco_analysis-"+__version__+"-py3-none-any.whl","sbom.cdx.json"}
+    if (manifest.get("schema")!=1 or manifest.get("version")!=__version__
+            or manifest.get("mode")!="local_analysis_only" or manifest.get("signed") is not False
+            or len(manifest["artifacts"])!=3
+            or {item["file"] for item in manifest["artifacts"]}!=expected):
+        raise ValueError("Invalid distribution manifest.")
     for item in manifest["artifacts"]:
         path=output/item["file"]
         assert hashlib.sha256(path.read_bytes()).hexdigest()==item["sha256"]
         assert path.stat().st_size==item["bytes"]
+        if path.suffix in (".pyz",".whl"):
+            verify_archive(path)
     wheel=next(output.glob("*.whl"))
     portable=next(output.glob("*.pyz"))
     with TemporaryDirectory(prefix="obelisco-smoke-") as directory:

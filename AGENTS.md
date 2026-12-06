@@ -27,3 +27,5 @@ Quality v0.9.6: use property-based-testing, browser-testing and static-quality-a
 Performance v0.9.7: use performance-profiling and memory-optimization skills. Profile only fixed offline analytical fixtures in CI. Separate timing and allocation runs; record output equivalence and environment. Do not treat process CPU or RSS as wall energy or mining efficiency. Avoid adding accelerators without measured need.
 
 Distribution v0.9.8: use cross-platform-build and sbom-integrity. Maintain analysis-only artifact allowlist; never bundle miner or operational modules. Verify isolated installation, uninstall and data preservation. No public release or signing claim without license/owner decision and evidence.
+
+Security v0.9.9: use codeql-review and adversarial-regression. Consult docs/SECURITY_AUDIT.md. Verify scans and actual alerts separately, preserve dependency checks and explicit distribution allowlist. Do not infer full security certification or operational readiness.

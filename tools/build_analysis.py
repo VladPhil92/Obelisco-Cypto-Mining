@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import zipfile
@@ -46,14 +47,30 @@ def stage(destination):
     (destination/"__main__.py").write_text("from obelisco.analysis_cli import main\nraise SystemExit(main())\n",encoding="utf-8")
 
 def verify_archive(path):
+    path=Path(path)
+    expected={"obelisco/"+m+".py" for m in MODULES}
+    expected.add("obelisco/__main__.py")
+    expected.update("obelisco/web_assets/"+name for name in ASSETS)
+    expected.update("obelisco/fixtures/"+v[1] for v in TASKS.values() if v[1])
+    if path.suffix==".pyz":
+        expected.add("__main__.py")
+    elif path.suffix==".whl":
+        prefix="obelisco_analysis-"+__version__+".dist-info/"
+        expected.update(prefix+name for name in ("METADATA","WHEEL","RECORD","entry_points.txt","top_level.txt"))
+    else:
+        raise ValueError("Unexpected archive format.")
     with zipfile.ZipFile(path) as archive:
-        names=archive.namelist()
-        if any(Path(n).name in FORBIDDEN for n in names):
-            raise ValueError("Unexpected operational module in distribution.")
-        required={"obelisco/analysis_cli.py","obelisco/web_assets/index.html"}
-        required.update("obelisco/fixtures/"+v[1] for v in TASKS.values() if v[1])
-        if not required.issubset(names):
-            raise ValueError("Missing analysis resources.")
+        entries=archive.infolist()
+        names=[entry.filename for entry in entries]
+        if len(names)!=len(set(names)) or len(names)!=len({n.casefold() for n in names}):
+            raise ValueError("Duplicate archive member.")
+        if set(names)!=expected:
+            raise ValueError("Unexpected or missing archive member.")
+        if any(stat.S_ISLNK(entry.external_attr >> 16) or entry.file_size>2_000_000
+               or entry.flag_bits & 1 for entry in entries):
+            raise ValueError("Invalid archive member.")
+        if sum(entry.file_size for entry in entries)>5_000_000:
+            raise ValueError("Archive exceeds uncompressed budget.")
         if archive.testzip() is not None:
             raise ValueError("Invalid ZIP archive.")
 

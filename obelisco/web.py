@@ -69,6 +69,10 @@ class Handler(BaseHTTPRequestHandler):
     def permitted(self, api=False, post=False):
         hosts = self.headers.get_all("Host") or []
         origins = self.headers.get_all("Origin") or []
+        fetch_sites = self.headers.get_all("Sec-Fetch-Site") or []
+        if fetch_sites and fetch_sites not in (["same-origin"], ["none"]):
+            self.reply(403, {"error": "Contexto de navegación no autorizado."})
+            return False
         if hosts != [self.server.host] or (origins and origins != [self.server.origin]) or (post and origins != [self.server.origin]):
             self.reply(403, {"error": "Origen local no autorizado."})
             return False
@@ -121,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
         if not 1 <= length <= MAX_BODY:
             self.reply(413, {"error": "Entrada demasiado grande o vacía."})
             return
-        if self.headers.get_content_type() != "application/json":
+        if len(self.headers.get_all("Content-Type") or []) != 1 or self.headers.get_content_type() != "application/json":
             self.reply(415, {"error": "Se requiere JSON."})
             return
         if not self.server.analysis_lock.acquire(blocking=False):
@@ -135,6 +139,9 @@ class Handler(BaseHTTPRequestHandler):
                 report = self.run_analysis(strict_json(body.decode("utf-8")))
                 key = self.server.history.add(report)
                 response = {"id": key, "report": report, "summary": summary(report)}
+            except TimeoutError:
+                self.reply(408, {"error": "Tiempo de lectura agotado."})
+                return
             except (ValueError, TypeError, KeyError, OverflowError, RecursionError):
                 self.reply(400, {"error": "Entrada inválida o incompatible con el módulo."})
                 return

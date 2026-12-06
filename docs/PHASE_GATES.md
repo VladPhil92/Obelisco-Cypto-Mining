@@ -22,8 +22,8 @@ Baseline evidence: commit a24e716d7045db26ee8bbc89e0077fbe81a91388, Actions run 
 | 0.9.5 | Standalone Rust inert lifecycle prototype and CI | Actual native OS containment and integration review |
 | 0.9.6 | Property tests, scoped typing, Chromium E2E, dependency audit | Exact CI results, broader typing/accessibility, transitive lock and independent audit |
 | 0.9.7 | Fixed offline workload profiling, backend idle/status measurements, reproducibility tests | Physical PC and browser overhead measurements, matched comparison and power meter |
-| 0.9.8 | Analysis-only wheel/PYZ, artifact hashes, limited SBOM, isolated install/uninstall checks | Latest CI, packaged graphical checks, native installer, signature, license decision, full SBOM |
-| 0.9.9 | Planned | Independent security and reliability audit |
+| 0.9.8 | Analysis-only wheel/PYZ, artifact hashes, limited SBOM, isolated install/uninstall checks | Packaged graphical checks, native installer, signature, license decision, full SBOM |
+| 0.9.9 | Scoped internal audit, CodeQL Python/JS, expanded dependency audit, HTTP/history/archive regressions | Latest CI and alerts review, independent security review, full inventory, process containment and physical evidence |
 | 1.0 | Planned | Authorized physical experiments, measured H/J, comparative evidence |
 
 ## Gate protocol
@@ -55,3 +55,5 @@ v0.9.7: added isolated psutil performance manifest, offline profiling on Windows
 Verified v0.9.7 commit 7bbc4eee01e590170e8477386980cd6cfca53ff4: runs 47598340571–47598340574 all successful (15 jobs). Performance idle RSS after: Windows 30945280 bytes; Linux 30625792 bytes; idle CPU one-core 0.0% recorded / 0.0160758%; startup 37.457 / 5.382668 ms. CI only. v0.9.8 distribution evidence pending.
 
 v0.9.8 initial distribution run 47598765663 passed Linux 3.10/3.12 and uploaded artifacts; Windows 3.12 failed decoding console output under isolated Python. Fix ASCII-safe JSON and explicitly select UTF-8 in smoke subprocesses; require new matrix evidence.
+
+Verified v0.9.8 corrected commit d4ba48e9c1f8f4c39caadaf4a1cc7d3653db05ef: all 19 jobs passed in runs 47598869831, 47598869832, 47598869857, 47598869860, 47598869886. v0.9.9 internal review and new regression evidence pending.

@@ -1,6 +1,7 @@
 """Versioned local SQLite experiment history, no network or credential storage."""
 import hashlib
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -10,6 +11,22 @@ from .workbench import TASKS
 from .validation import strict_json
 
 MAX_REPORT = 8_000_000
+
+def validate_report(report):
+    if (not isinstance(report, dict) or set(report) != {"schema", "app_version", "task", "source",
+            "input_file_sha256", "operational_authorization", "result"}
+            or type(report["schema"]) is not int or report["schema"] != 1
+            or not isinstance(report["task"], str) or report["task"] not in TASKS
+            or report["operational_authorization"] is not False
+            or not isinstance(report["source"], str) or not 1 <= len(report["source"]) <= 128
+            or not isinstance(report["app_version"], str) or not 1 <= len(report["app_version"]) <= 64
+            or not isinstance(report["result"], dict)):
+        raise ValueError("Esquema de informe no válido.")
+    digest = report["input_file_sha256"]
+    if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)):
+        raise ValueError("Huella de entrada inválida.")
+    if (TASKS[report["task"]][1] is not None) != (digest is not None):
+        raise ValueError("Huella de entrada incompatible con la tarea.")
 
 class History:
     def __init__(self, path):
@@ -28,16 +45,14 @@ class History:
     def connection(self):
         db = sqlite3.connect(self.path, timeout=5)
         try:
+            db.execute("PRAGMA trusted_schema=OFF")
             with db:
                 yield db
         finally:
             db.close()
 
     def add(self, report):
-        if (not isinstance(report, dict) or report.get("task") not in TASKS
-                or report.get("operational_authorization") is not False
-                or not isinstance(report.get("source"), str)):
-            raise ValueError("Informe no válido.")
+        validate_report(report)
         payload = json.dumps(report, ensure_ascii=False, allow_nan=False,
                              sort_keys=True, separators=(",", ":"))
         raw = payload.encode("utf-8")
@@ -59,17 +74,22 @@ class History:
         return [dict(zip(("id","created","task","source","digest"), row)) for row in rows]
 
     def get(self, key):
+        if not isinstance(key, str) or not re.fullmatch(r"[a-f0-9]{32}", key):
+            raise ValueError("ID de informe inválido.")
         with self.connection() as db:
-            row = db.execute("SELECT payload,digest FROM reports WHERE id=?", (key,)).fetchone()
+            row = db.execute("""SELECT payload,digest,task,source FROM reports
+                WHERE id=? AND typeof(payload)='text'
+                AND length(CAST(payload AS BLOB))<=?
+                AND length(digest)=64 AND length(task)<=64 AND length(source)<=128""",
+                             (key, MAX_REPORT)).fetchone()
         if row is None:
             raise ValueError("Informe no encontrado.")
-        payload, digest = row
+        payload, digest, task, source = row
         raw = payload.encode("utf-8")
         if len(raw) > MAX_REPORT or hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError("Informe dañado o modificado.")
         report = strict_json(payload)
-        if (not isinstance(report, dict) or report.get("task") not in TASKS
-                or report.get("operational_authorization") is not False
-                or not isinstance(report.get("source"), str) or not isinstance(report.get("result"), dict)):
-            raise ValueError("Esquema de informe no válido.")
+        validate_report(report)
+        if report["task"] != task or report["source"] != source:
+            raise ValueError("Metadatos del informe inconsistentes.")
         return report

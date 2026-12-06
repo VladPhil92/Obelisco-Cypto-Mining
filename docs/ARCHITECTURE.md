@@ -75,6 +75,10 @@ Laboratorio de desarrollo separado -> fixtures offline -> tiempos CPU/pared, RSS
 
 Allowlist de módulos analíticos -> Wheel/PYZ experimental -> manifest SHA-256/SBOM acotado -> pruebas aisladas de instalación y desinstalación -> artefactos CI. Sin motor operativo empaquetado. Ver DISTRIBUTION.md.
 
+## v0.9.9: Security & Reliability Audit
+
+CodeQL, auditoría en dos versiones Python, controles HTTP adicionales, esquema/digest/metadatos de historial, allowlist exacta de distribución y regresiones. Ver SECURITY_AUDIT.md. Auditoría independiente y validación física pendientes.
+
 ## Metodología
 
 1. Medir consumo base del equipo con vatímetro.

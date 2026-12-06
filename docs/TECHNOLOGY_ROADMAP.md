@@ -26,3 +26,6 @@ psutil 7.2.2 is configured as developer-only profiling dependency, with standard
 
 ## v0.9.8
 Experimental analysis-only wheel and PYZ using existing setuptools/wheel and stdlib ZIP. No additional runtime dependencies or native executable. Explicit package scope, checksum manifest, limited SBOM, install/uninstall smoke gates and CI artifacts. Signing, license review, native installer and full inventory remain open.
+
+## v0.9.9
+CodeQL v4 for Python/JavaScript and two Python version dependency audits configured. No runtime dependencies added. Remaining gates: review actual alerts, independent audit, full inventory/lock, licensing/signature, native OS containment and authorized physical validation.

@@ -1,6 +1,6 @@
 # Obelisco Crypto Mining
 
-**v0.9.8 · Laboratorio local de minería CPU y eficiencia energética**
+**v0.9.9 · Laboratorio local de minería CPU y eficiencia energética**
 
 Obelisco es una capa de diagnóstico, experimentación y control sobre XMRig para estudiar minería de Monero (XMR/RandomX) en un computador propio, sin ASIC. No es un nuevo algoritmo criptográfico ni promete rentabilidad. El código no inicia minería al instalarse, no descarga ejecutables ni opera remotamente.
 
@@ -178,9 +178,13 @@ Laboratorio de desarrollo con mediciones reproducibles de latencia, CPU, RSS y a
 
 Paquetes experimentales de análisis: Wheel y archivo portátil PYZ, ambos requieren Python 3.10+. Excluyen módulos de minería y conservan datos del usuario tras desinstalación. CI genera artefactos con SHA-256 y SBOM de alcance limitado tras pruebas de instalación. No instalador nativo firmado ni publicación estable. Ver [Distribution](docs/DISTRIBUTION.md).
 
+## Security & Reliability Audit (v0.9.9)
+
+Revisión interna acotada: CodeQL Python/JavaScript, auditoría de dependencias en Python 3.10/3.12, validación de historial, cabeceras y artefactos con allowlist exacta. Ver [Security Audit](docs/SECURITY_AUDIT.md). No certificación independiente ni autorización operativa.
+
 ## Desarrollo y agentes
 
-GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, trece agentes especializados y dieciocho skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
+GitHub Actions instala las herramientas fijadas en requirements-dev.txt, comprueba el paquete (incluido soporte TOML para Coverage en Python 3.10), ejecuta Ruff y unittest con cobertura en Windows/Linux. AGENTS.md, .github/agents y .github/skills definen instrucciones, catorce agentes especializados y veinte skills; requieren cliente compatible para activarse. No se ejecutan mineros en CI.
 
 ## Estructura
 
