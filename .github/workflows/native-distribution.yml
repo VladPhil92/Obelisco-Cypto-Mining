@@ -60,7 +60,7 @@ jobs:
           - artifact: obelisco-native-internal-ubuntu-24.04
             archive: obelisco-analysis-1.0.0rc30-linux-x86_64.tar.gz
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ matrix.artifact }}
           path: evidence
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ matrix.artifact }}
           path: evidence
